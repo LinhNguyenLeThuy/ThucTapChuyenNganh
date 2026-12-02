@@ -1,0 +1,208 @@
+﻿@model PagedList.IPagedList<TMDT.Models.QUAN_TRI>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Danh Sách Nhân Viên Quản Trị";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .pagination-container {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 8px;
+        gap: 4px;
+    }
+
+        .pagination li a, .pagination li span {
+            position: relative;
+            display: block;
+            padding: 8px 14px;
+            color: #4f5d75;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pagination li.active span {
+            color: #fff !important;
+            background-color: #27ae60 !important;
+            border-color: #27ae60 !important;
+        }
+
+        .pagination li a:hover {
+            background-color: #f8f9fa;
+            color: #27ae60;
+        }
+</style>
+
+<div class="container-fluid" style="padding: 24px 0;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="text-dark font-weight-bold mb-1" style="letter-spacing: 0.5px;">DANH SÁCH NHÂN VIÊN</h4>
+            <p class="text-muted small mb-0">Quản lý danh sách nhân sự, phân cấp chức vụ và nhóm quyền vận hành hệ thống.</p>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-outline-primary shadow-sm d-inline-flex align-items-center" style="border-radius: 8px; height: 38px; ">
+            <i class="fas fa-user-plus me-2"></i> Thêm nhân viên mới
+        </a>
+    </div>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-lg shadow-sm mb-4 d-flex align-items-center" role="alert" style="border-left: 5px solid #dc3545 !important;">
+            <div class="mr-3" style="font-size: 1.25rem;">
+                <i class="fas fa-exclamation-triangle text-danger"></i>
+            </div>
+            <div>
+                <strong class="d-block font-weight-bold text-dark" style="font-size: 0.95rem;">Hành động bị từ chối!</strong>
+                <span class="text-secondary small">@TempData["Error"]</span>
+            </div>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="outline: none;">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-lg shadow-sm mb-4 d-flex align-items-center" role="alert" style="border-left: 5px solid #28a745 !important;">
+            <div class="mr-3" style="font-size: 1.25rem;">
+                <i class="fas fa-check-circle text-success"></i>
+            </div>
+            <div>
+                <strong class="d-block font-weight-bold text-dark" style="font-size: 0.95rem;">Thao tác thành công!</strong>
+                <span class="text-secondary small">@TempData["Success"]</span>
+            </div>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="outline: none;">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+    <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" style="font-size: 0.9rem;">
+                    <thead class="bg-light text-uppercase font-weight-bold text-muted small" style="border-bottom: 2px solid #eef2f6;">
+                        <tr>
+                            <th class="py-3 text-center" style="width: 30px;">STT</th>
+                            <th class="py-3" style="min-width: 150px;">Họ và tên</th>
+                            <th class="py-3" style="min-width: 70px;">Nhóm quyền</th>
+                            <th class="py-3" style="min-width: 200px;">Thông tin liên hệ</th>
+                            <th class="py-3 text-center" style="width: 160px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="fas fa-users-slash fa-3x mb-3 text-light"></i>
+                                    <p class="mb-0 font-weight-bold">Chưa có nhân viên nào trong hệ thống.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int staticStt = (Model.PageNumber - 1) * Model.PageSize + 1;
+
+                            foreach (var item in Model)
+                            {
+                                <tr class="nv-row" style="border-bottom: 1px solid #f1f4f8; transition: background 0.2s;">
+
+                                    <td class="py-2  font-weight-bold text-secondary text-center">
+                                        @staticStt
+                                    </td>
+
+                                    <td class="py-2">
+                                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">@item.Ho_Va_Ten</div>
+                                    </td>
+
+                                    <td class="py-2">
+                                        @if (item.NHOM_QUYEN == null || !item.NHOM_QUYEN.Any())
+                                        {
+                                            <span class="badge badge-secondary text-muted  py-1.5" style="border-radius: 6px; background-color: #f1f3f5; border: 1px solid #cbd5e1;">
+                                                <i class="fas fa-user-lock mr-1"></i> Chưa cấp quyền
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+                                            <div class="d-flex flex-wrap gap-1" style="gap: 6px;">
+                                                @foreach (var quyen in item.NHOM_QUYEN)
+                                                {
+                                                    <a href="@Url.Action("Edit", "NHOM_QUYEN", new { id = quyen.Ma_Nhom_Quyen })"
+                                                       class="badge badge-light text-dark font-weight-bold d-inline-flex align-items-center p-2 badge-link"
+                                                       style="font-size: 0.78rem; border: 1px solid #dee2e6; text-decoration: none;"
+                                                       title="@quyen.Mo_Ta (Click để chỉnh sửa nhóm quyền)">
+                                                        <i class="fas text-info mr-1"></i> @quyen.Ten_Nhom_Quyen
+                                                    </a>
+                                                }
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td class="py-2">
+                                        <div class="mb-1" style="font-size: 0.88rem;"><i class="fas fa-phone-alt text-secondary me-2" style="width: 14px;"></i> @item.So_Dien_Thoai</div>
+                                        <div class="text-muted small"><i class="fas fa-envelope text-secondary me-2" style="width: 14px;"></i> @item.Email</div>
+                                        @if (string.IsNullOrEmpty(item.Dia_Chi))
+                                        {
+                                            <span class="text-muted italic small"> Chưa cập nhật</span>
+                                        }
+                                        else
+                                        {
+                                            <span><i class="fas fa-map-marker-alt text-muted me-2"></i> @item.Dia_Chi</span>
+                                        }
+                                    </td>
+
+
+
+                                    <td class="py-2 text-center">
+                                        <div class="btn-group" role="group">
+
+                                            <a href="@Url.Action("Edit", new { id = item.Ma_Quan_Tri })" class="btn btn-sm btn-white border text-info" title="Chi tiết quyền" style="border-radius: 0; width: 38px;">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+                                            <a href="@Url.Action("Delete", new { id = item.Ma_Quan_Tri })"
+                                               class="btn btn-sm btn-white border text-danger"
+                                               title="Xóa nhân viên"
+                                               style="border-radius: 0 6px 6px 0; width: 38px;"
+                                               onclick="return confirm('Bạn có chắc chắn muốn xóa nhân viên @item.Ho_Va_Ten (@item.Ma_Quan_Tri) ra khỏi hệ thống không?');">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                staticStt++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination-container">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page }))
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.nv-row').hover(
+                function () { $(this).css('background-color', '#f8fafc'); },
+                function () { $(this).css('background-color', 'transparent'); }
+            );
+        });
+    </script>
+}

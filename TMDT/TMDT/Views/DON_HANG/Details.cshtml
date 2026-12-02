@@ -1,0 +1,450 @@
+﻿@model TMDT.Models.DON_HANG
+
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng #" + Model.Ma_Don_Hang;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    string userRole = ViewBag.UserRole as string ?? "ADMIN";
+
+    var dictBienThe = ViewBag.DictBienThe as Dictionary<string, TMDT.Models.BIEN_THE_SP> ?? new Dictionary<string, TMDT.Models.BIEN_THE_SP>();
+    var dictCombo = ViewBag.DictCombo as Dictionary<string, TMDT.Models.COMBO> ?? new Dictionary<string, TMDT.Models.COMBO>();
+
+    // Tính tổng tiền đơn hàng dựa trên bảng CHI_TIET_DON_HANG
+    decimal tongTienDonHang = Model.CHI_TIET_DON_HANG != null ? Model.CHI_TIET_DON_HANG.Sum(ct => ct.So_Luong_Mua * ct.Gia_Mua) : 0;
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #ffffff;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .horizontal-timeline {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+
+        .horizontal-timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+    .timeline-step {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .step-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 3px solid #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #64748b;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+    }
+
+        .step-icon.active-waiting {
+            border-color: #f59e0b;
+            color: #d97706;
+            background-color: #fef3c7;
+        }
+
+        .step-icon.active-success {
+            border-color: #10b981;
+            color: #15803d;
+            background-color: #dcfce7;
+        }
+
+        .step-icon.active-danger {
+            border-color: #ef4444;
+            color: #b91c1c;
+            background-color: #fee2e2;
+        }
+
+        .step-icon.active-info {
+            border-color: #0284c7;
+            color: #0369a1;
+            background-color: #e0f2fe;
+        }
+
+    .step-content {
+        margin-top: 12px;
+        max-width: 180px;
+    }
+
+    /* BẢNG CHI TIẾT CÁC BIẾN THỂ TRONG COMBO */
+    .combo-details-box {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-top: 6px;
+        max-height: 140px;
+        overflow-y: auto;
+    }
+
+        .combo-details-box::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .combo-details-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .combo-details-box::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+    .combo-item-row {
+        font-size: 0.9rem;
+        color: #4b5563;
+        padding: 3px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .combo-item-row:not(:last-child) {
+            border-bottom: 1px dashed #e2e8f0;
+        }
+</style>
+
+<div class="container-fluid" style="padding: 24px 0;">
+
+    <!-- HEADER DÍNH SÁT TOP -->
+    <div class="sticky-header d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 1px solid #eef2f6;">
+        <div>
+            <h4 class="text-dark font-weight-bold m-0" style="letter-spacing: 0.5px;">CHI TIẾT ĐƠN HÀNG #@Model.Ma_Don_Hang</h4>
+        </div>
+        @if (userRole == "SHIPPER")
+        {
+            <button type="button"
+                    class="btn btn-sm btn-warning text-white font-weight-bold shadow-sm btn-open-update-modal px-3 py-1.5"
+                    style="border-radius: 8px;"
+                    data-id="@Model.Ma_Don_Hang"
+                    data-status="@Model.Ma_TTDH">
+                <i class="fas fa-edit me-1"></i> Cập nhật tiến độ
+            </button>
+        }
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-light border text-dark font-weight-bold px-3 shadow-sm" style="border-radius: 8px; height: 38px; line-height: 24px; background: #ffffff;">
+            <i class="fas fa-arrow-left me-2 text-secondary"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- I. THÔNG TIN KHÁCH HÀNG -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 16px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-bottom-0 d-flex justify-content-between align-items-center">
+            <h4 class="font-weight-bold text-dark m-0" style="letter-spacing: 0.3px;">
+                <i class="fas fa-file-invoice text-primary me-2"></i> I. THÔNG TIN KHÁCH HÀNG
+            </h4>
+            
+            @{
+                string curStatusStyle = "color: #d97706; background-color: #fef3c7; border: 1px solid #fde68a;";
+                if (Model.Ma_TTDH == "TTDH04") { curStatusStyle = "color: #15803d; background-color: #dcfce7; border: 1px solid #bbf7d0;"; }
+                else if (Model.Ma_TTDH == "TTDH05") { curStatusStyle = "color: #b91c1c; background-color: #fee2e2; border: 1px solid #fecaca;"; }
+                else if (Model.Ma_TTDH == "TTDH03") { curStatusStyle = "color: #0284c7; background-color: #e0f2fe; border: 1px solid #bae6fd;"; }
+            }
+            <span class="px-3 py-1 font-weight-bold" style="border-radius: 20px; font-size: 0.9rem; @curStatusStyle">
+                Trạng thái hiện tại: @(Model.TRANG_THAI_DH?.Ten_TTDH ?? "Không rõ")
+            </span>
+        </div>
+        <div class="card-body p-4 pt-2">
+            <div class="row">
+                <div class="col-md-6 border-right-md mb-3 mb-md-0">
+                    <table class="table table-sm table-borderless mb-0" style="font-size: 1rem;">
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5" style="width: 160px;">Tài khoản đặt:</td>
+                                <td class="text-dark font-weight-bold py-2.5">@(Model.KHACH_HANG?.Ho_Va_Ten ?? "Khách vãng lai") <span class="text-muted font-weight-normal small">(ID: @Model.Ma_Khach_Hang)</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5">Người nhận hàng:</td>
+                                <td class="text-dark font-weight-bold py-2.5" style="color: #1e293b !important;">@Model.Ten_Nguoi_Nhan</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5">Số điện thoại:</td>
+                                <td class="text-dark py-2.5"><i class="fas fa-phone-alt text-secondary mr-1.5"></i> @Model.SDT_Nhan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-sm table-borderless mb-0" style="font-size: 1rem;">
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5" style="width: 160px;">Địa chỉ giao hàng:</td>
+                                <td class="text-dark font-weight-bold py-2.5"><i class="fas fa-map-marker-alt text-danger mr-1.5"></i> @Model.Dia_Chi_Giao</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5">Thời điểm đặt:</td>
+                                <td class="text-muted py-2.5"><i class="far fa-clock mr-1.5"></i> @(Model.Ngay_Dat != null ? Model.Ngay_Dat.ToString("dd/MM/yyyy HH:mm") : "---")</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8fafc;">
+                                <td class="text-muted py-2.5">Hình thức chi trả:</td>
+                                <td class="py-2.5"><span class="badge bg-light text-dark border px-2 py-1" style="border-radius: 4px;">@(Model.PHUONG_THUC_TT?.Ten_PTTT ?? "Chưa rõ")</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-12 mt-3">
+                    <div class="p-3 bg-light rounded small" style="border: 1px solid #eef2f6;">
+                        <strong class="text-secondary"><i class="far fa-comment-alt mr-1"></i> Ghi chú đơn hàng:</strong>
+                        <span class="text-dark italic ml-1">@(string.IsNullOrEmpty(Model.Ghi_Chu) ? "Không có ghi chú nào được để lại." : Model.Ghi_Chu)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- II. DANH SÁCH SẢN PHẨM & TỔNG TIỀN -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 16px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-bottom-0">
+            <h4 class="font-weight-bold text-dark m-0" style="letter-spacing: 0.3px;">
+                <i class="fas fa-box text-warning me-2"></i> II. DANH SÁCH SẢN PHẨM ĐẶT HÀNG
+            </h4>
+        </div>
+        <div class="card-body p-4 pt-0 px-5">
+            @if (Model.CHI_TIET_DON_HANG == null || !Model.CHI_TIET_DON_HANG.Any())
+            {
+                <div class="text-center py-4 text-muted">
+                    <p class="small mb-0 font-weight-bold">Không có sản phẩm nào trong đơn hàng này.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="bg-light text-muted small uppercase font-weight-bold">
+                            <tr>
+                                <th class="py-2" style="width: 80px;">Hình</th>
+                                <th class="py-2">Tên sản phẩm / Gói Combo</th>
+                                @if (userRole != "SHIPPER")
+                                {
+                                    <th class="py-2 text-center" style="width: 170px;">Đơn giá</th>
+                                }
+                                <th class="py-2 text-center" style="width: 80px;">Số lượng</th>
+                                @if (userRole != "SHIPPER")
+                                {
+                                    <th class="py-2 text-right" style="width: 140px;">Thành tiền</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ct in Model.CHI_TIET_DON_HANG)
+                            {
+                                decimal thanhTien = ct.So_Luong_Mua * ct.Gia_Mua;
+
+                                if (ct.Loai_Doi_Tuong == "BIEN_THE")
+                                {
+                                    var bienThe = dictBienThe.ContainsKey(ct.Ma_Doi_Tuong) ? dictBienThe[ct.Ma_Doi_Tuong] : null;
+                                    var sanPham = bienThe?.SAN_PHAM;
+                                    var hinhAnh = sanPham?.HINH_ANH?.FirstOrDefault();
+                                    var tenMau = bienThe?.MAU_SAC?.Ten_Mau ?? "N/A";
+                                    var dungLuong = bienThe?.DUNGLUONG?.Dung_Luong ?? "N/A";
+
+                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <td class="py-3">
+                                            <div class="bg-light p-1 rounded text-center" style="width: 60px; height: 60px;">
+                                                <img src="@Url.Content("~/Images/" + (hinhAnh != null ? hinhAnh.Duong_Dan_HA : "Products/default.png"))" class="img-fluid h-100" style="object-fit: contain;" alt="@(sanPham?.Ten_San_Pham)" onerror="this.src='/Images/Products/default.png'">
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <h6 class="text-dark font-weight-bold mb-1" style="font-size: 0.95rem;">@(sanPham?.Ten_San_Pham ?? ct.Ma_Doi_Tuong)</h6>
+                                            @if (tenMau != "None" || dungLuong != "None")
+                                            {
+                                                <small class="text-muted " style="font-size: 0.8rem;">
+                                                    Phân loại: @(tenMau == "None" ?"": tenMau)  @(dungLuong == "None" ?"":  " - " + dungLuong)
+                                                </small>
+                                            }
+                                        </td>
+                                        @if (userRole != "SHIPPER")
+                                        {
+                                            <td class="py-3 text-center text-dark font-weight-bold">
+                                                @ct.Gia_Mua.ToString("#,##0") đ
+                                            </td>
+                                        }
+                                        <td class="py-3 text-center text-dark font-weight-bold">
+                                            x @ct.So_Luong_Mua
+                                        </td>
+                                        @if (userRole != "SHIPPER")
+                                        {
+                                            <td class="py-3 text-right text-danger font-weight-bold">
+                                                @thanhTien.ToString("#,##0") đ
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                                else if (ct.Loai_Doi_Tuong == "COMBO")
+                                {
+                                    var combo = dictCombo.ContainsKey(ct.Ma_Doi_Tuong) ? dictCombo[ct.Ma_Doi_Tuong] : null;
+                                    var imgCombo = combo != null && !string.IsNullOrEmpty(combo.Hinh_Anh) ? combo.Hinh_Anh : "no-image.jpg";
+                                    var tenCombo = combo != null ? combo.Ten_Com_Bo : ct.Ma_Doi_Tuong;
+
+                                    // Lấy các bản ghi biến thể thành phần snapshot trong CHI_TIET_COMBO_DONHANG
+                                    var listThanhPhanSnapshots = Model.CHI_TIET_COMBO_DONHANG != null
+                                        ? Model.CHI_TIET_COMBO_DONHANG.Where(x => x.Ma_Com_Bo == ct.Ma_Doi_Tuong).ToList()
+                                        : new List<TMDT.Models.CHI_TIET_COMBO_DONHANG>();
+
+                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <td class="py-3 align-top">
+                                            <div class="bg-light p-1 rounded text-center" style="width: 60px; height: 60px;">
+                                                <img src="@Url.Content("~/Images/" + imgCombo)" class="img-fluid h-100" style="object-fit: contain;" alt="@tenCombo" onerror="this.src='/Images/no-image.jpg'">
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+
+                                            <h6 class="text-dark font-weight-bold mb-1" style="font-size: 0.95rem;">[COMBO] @tenCombo</h6>
+
+                                            <!-- HIỂN THỊ CÁC BIẾN THỂ THÀNH PHẦN LƯU TRONG BẢNG CHI_TIET_COMBO_DONHANG -->
+                                            @if (listThanhPhanSnapshots.Any())
+                                            {
+                                                <div class="combo-details-box">
+
+                                                    @foreach (var snap in listThanhPhanSnapshots)
+                                                    {
+                                                        <div class="combo-item-row">
+                                                            <span>
+                                                                <i class="fas fa-check text-success me-1"></i>
+                                                                <strong class="text-dark">@snap.Ten_San_Pham_Goc</strong>
+                                                                @if (!string.IsNullOrEmpty(snap.Ten_Bien_The_Goc))
+                                                                {
+                                                                    <small class="text-muted me-1">(@snap.Ten_Bien_The_Goc)</small>
+                                                                }
+                                                            </span>
+                                                            <span class="badge text-dark">x @snap.So_Luong_Trong_Combo </span>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        </td>
+                                        @if (userRole != "SHIPPER")
+                                        {
+                                            <td class="py-3 text-center text-dark font-weight-bold align-top">
+                                                @ct.Gia_Mua.ToString("#,##0") đ
+                                            </td>
+                                        }
+                                        <td class="py-3 text-center text-dark font-weight-bold align-top">
+                                            x @ct.So_Luong_Mua
+                                        </td>
+                                        @if (userRole != "SHIPPER")
+                                        {
+                                            <td class="py-3 text-right text-danger font-weight-bold align-top">
+                                                @thanhTien.ToString("#,##0") đ
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3 bg-light rounded mt-3 d-flex justify-content-between align-items-center" style="border: 1px solid #e2e8f0;">
+                    <span class="text-dark font-weight-bold text-uppercase" style="font-size: 0.85rem;">Tổng tiền thu khách (Cần thanh toán):</span>
+                    @if (userRole == "SHIPPER" && (Model.Ma_PTTT == "PTTT02" || Model.Ma_PTTT == "PTTT03"))
+                    {
+                        <span class="h4 text-danger font-weight-bold mb-0">0 đ <small class="text-muted fs-6 font-weight-normal">(Đã thanh toán)</small></span>
+                    }
+                    else
+                    {
+                        <span class="h4 text-danger font-weight-bold mb-0">@tongTienDonHang.ToString("#,##0") đ</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- III. NHẬT KÝ HÀNH TRÌNH VẬN HÀNH ĐƠN (ẨN VỚI SHIPPER) -->
+    @if (userRole != "SHIPPER")
+    {
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; background: #ffffff;">
+            <div class="card-header bg-white py-3 border-bottom-0">
+                <h4 class="font-weight-bold text-dark m-0" style="letter-spacing: 0.3px;">
+                    <i class="fas fa-history text-success me-2"></i> III. NHẬT KÝ HÀNH TRÌNH VẬN HÀNH ĐƠN
+                </h4>
+            </div>
+            <div class="card-body p-4 pt-2">
+                @if (Model.LICH_SU_DON_HANG == null || !Model.LICH_SU_DON_HANG.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-folder-open fa-2x mb-2 text-light"></i>
+                        <p class="small mb-0 font-weight-bold">Chưa ghi nhận dữ liệu lịch trình cho đơn hàng này.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="horizontal-timeline mb-3">
+                        @foreach (var log in Model.LICH_SU_DON_HANG)
+                        {
+                            string activeClass = "active-waiting";
+                            string icon = "fa-clock";
+
+                            if (log.Ma_TTDH == "TTDH04") { activeClass = "active-success"; icon = "fa-check"; }
+                            else if (log.Ma_TTDH == "TTDH05") { activeClass = "active-danger"; icon = "fa-times"; }
+                            else if (log.Ma_TTDH == "TTDH03") { activeClass = "active-info"; icon = "fa-truck"; }
+                            else if (log.Ma_TTDH == "TTDH02") { activeClass = "active-info"; icon = "fa-clipboard-check"; }
+
+                            <div class="timeline-step">
+                                <div class="step-icon @activeClass">
+                                    <i class="fas @icon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <div class="font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">
+                                        @(log.TRANG_THAI_DH?.Ten_TTDH ?? "Cập nhật hệ thống")
+                                    </div>
+                                    <div class="text-muted font-weight-bold mb-1" style="font-size: 0.82rem;">
+                                        <i class="far fa-clock mr-0.5"></i> @(log.Thoi_Gian != null ? log.Thoi_Gian.ToString("dd/MM HH:mm") : "---")
+                                    </div>
+                                    <p class="text-secondary small m-0 px-1" style="font-size: 0.88rem; line-height: 1.3;" title="@log.Ghi_Chu">
+                                        @log.Ghi_Chu
+                                    </p>
+                                    <div class="text-primary mt-1" style="font-size: 0.82rem; font-weight: 500;">
+                                        <i class="fas fa-user-shield mr-0.5"></i> @(log.QUAN_TRI?.Ho_Va_Ten ?? "Hệ thống")
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+</div>
+@Html.Partial("~/Views/DON_HANG/_Update.cshtml")
+@section scripts {
+    <script src="~/Scripts/ship.js"></script>
+}
+<style>
+    @@media (min-width: 768px) {
+        .border-right-md {
+            border-right: 1px solid #f1f5f9 !important;
+        }
+    }
+</style>

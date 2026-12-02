@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5612fd7a15554aecb99b80b5e44b5c49" Name="Diagram1">
+        <EntityTypeShape EntityType="WebTMDTModel.BIEN_THE_SP" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.CT_KHUYEN_MAI" Width="1.5" PointX="3" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.CHI_TIET_THONG_SO" Width="1.5" PointX="8.25" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.CHUC_NANG" Width="1.5" PointX="9.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.DANH_MUC" Width="1.5" PointX="0.5" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.DON_HANG" Width="1.5" PointX="5.25" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.HANG_SAN_XUAT" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.HINH_ANH" Width="1.5" PointX="5.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.KHACH_HANG" Width="1.5" PointX="5.25" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.LICH_SU_DON_HANG" Width="1.5" PointX="16.5" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.MENU" Width="1.5" PointX="12" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.NHOM_QUYEN" Width="1.5" PointX="12" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.PHUONG_THUC_TT" Width="1.5" PointX="3" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.QUAN_TRI" Width="1.5" PointX="14.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.SAN_PHAM" Width="1.5" PointX="3" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.THONG_SO_KY_THUAT" Width="1.5" PointX="6" PointY="24.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WebTMDTModel.TRANG_THAI_DH" Width="1.5" PointX="3" PointY="21.375" IsExpanded="true" />
+        <AssociationConnector Association="WebTMDTModel.FK_BienThe_SanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_ChiTiet_SanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_ChiTiet_TSKT" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_SanPham_DanhMuc" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_DonHang_KhachHang" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_DonHang_PTTT" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_DonHang_TTDH" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_LichSu_DonHang" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_SanPham_HangSX" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_HinhAnh_SanPham" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_LichSu_QuanTri" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.FK_LichSu_TrangThai" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.MENU_CHUC_NANG" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.NHOM_QUYEN_CHUC_NANG" ManuallyRouted="false" />
+        <AssociationConnector Association="WebTMDTModel.QUAN_TRI_NHOM_QUYEN" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="WebTMDTModel.C__MigrationHistory" Width="1.5" PointX="10.375" PointY="7.75" />
+        <EntityTypeShape EntityType="WebTMDTModel.AspNetRoles" Width="1.5" PointX="7.375" PointY="14.625" />
+        <EntityTypeShape EntityType="WebTMDTModel.AspNetUserClaims" Width="1.5" PointX="11.875" PointY="13.125" />
+        <EntityTypeShape EntityType="WebTMDTModel.AspNetUserLogins" Width="1.5" PointX="11.875" PointY="16" />
+        <EntityTypeShape EntityType="WebTMDTModel.AspNetUsers" Width="1.5" PointX="9.625" PointY="13.375" />
+        <AssociationConnector Association="WebTMDTModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="WebTMDTModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="WebTMDTModel.AspNetUserRoles" />
+        <EntityTypeShape EntityType="WebTMDTModel.DUNGLUONG" Width="1.5" PointX="7.375" PointY="0.75" />
+        <EntityTypeShape EntityType="WebTMDTModel.MAU_SAC" Width="1.5" PointX="12.375" PointY="7.75" />
+        <AssociationConnector Association="WebTMDTModel.FK_BienThe_DungLuong" />
+        <AssociationConnector Association="WebTMDTModel.FK_BienThe_MauSac" />
+        <EntityTypeShape EntityType="WebTMDTModel.COMBO" Width="1.5" PointX="2.75" PointY="14.75" />
+        <EntityTypeShape EntityType="WebTMDTModel.CHI_TIET_COMBO" Width="1.5" PointX="14.5" PointY="16.625" />
+        <EntityTypeShape EntityType="WebTMDTModel.CHI_TIET_COMBO_DONHANG" Width="1.5" PointX="7.5" PointY="18.75" />
+        <AssociationConnector Association="WebTMDTModel.FK_CTCB_BienThe" />
+        <AssociationConnector Association="WebTMDTModel.FK_Combo_DanhMuc" />
+        <AssociationConnector Association="WebTMDTModel.FK_CTCB_Combo" />
+        <AssociationConnector Association="WebTMDTModel.FK_ChiTietComboDH_ComBo" />
+        <AssociationConnector Association="WebTMDTModel.FK_ChiTietComboDH_DonHang" />
+        <EntityTypeShape EntityType="WebTMDTModel.CTKM_SAN_PHAM" Width="1.5" PointX="5.25" PointY="11.375" />
+        <EntityTypeShape EntityType="WebTMDTModel.CHI_TIET_DON_HANG" Width="1.5" PointX="7.5" PointY="28" />
+        <EntityTypeShape EntityType="WebTMDTModel.GIO_HANG" Width="1.5" PointX="7.5" PointY="4.125" />
+        <AssociationConnector Association="WebTMDTModel.FK_KM_SP_CTKM" />
+        <AssociationConnector Association="WebTMDTModel.FK_ChiTietDH_DonHang" />
+        <AssociationConnector Association="WebTMDTModel.FK_GioHang_KhachHang" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

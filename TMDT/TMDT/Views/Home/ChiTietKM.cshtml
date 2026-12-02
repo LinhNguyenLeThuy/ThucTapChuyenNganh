@@ -1,0 +1,445 @@
+﻿@model TMDT.Models.CTKM
+
+@{
+    ViewBag.Title = Model.TenCTKM;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var now = DateTime.Now;
+    bool isUpcoming = Model.NgayBD > now;
+    bool isExpired = Model.NgayKT < now;
+    bool isActive = !isUpcoming && !isExpired;
+
+    var targetDate = isUpcoming ? Model.NgayBD : Model.NgayKT;
+    var listCombo = ViewBag.DanhSachCombo as List<TMDT.Models.ComboKhuyenMaiItem>;
+}
+
+<style>
+    .promo-banner-container {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+    }
+
+    .promo-banner-img {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+    }
+
+    .promo-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        backdrop-filter: blur(8px);
+    }
+
+    .countdown-box {
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        color: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 20px rgba(255, 65, 108, 0.3);
+    }
+
+    .countdown-item {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 10px;
+        min-width: 65px;
+        text-align: center;
+    }
+
+    .countdown-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: block;
+    }
+
+    .countdown-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .card .accordion {
+        background-color: #ffffff;
+    }
+
+    .product-card, .combo-card {
+        border: 1px solid #f0f0f0;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        background: #fff;
+    }
+
+        .product-card:hover, .combo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+    .product-image-wrapper {
+        height: 150px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: #fff;
+    }
+
+        .product-image-wrapper img {
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+    .combo-components-box {
+        background-color: #f8fafc;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-top: 8px;
+        border: 1px solid #edf2f7;
+    }
+
+    .combo-component-item {
+        font-size: 0.8rem;
+        color: #4a5568;
+        padding: 3px 0;
+    }
+
+        .combo-component-item:not(:last-child) {
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+    .combo-section-title {
+        border-left: 4px solid #ffc107;
+        padding-left: 10px;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.TenCTKM</li>
+        </ol>
+    </nav>
+
+    <!-- Đồng hồ đếm ngược -->
+    <div class="countdown-box text-center mb-4">
+        <h5 class="fw-bold mb-3">
+            @(isUpcoming ? "SỰ KIỆN BẮT ĐẦU SAU" : isExpired ? "SỰ KIỆN ĐÃ KẾT THÚC" : "NHANH TAY! ƯU ĐÃI SẼ KẾT THÚC SAU")
+        </h5>
+
+        @if (!isExpired)
+        {
+            <div class="d-flex justify-content-center gap-2" id="timer">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Ngày</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Giờ</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Phút</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Giây</span>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p class="mb-0 text-white-50">Cảm ơn bạn đã quan tâm. Hãy theo dõi các chương trình tiếp theo nhé!</p>
+        }
+    </div>
+
+    <!-- Banner chương trình -->
+    <div class="promo-banner-container">
+        <img src="~/Images/@(string.IsNullOrEmpty(Model.AnhBanner) ? "default-banner.jpg" : Model.AnhBanner)"
+             class="promo-banner-img"
+             alt="@Model.TenCTKM"
+             onerror="this.src='/Images/default-banner.jpg'">
+
+        @if (isActive)
+        {
+            <span class="promo-badge bg-success text-white">
+                <i class="fas fa-bolt me-1"></i> Đang diễn ra
+            </span>
+        }
+        else if (isUpcoming)
+        {
+            <span class="promo-badge bg-warning text-dark">
+                <i class="fas fa-clock me-1"></i> Sắp diễn ra
+            </span>
+        }
+        else
+        {
+            <span class="promo-badge bg-secondary text-white">
+                <i class="fas fa-times-circle me-1"></i> Đã kết thúc
+            </span>
+        }
+    </div>
+
+    <!-- Thông tin nội dung & điều khoản -->
+    <div class="mb-4">
+        <h1 class="fw-bold mb-3">@Model.TenCTKM</h1>
+        <p class="text-muted mb-3">
+            <i class="far fa-calendar-alt me-2"></i>
+            Thời gian: <strong>@Model.NgayBD.ToString("dd/MM/yyyy HH:mm")</strong>
+            - <strong>@Model.NgayKT.ToString("dd/MM/yyyy HH:mm")</strong>
+        </p>
+
+        <div class="card border-0 rounded-4 p-3 mb-3 bg-light">
+            <h6 class="fw-bold text-dark"><i class="fas fa-info-circle me-2 text-primary"></i>Nội dung ưu đãi</h6>
+            <p class="card-text text-secondary mb-0">@(string.IsNullOrEmpty(Model.NoiDung) ? "Đang cập nhật nội dung..." : Model.NoiDung)</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.DieuKhoan))
+        {
+            <div class="accordion" id="accordionDieuKhoan">
+                <div class="accordion-item border-0 rounded-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-semibold text-dark shadow-none rounded-2 border-0 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            Điều khoản & Điều kiện áp dụng
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionDieuKhoan">
+                        <div class="accordion-body text-secondary pt-2">
+                            @Model.DieuKhoan
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- SECTION 1: CÁC GÓI COMBO KHUYẾN MÃI (NẾU CÓ) -->
+    @if (listCombo != null && listCombo.Any())
+    {
+        <div class="mb-5">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="fw-bold mb-0 combo-section-title">
+                    <i class="fas fa-cubes text-warning me-2"></i>Gói Combo Khuyến Mãi (@listCombo.Count)
+                </h4>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                @foreach (var cb in listCombo)
+                {
+                    <div class="col mb-3">
+                        <div class="card h-100 combo-card position-relative p-2">
+                            @if (cb.Muc_Giam > 0)
+                            {
+                                string nhanGiam = cb.Don_Vi == "%" ? $"-{cb.Muc_Giam:0}%" : "Khuyến mãi";
+                                <span class="position-absolute badge font-weight-bold px-2.5 py-1.5"
+                                      style="top: 12px; right: 12px; border-radius: 6px; z-index: 5; background-color: #fff5f5; color: #e53e3e; border: 1px solid #fed7d7; font-size: 0.8rem;">
+                                    <i class="fas fa-tags me-1"></i> @nhanGiam
+                                </span>
+                            }
+
+                            <div class="row no-gutters align-items-center h-100">
+                                <div class="col-4">
+                                    <div class="product-image-wrapper h-100 p-1">
+                                        <a href="@Url.Action("Detail", "Home", new { id = cb.Ma_Com_Bo })">
+                                            <img src="@Url.Content("~/Images/" + cb.Hinh_Anh)" alt="@cb.Ten_Com_Bo" onerror="this.src='/Images/no-image.jpg'">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-8">
+                                    <div class="card-body p-2 d-flex flex-column justify-content-between h-100">
+                                        <div>
+                                            <small class="text-warning font-weight-bold text-uppercase mb-1 d-block" style="font-size:0.75rem;">GÓI COMBO TIẾT KIỆM</small>
+                                            <a href="@Url.Action("Detail", "Home", new { id = cb.Ma_Com_Bo })" class="text-decoration-none">
+                                                <h6 class="card-title text-dark font-weight-bold text-truncate mb-1" title="@cb.Ten_Com_Bo">@cb.Ten_Com_Bo</h6>
+                                            </a>
+
+                                            <div class="mb-2">
+                                                @if (cb.Gia_Goc_Combo > cb.Gia_Khuyen_Mai)
+                                                {
+                                                    <span class="h5 text-danger font-weight-bold me-2 mb-0">@cb.Gia_Khuyen_Mai.ToString("#,##0")đ</span>
+                                                    <del class="text-muted small" style="font-size: 0.82rem;">@cb.Gia_Goc_Combo.ToString("#,##0")đ</del>
+                                                }
+                                                else
+                                                {
+                                                    <span class="h5 text-dark font-weight-bold mb-0">@cb.Gia_Goc_Combo.ToString("#,##0")đ</span>
+                                                }
+                                            </div>
+
+                                            <!-- Danh sách thành phần của Combo -->
+                                            @if (cb.DanhSachThanhPhan != null && cb.DanhSachThanhPhan.Any())
+                                            {
+                                                <div class="combo-components-box">
+                                                    <div class="font-weight-bold text-secondary mb-1" style="font-size:0.75rem;">Sản phẩm đi kèm:</div>
+                                                    @foreach (var tp in cb.DanhSachThanhPhan)
+                                                    {
+                                                        <div class="combo-component-item text-truncate" title="@tp.TenSanPham (@tp.TenBienThe)">
+                                                            <i class="fas fa-check-circle text-success me-1"></i>
+                                                            <strong>x @tp.SoLuong</strong> @tp.TenSanPham
+                                                            @if (!string.IsNullOrEmpty(tp.TenBienThe))
+                                                            {
+                                                                <small class="text-muted">(@tp.TenBienThe)</small>
+                                                            }
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <div class="mt-2">
+                                            @using (Html.BeginForm("AddToGioHang", "GIO_HANG", FormMethod.Post))
+                                            {
+                                                <input type="hidden" name="maDoiTuong" value="@cb.Ma_Com_Bo" />
+                                                <input type="hidden" name="loaiDoiTuong" value="COMBO" />
+                                                <input type="hidden" name="soLuong" value="1" />
+                                                <button type="submit" class="btn btn-sm btn-outline-warning text-dark font-weight-bold w-100" style="border-radius: 8px;">
+                                                    <i class="fas fa-cart-plus me-1"></i> Thêm Combo Vào Giỏ
+                                                </button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- SECTION 2: DANH SÁCH SẢN PHẨM KHUYẾN MÃI (BIẾN THỂ LẺ) -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="fw-bold mb-0">
+            <i class="fas fa-mobile-alt text-primary me-2"></i>Sản Phẩm Ưu Đãi (@(Model.SanPhamKhuyenMai?.Count ?? 0))
+        </h4>
+    </div>
+
+    @if (Model.SanPhamKhuyenMai != null && Model.SanPhamKhuyenMai.Any())
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach (var sp in Model.SanPhamKhuyenMai)
+            {
+                <div class="col mb-3">
+                    <div class="card h-100 product-card position-relative" style="cursor: pointer;">
+
+                        @if (!string.IsNullOrEmpty(sp.Nhan_Khuyen_Mai))
+                        {
+                            <span class="position-absolute badge font-weight-bold px-2.5 py-1.5"
+                                  style="top: 12px; right: 12px; border-radius: 6px; z-index: 5; background-color: #fff5f5; color: #e53e3e; border: 1px solid #fed7d7; font-size: 0.8rem;">
+                                <i class="fas fa-tags me-1"></i> @sp.Nhan_Khuyen_Mai
+                            </span>
+                        }
+
+                        <a href="@Url.Action("Detail", "Home", new { id = sp.Ma_San_Pham })" class="text-decoration-none text-reset flex-grow-1 d-flex flex-column">
+                            <div class="product-image-wrapper">
+                                @if (!string.IsNullOrEmpty(sp.Anh_Dai_Dien))
+                                {
+                                    <img src="@Url.Content("~/Images/" + sp.Anh_Dai_Dien)" alt="@sp.Ten_San_Pham">
+                                }
+                                else
+                                {
+                                    <img src="@Url.Content("~/Images/Products/default.png")" alt="No image">
+                                }
+                            </div>
+
+                            <div class="card-body pt-0 pb-0 d-flex flex-column justify-content-between text-left">
+                                <div>
+                                    <small class="text-primary font-weight-bold uppercase mb-1 d-block">@sp.Ten_Hang_SX</small>
+                                    <h6 class="card-title text-dark font-weight-bold text-truncate mb-2" title="@sp.Ten_San_Pham">@sp.Ten_San_Pham</h6>
+
+                                    <div>
+                                        @if (sp.Gia_Goc > 0)
+                                        {
+                                            if (!string.IsNullOrEmpty(sp.Nhan_Khuyen_Mai))
+                                            {
+                                                <div class="d-flex flex-column" style="gap: 2px;">
+                                                    <span class="h5 text-danger font-weight-bold mb-0">@sp.Gia_Ban_Thuc_Te.ToString("#,##0")đ</span>
+                                                    <del class="text-muted small" style="font-size: 0.82rem;">@sp.Gia_Goc.ToString("#,##0")đ</del>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <span class="h5 text-dark font-weight-bold mb-0">@sp.Gia_Goc.ToString("#,##0") đ</span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted font-italic small">Liên hệ cửa hàng</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <div class="card-footer bg-transparent border-top-0 pt-0 pb-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted" style="font-size: 0.75rem;">
+                                    <i class="fas fa-warehouse me-1 text-success"></i>
+                                    @(sp.So_Luong_Kho > 0 ? "Còn hàng" : "Hết hàng")
+                                </small>
+
+                                <button type="button" class="btn btn-sm btn-outline-secondary btn-compare"
+                                        data-id="@sp.Ma_San_Pham"
+                                        title="So sánh cấu hình máy"
+                                        style="border-radius: 6px; width: 34px; height: 30px; padding: 0; z-index: 10; position: relative;">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (listCombo == null || !listCombo.Any())
+    {
+        <div class="text-center py-5 bg-light rounded-4">
+            <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">Chưa có sản phẩm hoặc gói Combo nào áp dụng cho chương trình này.</h5>
+        </div>
+    }
+</div>
+
+<!-- Script Countdown Timer -->
+@if (!isExpired)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const targetDate = new Date("@targetDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+
+            const timer = setInterval(function () {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    location.reload();
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }, 1000);
+        });
+    </script>
+}

@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Quản lý hệ thống danh mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- CSS TÙY CHỈNH CHO CÁC TAB MANAGEMENT -->
+<style>
+    .custom-admin-tabs {
+        border-bottom: 2px solid #e9ecef;
+        gap: 8px;
+    }
+
+        .custom-admin-tabs .nav-link {
+            color: #6c757d;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0 !important;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            top: 2px; /* Đè lên border-bottom của ul */
+        }
+
+            .custom-admin-tabs .nav-link i {
+                font-size: 1.1rem;
+                transition: transform 0.2s ease;
+            }
+
+            /* Hiệu ứng khi Hover */
+            .custom-admin-tabs .nav-link:hover {
+                color: #4e73df;
+                background-color: #fff;
+                border-color: #d1d3e2;
+            }
+
+                .custom-admin-tabs .nav-link:hover i {
+                    transform: translateY(-1px);
+                }
+
+            /* Đang Active Tab */
+            .custom-admin-tabs .nav-link.active {
+                color: #4e73df !important;
+                background-color: #fff !important;
+                border-color: #e9ecef #e9ecef #fff #e9ecef !important;
+                border-top: 3px solid #4e73df !important; /* Vệt màu nhấn phía trên */
+                box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.03);
+            }
+
+    /* Khung nội dung Tab */
+    .tab-content-wrapper {
+        background: #fff;
+        border-radius: 0 0 12px 12px;
+        padding-top: 15px;
+    }
+</style>
+
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-header bg-white py-3 border-0">
+        <h5 class="font-weight-bold text-dark m-0">
+            <i class="fas fa-boxes text-primary me-2"></i>Quản lý danh mục chung
+        </h5>
+    </div>
+
+    <div class="card-body p-4 pt-1">
+        <!-- THANH TAB HIỆN ĐẠI -->
+        <ul class="nav nav-tabs custom-admin-tabs nav-justified" id="custom-tab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="tab-hang-tab" data-toggle="tab" href="#tab-hang" role="tab">
+                    <i class="fas fa-copyright text-info me-2"></i> <span>Hãng sản xuất</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-danhmuc-tab" data-toggle="tab" href="#tab-danhmuc" role="tab">
+                    <i class="fas fa-folder text-warning me-2"></i> <span>Phân loại </span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-mausac-tab" data-toggle="tab" href="#tab-mausac" role="tab">
+                    <i class="fas fa-palette text-danger me-2"></i> <span>Màu sắc</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="tab-dungluong-tab" data-toggle="tab" href="#tab-dungluong" role="tab">
+                    <i class="fas fa-hdd text-success me-2"></i> <span>Dung lượng</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- KHU VỰC HIỂN THỊ NỘI DUNG DƯỚI TAB -->
+        <div class="tab-content tab-content-wrapper" id="custom-tabContent">
+
+            <!-- TAB 1: HÃNG SẢN XUẤT -->
+            <div class="tab-pane fade show active" id="tab-hang" role="tabpanel">
+                @Html.Action("Index", "HANG_SAN_XUAT")
+            </div>
+
+            <!-- TAB 2: PHÂN LOẠI / DANH MỤC -->
+            <div class="tab-pane fade" id="tab-danhmuc" role="tabpanel">
+                @Html.Action("Index", "DANH_MUC")
+            </div>
+
+            <!-- TAB 3: MÀU SẮC -->
+            <div class="tab-pane fade" id="tab-mausac" role="tabpanel">
+                @Html.Action("Index", "MAU_SAC")
+            </div>
+
+            <!-- TAB 4: DUNG LƯỢNG -->
+            <div class="tab-pane fade" id="tab-dungluong" role="tabpanel">
+                @Html.Action("Index", "DUNGLUONGs")
+            </div>
+
+        </div>
+    </div>
+</div>

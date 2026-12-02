@@ -1,0 +1,285 @@
+﻿@model TMDT.Models.SoSanhViewModel
+@{
+    ViewBag.Title = "So Sánh Cấu Hình Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Gom nhóm tất cả mã thông số kỹ thuật từ 2 sản phẩm
+    var allSpecNames = new List<string>();
+    if (Model.ThongSoKyThuat1 != null)
+    {
+        allSpecNames.AddRange(Model.ThongSoKyThuat1.Select(t => t.Ma_TSKT));
+    }
+    if (Model.ThongSoKyThuat2 != null)
+    {
+        allSpecNames.AddRange(Model.ThongSoKyThuat2.Select(t => t.Ma_TSKT));
+    }
+    allSpecNames = allSpecNames.Distinct().ToList();
+}
+
+<style>
+    .compare-table {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .compare-header-card {
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+        z-index: 10;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-compare-img {
+        height: 160px;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+    }
+
+        .product-compare-img:hover {
+            transform: scale(1.05);
+        }
+
+    .spec-group-title {
+        background-color: #f1f5f9;
+        color: #1e293b;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+    }
+
+    .spec-name-col {
+        width: 25%;
+        background-color: #f8fafc;
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.9rem;
+        vertical-align: middle !important;
+    }
+
+    .spec-val-col {
+        width: 37.5%;
+        vertical-align: middle !important;
+        font-size: 0.9rem;
+        color: #334155;
+    }
+
+    .compare-table tbody tr:hover td {
+        background-color: #f0fdf4 !important;
+    }
+</style>
+
+<div class="container my-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0 mb-3 small">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">So sánh sản phẩm</li>
+        </ol>
+    </nav>
+
+    <div class="text-center mb-4">
+        <h3 class="font-weight-bold text-dark">SO SÁNH CẤU HÌNH CHI TIẾT</h3>
+        
+    </div>
+
+    <div class="table-responsive shadow-sm rounded-lg">
+        <table class="table table-bordered compare-table mb-0">
+            <thead class="compare-header-card">
+                <tr>
+                    <th class="spec-name-col text-center align-middle">
+                        <i class="fas fa-balance-scale fa-2x text-primary mb-2 d-block"></i> 
+                        <span>Sản phẩm so sánh</span>
+                    </th>
+
+                    <!-- SẢN PHẨM 1 -->
+                    <th class="spec-val-col text-center p-3">
+                        @if (Model.SanPham1 != null)
+                        {
+                            <div class="position-relative">
+                                <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham1.Ma_San_Pham })">
+                                    <img src="@Url.Content("~/Images/" + (string.IsNullOrEmpty(Model.SanPham1.Anh_Dai_Dien) ? "Products/default.png" : Model.SanPham1.Anh_Dai_Dien))"
+                                         alt="@Model.SanPham1.Ten_San_Pham" class="product-compare-img mb-2" />
+                                </a>
+                                
+                                <h6 class="font-weight-bold text-dark text-truncate mb-2" title="@Model.SanPham1.Ten_San_Pham">
+                                    <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham1.Ma_San_Pham })" class="text-reset text-decoration-none">
+                                        @Model.SanPham1.Ten_San_Pham
+                                    </a>
+                                </h6>
+                                <div class="mb-2">
+                                    <span class="h5 text-danger font-weight-bold">@Model.SanPham1.Gia_Ban_Thuc_Te.ToString("#,##0") đ</span>
+                                    @if (Model.SanPham1.Gia_Goc > Model.SanPham1.Gia_Ban_Thuc_Te)
+                                    {
+                                        <br /><del class="text-muted small">@Model.SanPham1.Gia_Goc.ToString("#,##0") đ</del>
+                                    }
+                                </div>
+                                <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham1.Ma_San_Pham })" class="btn btn-sm btn-outline-primary px-3 font-weight-bold rounded-pill">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="py-4 text-muted">
+                                <i class="fas fa-plus-circle fa-3x mb-2 text-muted opacity-50"></i> 
+                                <p class="mb-0 small">Chưa chọn sản phẩm thứ nhất</p>
+                            </div>
+                        }
+                    </th>
+
+                    <!-- SẢN PHẨM 2 -->
+                    <th class="spec-val-col text-center p-3">
+                        @if (Model.SanPham2 != null)
+                        {
+                            <div class="position-relative">
+                                <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham2.Ma_San_Pham })">
+                                    <img src="@Url.Content("~/Images/" + (string.IsNullOrEmpty(Model.SanPham2.Anh_Dai_Dien) ? "Products/default.png" : Model.SanPham2.Anh_Dai_Dien))"
+                                         alt="@Model.SanPham2.Ten_San_Pham" class="product-compare-img mb-2" />
+                                </a>
+                                
+                                <h6 class="font-weight-bold text-dark text-truncate mb-2" title="@Model.SanPham2.Ten_San_Pham">
+                                    <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham2.Ma_San_Pham })" class="text-reset text-decoration-none">
+                                        @Model.SanPham2.Ten_San_Pham
+                                    </a>
+                                </h6>
+                                <div class="mb-2">
+                                    <span class="h5 text-danger font-weight-bold">@Model.SanPham2.Gia_Ban_Thuc_Te.ToString("#,##0") đ</span>
+                                    @if (Model.SanPham2.Gia_Goc > Model.SanPham2.Gia_Ban_Thuc_Te)
+                                    {
+                                        <br /><del class="text-muted small">@Model.SanPham2.Gia_Goc.ToString("#,##0") đ</del>
+                                    }
+                                </div>
+                                <a href="@Url.Action("Detail", "Home", new { id = Model.SanPham2.Ma_San_Pham })" class="btn btn-sm btn-outline-primary px-3 font-weight-bold rounded-pill">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="py-4 text-muted">
+                                <i class="fas fa-plus-circle fa-3x mb-2 text-muted opacity-50"></i>
+                                <p class="mb-0 small">Chưa chọn sản phẩm thứ hai</p>
+                            </div>
+                        }
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- THÔNG TIN CHUNG -->
+                <tr>
+                    <td colspan="3" class="spec-group-title py-2 px-3">
+                        <i class="fas fa-info-circle me-2 text-primary"></i> Thông tin cơ bản
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="spec-name-col px-3">Hãng sản xuất</td>
+                    <td class="spec-val-col text-center font-weight-bold">
+                        @(Model.SanPham1?.Ten_Hang_SX ?? "---")
+                    </td>
+                    <td class="spec-val-col text-center font-weight-bold">
+                        @(Model.SanPham2?.Ten_Hang_SX ?? "---")
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="spec-name-col px-3">Tình trạng kho hàng</td>
+                    <td class="spec-val-col text-center">
+                        @if (Model.SanPham1 != null)
+                        {
+                            <span class="badge @(Model.SanPham1.So_Luong_Kho > 0 ? "badge-success" : "badge-secondary") p-2">
+                                @(Model.SanPham1.So_Luong_Kho > 0 ? "Còn hàng" : "Tạm hết hàng")
+                            </span>
+                        }
+                        else
+                        { <span>---</span>}
+                    </td>
+                    <td class="spec-val-col text-center">
+                        @if (Model.SanPham2 != null)
+                        {
+                            <span class="badge @(Model.SanPham2.So_Luong_Kho > 0 ? "badge-success" : "badge-secondary") p-2">
+                                @(Model.SanPham2.So_Luong_Kho > 0 ? "Còn hàng" : "Tạm hết hàng")
+                            </span>
+                        }
+                        else
+                        { <span>---</span>}
+                    </td>
+                </tr>
+
+                <!-- THÔNG SỐ KỸ THUẬT  -->
+                <tr class="spec-group-title cursor-pointer" data-toggle="collapse" data-target=".collapse-spec-rows" aria-expanded="true" style="cursor: pointer;">
+                    <td colspan="3" class="py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>
+                                <i class="fas fa-microchip me-2 text-primary"></i> Thông số kỹ thuật chi tiết
+                            </span>
+                            <span class="btn-collapse-toggle text-primary small font-weight-bold">
+                                <i class="fas fa-chevron-up ml-1 toggle-icon"></i>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+
+                @if (allSpecNames.Any())
+                {
+                    foreach (var specName in allSpecNames)
+                    {
+                        var spec1 = Model.ThongSoKyThuat1?.FirstOrDefault(t => t.Ma_TSKT == specName);
+                        var spec2 = Model.ThongSoKyThuat2?.FirstOrDefault(t => t.Ma_TSKT == specName);
+
+                        var tenThongSo = spec1?.THONG_SO_KY_THUAT?.Ten_TSKT
+                                      ?? spec2?.THONG_SO_KY_THUAT?.Ten_TSKT
+                                      ?? "Thông số khác";
+
+                        var val1 = spec1?.Noi_Dung;
+                        var val2 = spec2?.Noi_Dung;
+
+                        <tr class="collapse show collapse-spec-rows">
+                            <td class="spec-name-col px-3">
+                                @tenThongSo
+                            </td>
+                            <td class="spec-val-col text-center @(!string.IsNullOrEmpty(val1) && val1 == val2 ? "text-dark" : "font-weight-bold text-secondary")">
+                                @(string.IsNullOrEmpty(val1) ? "---" : val1)
+                            </td>
+                            <td class="spec-val-col text-center @(!string.IsNullOrEmpty(val2) && val1 == val2 ? "text-dark" : "font-weight-bold text-secondary")">
+                                @(string.IsNullOrEmpty(val2) ? "---" : val2)
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="collapse show collapse-spec-rows">
+                        <td class="spec-name-col px-3">Cấu hình chi tiết</td>
+                        <td class="spec-val-col text-center text-muted font-italic">Đang cập nhật...</td>
+                        <td class="spec-val-col text-center text-muted font-italic">Đang cập nhật...</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary px-4 py-2 font-weight-bold shadow-sm" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left me-2"></i> Quay lại danh sách sản phẩm
+        </a>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Lắng nghe sự kiện gập / mở collapse của Bootstrap
+            $('.collapse-spec-rows').on('hidden.bs.collapse', function () {
+                $('.toggle-icon').removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            });
+
+            $('.collapse-spec-rows').on('shown.bs.collapse', function () {
+                $('.toggle-icon').removeClass('fa-chevron-down').addClass('fa-chevron-up');
+            });
+        });
+    </script>
+}

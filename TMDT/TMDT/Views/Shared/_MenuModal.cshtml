@@ -1,0 +1,29 @@
+﻿<div class="modal fade" id="modalMenu" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark" id="titleMenuModal"><i class="fas fa-folder text-success me-2"></i>Thêm Menu Mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="popSharedModeMenu" value="create" />
+                <div class="form-group mb-2">
+                    <label class="small font-weight-bold mb-1">Mã Menu (Tự động tạo)</label>
+                    <input type="text" id="popSharedMaMenu" name="Ma_Menu" value="@Model.Ma_Menu" class="form-control bg-light font-weight-bold text-dark text-uppercase" readonly="readonly" style="border-radius: 6px;" />
+                </div>
+                <div class="form-group mb-2">
+                    <label class="small font-weight-bold mb-1">Tên hiển thị Menu <span class="text-danger">*</span></label>
+                    <input type="text" id="popSharedTenMenu" class="form-control" placeholder="Ví dụ: Quản lý kho" style="border-radius: 6px;" />
+                </div>
+                <div class="form-group mb-0">
+                    <label class="small font-weight-bold mb-1">Đường dẫn URL <span class="text-danger">*</span></label>
+                    <input type="text" id="popSharedUrlMenu" class="form-control font-mono" placeholder="/Admin/Warehouse" style="border-radius: 6px;" />
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light font-weight-bold btn-sm px-3" data-dismiss="modal" style="border-radius: 6px;">Đóng</button>
+                <button type="button" id="btnSharedSaveMenu" class="btn btn-success font-weight-bold btn-sm px-3" style="border-radius: 6px; background-color: #28a745; border: none;">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿<!-- MODAL CẬP NHẬT TIẾN ĐỘ ĐƠN HÀNG DÀNH CHO SHIPPER -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1" role="dialog" aria-labelledby="updateStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 16px; border: none; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+            @using (Html.BeginForm("CapNhatTienDo", "DON_HANG", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="modal-hidden-order-id" name="id" value="" />
+
+                <div class="modal-header bg-warning text-white p-3 border-0">
+                    <h5 class="modal-title font-weight-bold" id="updateStatusModalLabel" style="font-size: 1rem; letter-spacing: 0.5px;">
+                        <i class="fas fa-shipping-fast me-2"></i>CẬP NHẬT TIẾN ĐỘ ĐƠN HÀNG <span id="modal-display-order-id"></span>
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="outline: none; background: transparent; border: none; font-size: 1.5rem;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body p-4 bg-light">
+                    <div class="form-group mb-3">
+                        <label class="font-weight-bold text-dark small mb-1">Trạng thái cập nhật mới <span class="text-danger">*</span></label>
+                        <select name="maTrangThaiMoi" id="select-maTrangThaiMoi" class="form-control" style="border-radius: 8px; height: 42px; font-size: 0.9rem;" required>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold text-dark small mb-1">Ghi chú lịch trình <span class="text-muted font-weight-normal">(Tùy chọn)</span></label>
+                        <textarea name="ghiChu" id="textarea-ghiChu" class="form-control" rows="3"
+                                  placeholder="Nhập chi tiết tiến độ (ví dụ: Khách hẹn giao chiều, Đã thu tiền COD...)"
+                                  style="border-radius: 8px; font-size: 0.9rem;"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer p-3 bg-white d-flex justify-content-end gap-2 border-top-0">
+                    <button type="button" class="btn btn-sm btn-secondary font-weight-bold px-3" data-dismiss="modal" style="border-radius: 8px; height: 36px;">Hủy bỏ</button>
+                    <button type="submit" class="btn btn-sm btn-warning text-white font-weight-bold px-4" style="border-radius: 8px; height: 36px; background-color: #f59e0b; border: none;">
+                        <i class="fas fa-save mr-1"></i> Lưu trạng thái
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

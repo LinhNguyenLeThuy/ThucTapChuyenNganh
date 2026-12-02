@@ -1,0 +1,74 @@
+﻿@model TMDT.Models.DON_HANG
+
+@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    decimal tongTien = ViewBag.TongTien ?? 0;
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .success-card {
+        max-width: 620px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .success-icon {
+        font-size: 4.5rem;
+        color: #10b981;
+    }
+
+    .info-summary-box {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="container my-5 text-center">
+    <div class="card success-card border-0 p-4 p-md-5 mx-auto">
+        <i class="fas fa-check-circle success-icon mb-3"></i>
+        <h3 class="fw-bold text-dark mb-2">ĐẶT HÀNG THÀNH CÔNG!</h3>
+        <p class="text-secondary mb-1">Cảm ơn bạn đã tin tưởng mua sắm tại cửa hàng.</p>
+        <p class="text-muted small">Mã đơn hàng của bạn: <strong class="text-primary font-weight-bold">#@Model.Ma_Don_Hang</strong></p>
+
+        <!-- KHỐI TÓM TẮT THÔNG TIN -->
+        <div class="info-summary-box p-3 text-left my-4 small">
+            <div class="row mb-1">
+                <div class="col-4 text-muted">Người nhận:</div>
+                <div class="col-8 font-weight-bold text-dark">@Model.Ten_Nguoi_Nhan (@Model.SDT_Nhan)</div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-4 text-muted">Địa chỉ giao:</div>
+                <div class="col-8 text-dark">@Model.Dia_Chi_Giao</div>
+            </div>
+            <div class="row mb-1">
+                <div class="col-4 text-muted">Phương thức TT:</div>
+                <div class="col-8 text-dark">@(Model.PHUONG_THUC_TT?.Ten_PTTT ?? "Thanh toán trực tiếp")</div>
+            </div>
+            <div class="row">
+                <div class="col-4 text-muted">Tổng cần thanh toán:</div>
+                <div class="col-8 font-weight-bold text-danger fs-6">@tongTien.ToString("N0")đ</div>
+            </div>
+        </div>
+
+        <p class="small text-muted mb-4">
+            Bộ phận chăm sóc khách hàng sẽ liên hệ qua SĐT <strong>@Model.SDT_Nhan</strong> để xác nhận đơn hàng trước khi đi giao.
+        </p>
+
+        <!-- NÚT ĐIỀU HƯỚNG -->
+        <div class="d-flex justify-content-center gap-2">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary px-4 py-2 rounded-pill font-weight-bold">
+                <i class="fas fa-home mr-1"></i> Trang chủ
+            </a>
+            <a href="@Url.Action("TrackOrder", "Home", new { sdt = Model.SDT_Nhan })" class="btn btn-primary px-4 py-2 rounded-pill font-weight-bold">
+                <i class="fas fa-search-location mr-1"></i> Theo dõi đơn hàng
+            </a>
+        </div>
+    </div>
+</div>

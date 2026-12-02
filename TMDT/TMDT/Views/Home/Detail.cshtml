@@ -1,0 +1,859 @@
+﻿@model TMDT.Models.SanPhamChiTietViewModel
+
+@{
+    ViewBag.Title = Model.IsCombo ? Model.ComboDetail?.Ten_Com_Bo : Model.SanPham?.Ten_San_Pham;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS Tùy chỉnh Nâng cao UI */
+    .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+        .breadcrumb-item a:hover {
+            color: #0d6efd;
+        }
+
+    .main-img-box {
+        background-color: #ffffff;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .main-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 8px;
+        }
+
+    .thumb-img {
+        width: 68px;
+        height: 68px;
+        object-fit: contain;
+        object-position: center;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 4px;
+        background: #fff;
+    }
+
+        .thumb-img:hover, .thumb-img.active {
+            border-color: #0d6efd;
+            transform: scale(1.05);
+        }
+
+    .btn-variant {
+        border: 1.5px solid #dee2e6;
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        color: #333;
+        background-color: #fff;
+        transition: all 0.2s ease;
+        position: relative;
+    }
+
+        .btn-variant:hover {
+            border-color: #0d6efd;
+            color: #0d6efd;
+            background-color: #f8faff;
+        }
+
+        .btn-variant.active {
+            border-color: #0d6efd;
+            background-color: #f0f6ff;
+            color: #0d6efd;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(13, 110, 253, 0.15);
+        }
+
+    .qty-btn {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px !important;
+    }
+
+    .qty-input {
+        border-left: none !important;
+        border-right: none !important;
+        font-weight: 600;
+    }
+
+    .btn-action-add {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px 20px;
+        transition: all 0.25s ease;
+    }
+
+    .btn-action-buy {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+        border: none;
+        transition: all 0.25s ease;
+    }
+
+        .btn-action-buy:hover {
+            background: linear-gradient(135deg, #d62828 0%, #b71c1c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(214, 40, 40, 0.3);
+        }
+
+    .btn-action-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(13, 110, 253, 0.2);
+    }
+
+    .related-card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+        }
+
+    .sale-price {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #dc3545;
+        line-height: 1;
+    }
+
+    .original-price {
+        font-size: 1rem;
+        color: #8b8b8b;
+        text-decoration: line-through;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    .sale-badge {
+        background: #dc3545;
+        color: #fff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: .85rem;
+        font-weight: 600;
+        margin-bottom: 3px;
+    }
+
+    .color-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        vertical-align: middle;
+    }
+
+    .btn-color {
+        border-radius: 50rem !important;
+        padding: 6px 16px !important;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* CSS dành riêng cho Gói Combo */
+    .combo-component-card {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+    }
+
+    .hover-primary:hover {
+        color: #0d6efd !important;
+        text-decoration: underline !important;
+    }
+
+    /* ĐỊNH DẠNG THANH CUỘN CHO DANH SÁCH THÀNH PHẦN COMBO */
+    .combo-scroll-container {
+        max-height: 240px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+        .combo-scroll-container::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .combo-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .combo-scroll-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+            .combo-scroll-container::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+</style>
+
+<div class="container my-4">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb bg-transparent p-0 mb-0" style="font-size: 0.9rem;">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Home")"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
+            </li>
+            @if (Model.IsCombo)
+            {
+                if (!string.IsNullOrEmpty(Model.ComboDetail?.Ma_Danh_Muc))
+                {
+                    <li class="breadcrumb-item">
+                        <a href="@Url.Action("Index", "Home", new { maDanhMuc = Model.ComboDetail.Ma_Danh_Muc })">
+                            Gói Combo Tiết Kiệm
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Gói Combo Tiết Kiệm</a></li>
+                }
+                <li class="breadcrumb-item active text-truncate" style="max-width: 300px;">@Model.ComboDetail.Ten_Com_Bo</li>
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(Model.SanPham?.Ma_Danh_Muc))
+                {
+                    <li class="breadcrumb-item">
+                        <a href="@Url.Action("Index", "Home", new { maDanhMuc = Model.SanPham.Ma_Danh_Muc })">
+                            @(Model.SanPham?.DANH_MUC?.Ten_Danh_Muc ?? "Sản phẩm")
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Sản phẩm</a></li>
+                }
+                <li class="breadcrumb-item active text-truncate" style="max-width: 300px;">@Model.SanPham.Ten_San_Pham</li>
+            }
+        </ol>
+    </nav>
+
+    @if (Model.IsCombo && Model.ComboDetail != null)
+    {
+        <!-- ========================================================================= -->
+        <!-- GIAO DIỆN HIỂN THỊ CHI TIẾT GÓI COMBO                                    -->
+        <!-- ========================================================================= -->
+        <div class="row bg-white p-4 rounded-4 shadow-sm border">
+            <!-- Ảnh Combo -->
+            <div class="col-lg-6 col-md-6 mb-4 mb-md-0">
+                <div class="main-img-box border">
+                    <img id="imgComboMain" src="@Url.Content("~/Images/" + Model.ComboDetail.Hinh_Anh)" alt="@Model.ComboDetail.Ten_Com_Bo" onerror="this.src='/Images/no-image.jpg'" />
+                </div>
+            </div>
+
+            <!-- Thông tin & Thao tác Mua Combo -->
+            <div class="col-lg-6 col-md-6 ps-lg-4">
+                <span class="badge bg-warning text-dark px-3 py-1.5 font-weight-bold mb-2" style="font-size: 0.85rem; border-radius: 8px;">
+                    <i class="fas fa-cubes me-1"></i> GÓI COMBO TIẾT KIỆM
+                </span>
+                <h2 class="fw-bold text-dark fs-3 mb-2">@Model.ComboDetail.Ten_Com_Bo</h2>
+
+                <div class="d-flex align-items-end flex-wrap mb-3">
+                    <span id="lblGiaThucTe" class="sale-price">
+                        @Model.GiaBanThucTeMacDinh.ToString("N0") đ
+                    </span>&ensp;
+                    <span id="lblGiaGoc"
+                          class="original-price ms-3"
+                          style="@(Model.GiaGocMacDinh == Model.GiaBanThucTeMacDinh ? "display:none;" : "display:inline-block;")">
+                        @Model.GiaGocMacDinh.ToString("N0") đ
+                    </span>&ensp;
+                    <span id="lblNhanKM"
+                          class="sale-badge"
+                          style="@(string.IsNullOrEmpty(Model.NhanKhuyenMai) ? "display:none;" : "display:inline-block;")">
+                        @Model.NhanKhuyenMai
+                    </span>
+                </div>
+
+                <!-- Danh sách các linh kiện / biến thể thành phần trong Combo (Có thanh cuộn) -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark small mb-2 d-block">Danh sách sản phẩm trong gói Combo này:</label>
+                    <div class="d-flex flex-column gap-2 combo-scroll-container">
+                        @if (Model.ComboDetail.DanhSachThanhPhan != null && Model.ComboDetail.DanhSachThanhPhan.Any())
+                        {
+                            foreach (var tp in Model.ComboDetail.DanhSachThanhPhan)
+                            {
+                                <div class="combo-component-card d-flex align-items-center justify-content-between p-2 mb-2 border rounded-3 bg-light">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <!-- Hình ảnh biến thể thành phần -->
+                                        <div style="width: 55px; height: 55px; flex-shrink: 0; background: #fff; border-radius: 8px; overflow: hidden;" class="border d-flex align-items-center justify-content-center p-1 mx-2">
+                                            <img src="@Url.Content("~/Images/" + (string.IsNullOrEmpty(tp.HinhAnh) ? "Products/default.png" : tp.HinhAnh))"
+                                                 alt="@tp.TenSanPham"
+                                                 style="max-width: 100%; max-height: 100%; object-fit: contain;"
+                                                 onerror="this.src='/Images/Products/default.png'" />
+                                        </div>
+
+                                        <!-- Thông tin & Link chi tiết -->
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(tp.MaSanPham))
+                                            {
+                                                <a href="@Url.Action("Detail", "Home", new { id = tp.MaSanPham })"
+                                                   class="fw-bold text-dark px-2 text-decoration-none font-weight-bold hover-primary d-block"
+                                                   style="font-size: 0.92rem;"
+                                                   title="Xem chi tiết sản phẩm">
+                                                    @tp.TenSanPham &ensp; x @tp.SoLuong<i class="bi bi-box-arrow-up-right text-muted small ms-1" style="font-size: 0.75rem;"></i>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <div class="fw-bold text-dark" style="font-size: 0.92rem;">@tp.TenSanPham &ensp; x @tp.SoLuong</div>
+                                            }
+
+                                            <div class="d-flex align-items-center gap-2 me-1">
+                                                @if (!string.IsNullOrEmpty(tp.TenBienThe))
+                                                {
+                                                    <small class="text-dark   px-2 py-0.5 " style="font-size: 0.82rem;">
+                                                        @tp.TenBienThe
+                                                    </small>
+                                                }
+                                                <!-- Giá gốc của biến thể -->
+                                                <div class="ms-5">
+                                                    <small class="text-danger px-2 fw-bold " style="font-size: 0.82rem;">
+                                                        Giá gốc: @tp.GiaGoc.ToString("#,##0") đ
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <!-- Form Thêm Giỏ Hàng Combo -->
+                @using (Html.BeginForm("AddToGioHang", "GIO_HANG", FormMethod.Post, new { id = "formAddToCartCombo" }))
+                {
+                    <input type="hidden" name="maDoiTuong" value="@Model.ComboDetail.Ma_Com_Bo" />
+                    <input type="hidden" name="loaiDoiTuong" value="COMBO" />
+
+                    <!-- Chọn số lượng Combo -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark small mb-2">Số lượng gói Combo:</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="input-group" style="width: 140px;">
+                                <button class="btn btn-outline-secondary qty-btn" type="button" onclick="updateQuantityCombo(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="txtSoLuongCombo" name="soLuong" class="form-control text-center qty-input" value="1" min="1" readonly>
+                                <button class="btn btn-outline-secondary qty-btn" type="button" onclick="updateQuantityCombo(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút Thao Tác Mua Hàng Combo -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-6">
+                            <button type="submit" name="actionType" value="add" class="btn btn-outline-primary btn-action-add w-100 fs-6">
+                                <i class="bi bi-cart-plus me-2 fs-5"></i>Thêm Combo Vào Giỏ
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" name="actionType" value="buyNow" class="btn btn-danger btn-action-buy w-100 fs-6">
+                                <i class="bi bi-bag-check me-2 fs-5"></i>Mua Ngay Combo
+                            </button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+        <!-- KHỐI MÔ TẢ GÓI COMBO -->
+        <div class="mt-4">
+            <div class="bg-white p-4 rounded-4 shadow-sm border">
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-info-circle text-primary me-2"></i>Mô tả gói Combo
+                </h4>
+                <div class="product-description text-secondary lh-lg">
+                    @if (!string.IsNullOrEmpty(Model.ComboDetail.Mo_Ta))
+                    {
+                        @Html.Raw(Model.ComboDetail.Mo_Ta)
+                    }
+                    else
+                    {
+                        <div class="text-muted font-italic">
+                            Gói Combo tiết kiệm ghép bộ sản phẩm chính hãng với mức giá ưu đãi đặc biệt.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model.SanPham != null)
+    {
+        <!-- ========================================================================= -->
+        <!-- GIAO DIỆN HIỂN THỊ CHI TIẾT SẢN PHẨM ĐƠN LẺ                               -->
+        <!-- ========================================================================= -->
+        <div class="row bg-white p-4 rounded-4 shadow-sm border">
+            <!-- Column 1: Gallery Ảnh -->
+            <div class="col-lg-7 col-md-6 mb-4 mb-md-0">
+                <div class="main-img-box border mb-3">
+                    @{
+                        var anhDauTien = Model.DanhSachHinhAnh.FirstOrDefault()?.Duong_Dan_HA ?? "Products/default.png";
+                    }
+                    <img id="imgMain" src="@Url.Content("~/Images/" + anhDauTien)" alt="@Model.SanPham.Ten_San_Pham" />
+                </div>
+
+                @if (Model.DanhSachHinhAnh != null && Model.DanhSachHinhAnh.Count > 1)
+                {
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        @foreach (var img in Model.DanhSachHinhAnh)
+                        {
+                            var isFirst = img.Duong_Dan_HA == anhDauTien;
+                            <img src="@Url.Content("~/Images/" + img.Duong_Dan_HA)"
+                                 class="thumb-img @(isFirst ? "active" : "")"
+                                 onclick="changeMainImage(this, '@Url.Content("~/Images/" + img.Duong_Dan_HA)')" />
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Column 2: Thông tin & Chọn Biến Thể -->
+            <div class="col-lg-5 col-md-6 ps-lg-4">
+                <h2 class="fw-bold text-dark fs-3 mb-2">@Model.SanPham.Ten_San_Pham</h2>
+
+                <div class="d-flex align-items-center gap-3 text-muted small my-1">
+                    <span>Thương hiệu: <strong class="text-primary">@(Model.SanPham.HANG_SAN_XUAT?.Ten_Hang_SX ?? "Đang cập nhật")</strong></span>
+                    <span id="lblNhanKM"
+                          class="sale-badge mx-3"
+                          style="@(string.IsNullOrEmpty(Model.NhanKhuyenMai) ? "display:none;" : "display:inline-block;")">
+                        @Model.NhanKhuyenMai
+                    </span>
+                </div>
+                <div class="d-flex align-items-end flex-wrap mb-3">
+                    <span id="lblGiaThucTe" class="sale-price">
+                        @Model.GiaBanThucTeMacDinh.ToString("N0") đ
+                    </span>
+                    <span id="lblGiaGoc"
+                          class="original-price ms-3"
+                          style="@(Model.GiaGocMacDinh == Model.GiaBanThucTeMacDinh ? "display:none;" : "display:inline-block;")">
+                        @Model.GiaGocMacDinh.ToString("N0") đ
+                    </span>
+                </div>
+
+                <!-- Form Đặt Hàng -->
+                @using (Html.BeginForm("AddToGioHang", "GIO_HANG", FormMethod.Post, new { id = "formAddToCart" }))
+                {
+                    <input type="hidden" name="maDoiTuong" id="selectedMaBienThe" value="@(Model.BienTheMacDinh?.Ma_Bien_The)" />
+                    <input type="hidden" name="loaiDoiTuong" value="BIEN_THE" />
+
+                    <!-- Danh sách biến thể (2 Hàng nút tách biệt: Dung lượng & Màu sắc) -->
+                    if (Model.DanhSachBienThe != null && Model.DanhSachBienThe.Any())
+                    {
+                        var listDungLuong = Model.DanhSachBienThe
+                            .Select(b => b.DUNGLUONG)
+                            .Where(d => d != null)
+                            .GroupBy(d => d.Ma_Dung_Luong)
+                            .Select(g => g.First())
+                            .ToList();
+
+                        var listMauSac = Model.DanhSachBienThe
+                            .Select(b => b.MAU_SAC)
+                            .Where(m => m != null)
+                            .GroupBy(m => m.Ma_Mau)
+                            .Select(g => g.First())
+                            .ToList();
+
+                        <!-- HÀNG 1: DUNG LƯỢNG -->
+                        if (!listDungLuong.Any(m => m.Ma_Dung_Luong == "DL0006"))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-dark small mb-2 d-block">Dung lượng:</label>
+                                <div class="d-flex flex-wrap gap-2" id="groupDungLuong">
+                                    @foreach (var dl in listDungLuong)
+                                    {
+                                        var isSelected = dl.Ma_Dung_Luong == Model.BienTheMacDinh?.Ma_Dung_Luong;
+                                        <div class="mx-1">
+                                            <button type="button"
+                                                    class="btn btn-variant btn-capacity @(isSelected ? "active" : "")"
+                                                    data-maddl="@dl.Ma_Dung_Luong"
+                                                    onclick="selectCapacity(this)">
+                                                @dl.Dung_Luong
+                                            </button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <!-- HÀNG 2: MÀU SẮC (Có chấm màu HEX) -->
+                        if (!listMauSac.Any(m => m.Ma_Mau == "MS0006"))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-dark small mb-2 d-block">Màu sắc:</label>
+                                <div class="d-flex flex-wrap gap-2" id="groupMauSac">
+                                    @foreach (var ms in listMauSac)
+                                    {
+                                        var isSelected = ms.Ma_Mau == Model.BienTheMacDinh?.Ma_Mau;
+                                        var colorHex = !string.IsNullOrEmpty(ms.Ma_HEX) ? ms.Ma_HEX : "#6c757d";
+                                        <div class="mx-1">
+                                            <button type="button"
+                                                    class="btn btn-variant btn-color me-1 @(isSelected ? "active" : "")"
+                                                    data-mamau="@ms.Ma_Mau"
+                                                    onclick="selectColor(this)">
+                                                <span class="color-dot" style="background-color: @colorHex;"></span>
+                                                @ms.Ten_Mau
+                                            </button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <!-- Chọn số lượng -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark small mb-2">Số lượng:</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="input-group" style="width: 140px;">
+                                <button class="btn btn-outline-secondary qty-btn" type="button" onclick="updateQuantity(-1)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="txtSoLuong" name="soLuong" class="form-control text-center qty-input" value="1" min="1" max="@(Model.BienTheMacDinh?.So_Luong_Kho ?? 1)" onchange="checkQuantity(this)">
+                                <button class="btn btn-outline-secondary qty-btn" type="button" onclick="updateQuantity(1)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <span class="text-muted small">
+                                <i class="fas fa-box mx-2"></i>@(Model.BienTheMacDinh != null && Model.BienTheMacDinh.So_Luong_Kho > 0 ? "Còn hàng" : "Hết hàng")
+                            </span>
+                            <span id="lblSoLuongError" class="text-danger fw-bold small" style="display: none;">
+                                <i class="fas fa-exclamation-circle me-1"></i> Số lượng kho không đủ
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Nút thao tác -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-6">
+                            <button type="submit" name="actionType" value="add" class="btn btn-outline-primary btn-action-add w-100 fs-6">
+                                <i class="bi bi-cart-plus me-2 fs-5"></i>Thêm vào giỏ
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" name="actionType" value="buyNow" class="btn btn-danger btn-action-buy w-100 fs-6">
+                                <i class="bi bi-bag-check me-2 fs-5"></i>Mua ngay
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Khối Mô Tả & Thông Số Kỹ Thuật -->
+        <div class="mt-4">
+            <div class="mb-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm border h-100">
+                    <h4 class="fw-bold text-dark">
+                        <i class="text-primary me-2"></i>Mô tả sản phẩm
+                    </h4>
+                    <div class="product-description text-secondary lh-lg">
+                        @Html.Raw(Model.SanPham.Mo_Ta)
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-0">
+                <div class="bg-white rounded-4 shadow-sm border h-100">
+                    <h4 class="fw-bold text-dark px-4 py-3 border-bottom mb-0">
+                        <i class="text-primary me-2"></i>Thông số kỹ thuật
+                    </h4>
+                    <div class="card-body p-4">
+                        @if (Model.SanPham.CHI_TIET_THONG_SO != null && Model.SanPham.CHI_TIET_THONG_SO.Any())
+                        {
+                            <div class="table-responsive style-scroll" style="border-radius: 8px; border: 1px solid #e9ecef;">
+                                <table class="table table-bordered m-0" style="font-size: 0.875rem; border-collapse: collapse;">
+                                    <tbody>
+                                        @foreach (var ts in Model.SanPham.CHI_TIET_THONG_SO)
+                                        {
+                                            <tr>
+                                                <td class="py-2 px-3 font-weight-bold text-secondary" style="background-color: #fafafa; border: 1px solid #e9ecef; vertical-align: middle; width: 30%;">
+                                                    @(ts.THONG_SO_KY_THUAT != null ? ts.THONG_SO_KY_THUAT.Ten_TSKT : "Chưa xác định")
+                                                </td>
+                                                <td class="py-2 px-3 text-dark font-weight-normal" style="border: 1px solid #e9ecef; vertical-align: middle;">
+                                                    @ts.Noi_Dung
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="w-100 text-center py-5 text-muted border border-dashed" style="border-radius: 12px; border-style: dashed !important; border-width: 2px !important; background-color: #fafbfc;">
+                                <i class="fas fa-microchip fa-3x mb-3 text-black-50" style="opacity: 0.3;"></i>
+                                <p class="font-weight-bold m-0" style="font-size: 0.95rem;">Sản phẩm này chưa cấu hình thông số kỹ thuật.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khối Sản Phẩm Liên Quan -->
+        if (Model.SanPhamLienQuan != null && Model.SanPhamLienQuan.Any())
+        {
+            <div class="mt-4">
+                <h4 class="fw-bold text-dark mb-3">Sản phẩm tương tự</h4>
+                <div class="row row-cols-2 row-cols-md-4 g-3">
+                    @foreach (var spLienQuan in Model.SanPhamLienQuan)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm border-0 related-card p-2">
+                                <div class="text-center p-2">
+                                    <img src="@Url.Content("~/Images/" + spLienQuan.Anh_Dai_Dien)" class="img-fluid" style="height: 160px; object-fit: contain;" alt="@spLienQuan.Ten_San_Pham">
+                                </div>
+                                <div class="card-body d-flex flex-column p-2">
+                                    <h6 class="card-title text-truncate text-dark fw-bold mb-2">@spLienQuan.Ten_San_Pham</h6>
+                                    <div class="mt-auto">
+                                        <div class="text-danger fw-bold fs-6">@spLienQuan.Gia_Ban_Thuc_Te.ToString("N0") đ</div>
+                                        @if (spLienQuan.Gia_Goc > spLienQuan.Gia_Ban_Thuc_Te)
+                                        {
+                                            <div class="text-muted text-decoration-line-through small">@spLienQuan.Gia_Goc.ToString("N0") đ</div>
+                                        }
+                                        <a href="@Url.Action("Detail", "Home", new { id = spLienQuan.Ma_San_Pham })" class="btn btn-outline-primary btn-sm w-100 mt-2 rounded-3">
+                                            Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
+@section Scripts {
+    <script>
+
+        $(document).ready(function () {
+            // Đặt biến lưu loại hành động (add hoặc buyNow)
+            var clickedAction = "add";
+
+            // Lắng nghe sự kiện click vào các nút submit trong form
+            $('#formAddToCart button[type="submit"], #formAddToCartCombo button[type="submit"]').on('click', function () {
+                clickedAction = $(this).val();
+            });
+
+            // Bắt sự kiện submit của cả form Sản phẩm đơn lẻ và form Combo
+            $('#formAddToCart, #formAddToCartCombo').on('submit', function (e) {
+                // Kiểm tra nếu người dùng bấm "Thêm vào giỏ"
+                if (clickedAction === 'add') {
+                    e.preventDefault(); // Chặn tải lại trang theo form mặc định
+
+                    var $form = $(this);
+                    var postData = $form.serialize() + '&actionType=add';
+
+                    // Thực hiện gửi dữ liệu ngầm lên server
+                    $.ajax({
+                        url: $form.attr('action'),
+                        type: 'POST',
+                        data: postData,
+                        success: function (response) {
+                            // Sau khi server thêm xong, tải lại trang để icon giỏ hàng cập nhật số lượng mới
+                            window.location.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            alert('Đã xảy ra lỗi khi thêm vào giỏ hàng. Vui lòng thử lại!');
+                        }
+                    });
+                }
+                // Nếu clickedAction === 'buyNow', form sẽ submit tự nhiên sang trang Giỏ Hàng
+            });
+        });
+        @if (!Model.IsCombo)
+        {
+            <text>
+            @{
+                var dictKm = ViewBag.DictionaryKmBienThe as Dictionary<string, TMDT.Models.BienTheKM>;
+            }
+
+            // Mảng chứa dữ liệu biến thể VÀ thông tin KM riêng của từng biến thể
+            const variantsData = [
+                @if (Model.DanhSachBienThe != null)
+                {
+                    foreach (var item in Model.DanhSachBienThe)
+                    {
+                        var kmInfo = (dictKm != null && dictKm.ContainsKey(item.Ma_Bien_The))
+                                     ? dictKm[item.Ma_Bien_The]
+                                     : new TMDT.Models.BienTheKM { MucGiam = 0m, DonVi = "%" };
+                        <text>{
+                            maBienThe: "@item.Ma_Bien_The",
+                            maMau: "@item.Ma_Mau",
+                            maDungLuong: "@item.Ma_Dung_Luong",
+                            giaGoc: @item.Gia_Goc,
+                            kho: @item.So_Luong_Kho,
+                            mucGiamKM: @kmInfo.MucGiam,
+                            donViKM: "@kmInfo.DonVi"
+                        },</text>
+                    }
+                }
+            ];
+
+            function selectCapacity(btn) {
+                document.querySelectorAll('#groupDungLuong .btn-capacity').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateSelectedVariant();
+            }
+
+            function selectColor(btn) {
+                document.querySelectorAll('#groupMauSac .btn-color').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateSelectedVariant();
+            }
+
+            function updateSelectedVariant() {
+                const selectedCapBtn = document.querySelector('#groupDungLuong .btn-capacity.active');
+                const selectedColorBtn = document.querySelector('#groupMauSac .btn-color.active');
+
+                if (!selectedCapBtn || !selectedColorBtn) return;
+
+                const selectedMaDL = selectedCapBtn.dataset.maddl;
+                const selectedMaMau = selectedColorBtn.dataset.mamau;
+
+                const matchedVariant = variantsData.find(v => v.maMau === selectedMaMau && v.maDungLuong === selectedMaDL);
+
+                if (matchedVariant) {
+                    document.getElementById('selectedMaBienThe').value = matchedVariant.maBienThe;
+                    renderPriceAndStock(matchedVariant.giaGoc, matchedVariant.kho, matchedVariant.mucGiamKM, matchedVariant.donViKM);
+                } else {
+                    document.getElementById('lblGiaThucTe').innerText = "Hết hàng / Không sẵn có";
+                    document.getElementById('lblGiaGoc').style.display = "none";
+                    document.getElementById('lblNhanKM').style.display = "none";
+                    document.getElementById('selectedMaBienThe').value = "";
+                }
+            }
+
+            function renderPriceAndStock(giaGoc, kho, mucGiamKM, donViKM) {
+                let giaThucTe = giaGoc;
+                let labelKM = "";
+
+                if (mucGiamKM > 0 && giaGoc > 0) {
+                    if (donViKM === "%") {
+                        giaThucTe = giaGoc - (giaGoc * (mucGiamKM / 100));
+                        labelKM = "-" + parseFloat(mucGiamKM).toFixed(0) + "%";
+                    } else if (donViKM === "Đồng" || donViKM === "VND") {
+                        giaThucTe = Math.Max(0, giaGoc - mucGiamKM);
+                        labelKM = "Khuyến mãi";
+                    }
+                }
+
+                document.getElementById('lblGiaThucTe').innerText = giaThucTe.toLocaleString('vi-VN') + " đ";
+
+                const lblGiaGoc = document.getElementById('lblGiaGoc');
+                if (giaGoc > giaThucTe) {
+                    lblGiaGoc.innerText = giaGoc.toLocaleString('vi-VN') + " đ";
+                    lblGiaGoc.style.display = "inline-block";
+                } else {
+                    lblGiaGoc.style.display = "none";
+                }
+
+                const lblNhanKM = document.getElementById('lblNhanKM');
+                if (labelKM !== "") {
+                    lblNhanKM.innerText = labelKM;
+                    lblNhanKM.style.display = "inline-block";
+                } else {
+                    lblNhanKM.style.display = "none";
+                }
+
+                const txtQuantity = document.getElementById('txtSoLuong');
+                txtQuantity.max = kho;
+                if (parseInt(txtQuantity.value) > kho) {
+                    txtQuantity.value = kho > 0 ? kho : 1;
+                }
+            }
+
+            function changeMainImage(el, src) {
+                document.getElementById('imgMain').src = src;
+                document.querySelectorAll('.thumb-img').forEach(img => img.classList.remove('active'));
+                el.classList.add('active');
+            }
+
+            function triggerQuantityWarning() {
+                const txtQuantity = document.getElementById('txtSoLuong');
+                const lblError = document.getElementById('lblSoLuongError');
+
+                txtQuantity.value = 1;
+
+                if (lblError) {
+                    lblError.style.display = 'inline-block';
+                    setTimeout(function () {
+                        lblError.style.display = 'none';
+                    }, 3000);
+                }
+            }
+
+            function checkQuantity(input) {
+                let max = parseInt(input.max) || 1;
+                let val = parseInt(input.value) || 1;
+
+                if (val > max) {
+                    triggerQuantityWarning();
+                } else if (val < 1 && input.value !== "") {
+                    input.value = 1;
+                }
+            }
+
+            function updateQuantity(delta) {
+                const txtQuantity = document.getElementById('txtSoLuong');
+                let currentVal = parseInt(txtQuantity.value) || 1;
+                let maxVal = parseInt(txtQuantity.max) || 1;
+
+                let newVal = currentVal + delta;
+
+                if (newVal > maxVal) {
+                    triggerQuantityWarning();
+                } else if (newVal < 1) {
+                    txtQuantity.value = 1;
+                } else {
+                    txtQuantity.value = newVal;
+                }
+            }
+            </text>
+        }
+        else
+        {
+            <text>
+            function updateQuantityCombo(delta) {
+                const txtQuantity = document.getElementById('txtSoLuongCombo');
+                let currentVal = parseInt(txtQuantity.value) || 1;
+                let newVal = currentVal + delta;
+                if (newVal < 1) {
+                    txtQuantity.value = 1;
+                } else {
+                    txtQuantity.value = newVal;
+                }
+            }
+            </text>
+        }
+    </script>
+}

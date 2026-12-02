@@ -1,0 +1,319 @@
+﻿@model TMDT.Models.COMBO
+
+@{
+    ViewBag.Title = "Thêm mới gói Combo";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+</style>
+
+@using (Html.BeginForm("Create", "COMBOes", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger p-2 small mb-3", style = "border-radius:8px;" })
+
+    <!-- HEADER DÍNH (STICKY HEADER) -->
+    <div class="sticky-header d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+        <div class="flex-grow-1 min-w-0">
+            <h4 class="font-weight-bold text-dark m-0 text-truncate">Thêm mới gói Combo Tiết Kiệm</h4>
+        </div>
+        <div class="flex-shrink-0 ml-3">
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3" style="border-radius: 8px;">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại
+            </a>
+            <button type="submit" class="btn btn-primary px-4 shadow-sm" style="border-radius: 8px; font-weight: 600;">
+                <i class="fas fa-save mr-1"></i> Lưu lại dữ liệu
+            </button>
+        </div>
+    </div>
+
+    <!-- KHỐI 1: THÔNG TIN CƠ BẢN COMBO -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-layer-group text-primary me-2"></i>Thông tin gói Combo
+            </h5>
+        </div>
+
+        <div class="card-body p-4 pt-2">
+            <div class="row">
+                <!-- Cột Upload Ảnh Đại Diện Combo -->
+                <div class="col-md-4 mb-3 border-right">
+                    <label class="font-weight-bold text-secondary small mb-2 d-block text-center">Hình ảnh đại diện Combo</label>
+
+                    <div id="imagePreviewContainer" class="d-flex border bg-light mb-3 justify-content-center align-items-center position-relative"
+                         style="height: 200px; border-radius: 12px; border-style: dashed !important; border-width: 2px !important; overflow: hidden;">
+
+                        <div id="previewPlaceholder" class="text-muted text-center py-4">
+                            <i class="fas fa-image fa-3x mb-2 text-black-50" style="opacity:0.4"></i>
+                            <p class="small m-0 font-weight-bold">Chưa chọn ảnh đại diện</p>
+                        </div>
+                        <img id="imgBannerPreview" src="#" class="w-100 h-100" style="object-fit: cover; display: none;" alt="Preview Combo" />
+                    </div>
+
+                    <div class="text-center">
+                        <label class="btn btn-sm btn-outline-primary px-3 mb-0" style="border-radius: 8px; cursor: pointer;">
+                            <i class="fas fa-upload mr-1"></i> Chọn ảnh Combo
+                            <input type="file" name="fileBanner" id="fileBanner" accept="image/*" class="d-none" onchange="previewComboBanner(this);" />
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cột Nhập thông tin chính -->
+                <div class="col-md-8 mb-3">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Mã Combo <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-key"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Ma_Com_Bo, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto; background-color:#e9ecef;", @readonly = "readonly" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ma_Com_Bo, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Tên gói Combo <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-box"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Ten_Com_Bo, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;", placeholder = "Ví dụ: Combo iPhone 17 Pro + Tai nghe AirPods Max" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ten_Com_Bo, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Mô tả gói Combo</label>
+                            @Html.TextAreaFor(model => model.Mo_Ta, new { @class = "form-control p-2", style = "border-radius: 8px; resize: vertical;", rows = "3", placeholder = "Nhập mô tả ưu đãi của gói Combo này..." })
+                            @Html.ValidationMessageFor(model => model.Mo_Ta, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Giá bán Combo (đ) <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-tag"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Gia_Ban, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;", type = "number", min = "0", placeholder = "" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Gia_Ban, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHỐI 2: DANH SÁCH SẢN PHẨM / BIẾN THỂ THÀNH PHẦN TRONG COMBO -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-cubes text-warning me-2"></i>Sản phẩm / Biến thể thành phần trong Combo
+            </h5>
+        </div>
+        <div class="card-body p-4 pt-0">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="comboDetailGrid">
+
+                <!-- Ô nút Dấu cộng để mở Modal Thêm -->
+                <div class="col mb-3">
+                    <div class="card h-100 border border-dashed text-center p-3 d-flex flex-column align-items-center justify-content-center combo-item-card item-add"
+                         style="border-radius: 12px; min-height: 110px; cursor: pointer; border-style: dashed !important; border-width: 2px !important; transition: 0.2s;"
+                         onclick="openAddComboDetailModal()">
+                        <i class="fas fa-plus text-muted fa-lg mb-2"></i>
+                        <span class="text-muted small font-weight-bold">Thêm sản phẩm thành phần</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+<!-- MODAL THÊM / SỬA CHI TIẾT SẢN PHẨM TRONG COMBO -->
+<div class="modal fade" id="comboDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark" id="modalTitle">Thêm sản phẩm vào Combo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-3">
+                <input type="hidden" id="txtDetailIndex" />
+
+                <div class="form-group mb-3">
+                    <label class="small font-weight-bold text-secondary mb-1">Chọn Biến thể Sản phẩm <span class="text-danger">*</span></label>
+                    <select id="ddlVariantSelect"
+                            class="form-control select2-autocomplete"
+                            data-url="/Home/SearchVariants"
+                            data-placeholder="-- Gõ tên SP hoặc mã biến thể để tìm kiếm --">
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="small font-weight-bold text-secondary mb-1">Số lượng trong Combo <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="txtQuantity" placeholder="1" value="1" min="1" style="border-radius: 8px;">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 d-flex justify-content-end">
+                <button type="button" class="btn btn-danger px-3 mr-auto" id="btnDeleteComboDetail" style="border-radius: 8px; display: none;" onclick="confirmDeleteComboDetail()">
+                    <i class="fas fa-trash-alt mr-1"></i> Xóa
+                </button>
+                <button type="button" class="btn btn-light border px-3" data-dismiss="modal" style="border-radius: 8px;">Đóng</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveComboDetail" style="border-radius: 8px;" onclick="saveComboDetail()">Thêm vào danh sách</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        var localComboDetails = []; // Mảng chứa các biến thể thành phần của Combo ở Client
+
+        $(document).ready(function () {
+            if ($.fn.modal && $.fn.modal.Constructor) {
+                $.fn.modal.Constructor.prototype._enforceFocus = function () { };
+            }
+
+        });
+
+        // Mở Modal Thêm sản phẩm thành phần
+        function openAddComboDetailModal() {
+            $('#txtDetailIndex').val('');
+            $('#ddlVariantSelect').val('').trigger('change').prop('disabled', false);
+            $('#txtQuantity').val(1);
+
+            $('#modalTitle').text('Thêm sản phẩm vào Combo');
+            $('#btnSaveComboDetail').text('Thêm vào danh sách').removeClass('btn-primary').addClass('btn-success');
+            $('#btnDeleteComboDetail').hide();
+            $('#comboDetailModal').modal('show');
+        }
+
+        // Mở Modal Chỉnh sửa số lượng sản phẩm trong Combo
+        $(document).on('click', '.dynamic-combo-detail', function () {
+            var index = $(this).data('index');
+            var detail = localComboDetails[index];
+            if (!detail) return;
+
+            $('#txtDetailIndex').val(index);
+            var newOption = new Option(detail.tenHienThi, detail.maBienThe, true, true);
+            $('#ddlVariantSelect').empty().append(newOption).trigger('change').prop('disabled', true);
+            $('#txtQuantity').val(detail.soLuong);
+
+            $('#modalTitle').text('Chỉnh sửa số lượng sản phẩm');
+            $('#btnSaveComboDetail').text('Lưu chỉnh sửa').removeClass('btn-success').addClass('btn-primary');
+            $('#btnDeleteComboDetail').show();
+            $('#comboDetailModal').modal('show');
+        });
+
+        // Lưu thông tin biến thể thành phần vào mảng Client
+        function saveComboDetail() {
+            var index = $('#txtDetailIndex').val();
+            var maBienThe = $('#ddlVariantSelect').val();
+            var tenHienThi = $('#ddlVariantSelect option:selected').text();
+            var soLuong = parseInt($('#txtQuantity').val());
+
+            if (!maBienThe) {
+                alert('Vui lòng tìm và chọn một biến thể sản phẩm!');
+                return;
+            }
+
+            if (isNaN(soLuong) || soLuong < 1) {
+                alert('Số lượng sản phẩm trong Combo phải lớn hơn hoặc bằng 1!');
+                return;
+            }
+
+            if (index !== '') {
+                // Trạng thái SỬA
+                localComboDetails[index].soLuong = soLuong;
+            } else {
+                // Trạng thái THÊM MỚI: Kiểm tra trùng biến thể trong cùng 1 Combo
+                var isExist = localComboDetails.some(item => item.maBienThe === maBienThe);
+                if (isExist) {
+                    alert('Sản phẩm biến thể này đã được thêm vào Combo trước đó!');
+                    return;
+                }
+
+                localComboDetails.push({
+                    maBienThe: maBienThe,
+                    tenHienThi: tenHienThi,
+                    soLuong: soLuong
+                });
+            }
+
+            renderComboDetailGrid();
+            $('#comboDetailModal').modal('hide');
+        }
+
+        // Xác nhận xóa sản phẩm khỏi Combo
+        function confirmDeleteComboDetail() {
+            var index = $('#txtDetailIndex').val();
+            var detail = localComboDetails[index];
+
+            if (confirm(`Bạn có chắc chắn muốn loại bỏ sản phẩm "${detail.tenHienThi}" khỏi gói Combo này không?`)) {
+                localComboDetails.splice(index, 1);
+                renderComboDetailGrid();
+                $('#comboDetailModal').modal('hide');
+            }
+        }
+
+        // Render danh sách biến thể thành phần ra giao diện & sinh Input Ẩn gửi về Controller
+        function renderComboDetailGrid() {
+            $('.dynamic-combo-detail').parent().remove();
+            $('#hiddenInputsContainer').remove();
+
+            var gridHtml = '';
+            var hiddenInputsHtml = '<div id="hiddenInputsContainer">';
+
+            localComboDetails.forEach(function (v, idx) {
+                gridHtml += `
+                        <div class="col mb-3">
+                            <div class="card h-100 border text-center combo-item-card item-active p-3 dynamic-combo-detail"
+                                 style="border-radius: 12px; cursor: pointer; transition: 0.2s;" data-index="${idx}">
+                                <div class="font-weight-bold text-dark text-truncate mb-1" title="${v.tenHienThi}">
+                                    ${v.tenHienThi}
+                                </div>
+                                <div class="text-primary small font-weight-bold mb-1">Số lượng: ${v.soLuong}</div>
+                            </div>
+                        </div>`;
+
+                hiddenInputsHtml += `
+                        <input type="hidden" name="maBienThe" value="${v.maBienThe}" />
+                        <input type="hidden" name="soLuong" value="${v.soLuong}" />`;
+            });
+
+            hiddenInputsHtml += '</div>';
+
+            $('.item-add').parent().before(gridHtml);
+            $('form').append(hiddenInputsHtml);
+        }
+
+        // Xem trước ảnh đại diện Combo khi chọn file
+        function previewComboBanner(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imgBannerPreview').attr('src', e.target.result).show();
+                    $('#previewPlaceholder').hide();
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                $('#imgBannerPreview').hide().attr('src', '#');
+                $('#previewPlaceholder').show();
+            }
+        }
+    </script>
+}

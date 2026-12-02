@@ -1,0 +1,207 @@
+﻿@model PagedList.IPagedList<TMDT.Models.MAU_SAC>
+@using PagedList.Mvc;
+@{
+    Layout = Request.IsAjaxRequest() || ViewContext.IsChildAction ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="border-radius: 8px; padding-right: 3.5rem;">
+        <i class="fas fa-check-circle mr-3 fa-lg"></i>
+        <div>@TempData["SuccessMessage"]</div>
+        <button type="button" class="close d-flex align-items-center justify-content-center" data-dismiss="alert" aria-label="Close" style="height: 100%; width: 3.5rem; top: 0; right: 0; padding: 0; opacity: 0.5;">
+            <span aria-hidden="true" style="font-size: 1.5rem; line-height: 1;">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="border-radius: 8px; padding-right: 3.5rem;">
+        <i class="fas fa-exclamation-triangle mr-3 fa-lg"></i>
+        <div><strong>Không thể xóa:</strong> @TempData["ErrorMessage"]</div>
+        <button type="button" class="close d-flex align-items-center justify-content-center" data-dismiss="alert" aria-label="Close" style="height: 100%; width: 3.5rem; top: 0; right: 0; padding: 0; opacity: 0.5;">
+            <span aria-hidden="true" style="font-size: 1.5rem; line-height: 1;">&times;</span>
+        </button>
+    </div>
+}
+
+<div id="MSMainArea">
+    <!-- VÙNG CHỨA FORM CREATE/EDIT KHI BẤM -->
+    <div id="MSFormContainer"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h5 class="font-weight-bold text-dark m-0">
+            <i class="fas fa-folder text-primary me-2"></i>Danh sách màu sắc
+        </h5>
+
+        <div class="d-flex align-items-center gap-2">
+            <!-- NÚT MỞ FORM CREATE QUA AJAX -->
+            <button type="button" class="btn btn-outline-primary btn-sm px-3 font-weight-bold" onclick="loadCreateMSForm()" style="border-radius: 8px;">
+                <i class="fas fa-plus mr-1"></i>Thêm màu sắc mới
+            </button>
+
+            <!-- KHỐI TÌM KIẾM AJAX (Bỏ Form Submit mặc định) -->
+            <div class="form-inline ml-2">
+                <div class="input-group input-group-sm">
+                    <input type="text" id="txtSearchMS" value="@ViewBag.CurrentSearch" class="form-control" placeholder="Tìm tên màu sắc..." style="border-radius: 6px 0 0 6px;" onkeypress="if(event.keyCode==13){ submitSearchMS(); return false; }" />
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-primary" onclick="submitSearchMS()" style="border-radius: 0 6px 6px 0;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BẢNG DANH SÁCH HÃNG -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle border mb-2">
+            <thead class="bg-light">
+                <tr>
+                    <th style="width: 80px;">STT</th>
+                    <th>Tên màu sắc</th>
+                    <th>Mã HEX</th>
+                    <th class="text-center" style="width: 260px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int stt = (Model.PageNumber - 1) * Model.PageSize + 1; }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td class="font-weight-bold text-secondary">@item.Ten_Mau</td>
+                        <td class="font-weight-bold text-dark">
+                            <i class="fas fa-copyright text-info mr-1"></i> @item.Ma_HEX
+                        </td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-link btn-xs text-warning font-weight-bold text-decoration-none me-2" onclick="loadEditMSForm('@item.Ma_Mau')">
+                                <i class="fas fa-edit"></i> Sửa
+                            </button>
+
+                            <!-- FORM XÓA AJAX -->
+                            <button type="button" class="btn btn-link btn-xs text-danger font-weight-bold text-decoration-none" onclick="submitDeleteMS('@item.Ma_Mau')">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </td>
+                    </tr>
+                    stt++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PHÂN TRANG QUA AJAX -->
+    <div class="d-flex justify-content-between align-items-center mt-2">
+        <div class="small text-muted">
+            Hiển thị trang <b>@(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)</b> / <b>@Model.PageCount</b>
+        </div>
+        <div>
+            @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }),
+                PagedListRenderOptions.EnableUnobtrusiveAjaxReplacing(new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "tab-mausac" }))
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT ĐIỀU KHIỂN AJAX -->
+<script>
+    // Hàm Tìm Kiếm Qua AJAX
+    function submitSearchMS() {
+        var query = $('#txtSearchMS').val();
+        $.ajax({
+            url: '@Url.Action("Index", "MAU_SAC")',
+            type: 'GET',
+            data: { searchString: query },
+            success: function (res) {
+                $('#tab-mausac').html(res);
+            }
+        });
+    }
+
+    // Load Form Thêm mới vào Tab
+    function loadCreateMSForm() {
+        $.ajax({
+            url: '@Url.Action("Create", "MAU_SAC")',
+            type: 'GET',
+            success: function (res) {
+                $('#MSFormContainer').html(res).hide().slideDown(200);
+            }
+        });
+    }
+
+    // Load Form Chỉnh sửa vào Tab
+    function loadEditMSForm(id) {
+        $.ajax({
+            url: '@Url.Action("Edit", "MAU_SAC")/' + id,
+            type: 'GET',
+            success: function (res) {
+                $('#MSFormContainer').html(res).hide().slideDown(200);
+            }
+        });
+    }
+
+    // Tải lại bảng danh sách
+    function loadMauSacList() {
+        $.ajax({
+            url: '@Url.Action("Index", "MAU_SAC")',
+            type: 'GET',
+            success: function (res) {
+                $('#tab-mausac').html(res);
+            }
+        });
+    }
+
+    // Gửi AJAX Form Thêm mới
+    function submitCreateMS() {
+        var form = $('#formCreateMS');
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success) {
+                    loadMauSacList();
+                } else {
+                    $('#MSFormContainer').html(res);
+                }
+            }
+        });
+    }
+
+    // Gửi AJAX Form Cập nhật
+    function submitEditMS() {
+        var form = $('#formEditMS');
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success) {
+                    loadMauSacList();
+                } else {
+                    $('#MSFormContainer').html(res);
+                }
+            }
+        });
+    }
+
+    // Xóa qua AJAX để không làm mất Tab
+    function submitDeleteMS(id) {
+        if (!confirm('Bạn có chắc chắn muốn xóa danh mục này?')) return;
+
+        var token = $('input[name="__RequestVerificationToken"]').val();
+        $.ajax({
+            url: '@Url.Action("DeleteConfirmed", "MAU_SAC")/' + id,
+            type: 'POST',
+            data: {
+                __RequestVerificationToken: token,
+                id: id
+            },
+            success: function (res) {
+                loadMauSacList();
+            }
+        });
+    }
+</script>

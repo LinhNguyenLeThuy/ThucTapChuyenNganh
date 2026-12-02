@@ -1,0 +1,293 @@
+﻿@model TMDT.Models.NhomQuyenViewModal
+
+@{
+    ViewBag.Title = "Chỉnh sửa Nhóm Quyền";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .cn-scroll-box {
+        max-height: 550px;
+        overflow-y: auto;
+        padding: 12px;
+        background-color: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    /* Card cho từng Nhóm Menu */
+    .menu-group-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .menu-group-header {
+        background-color: #e2e8f0;
+        padding: 10px 14px;
+        border-bottom: 1px solid #cbd5e1;
+        user-select: none;
+    }
+
+    /* Nút Icon Collapse xoay nhẹ khi đóng/mở */
+    .btn-collapse-trigger {
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        color: #64748b;
+    }
+
+        .btn-collapse-trigger.collapsed {
+            transform: rotate(-90deg);
+        }
+
+    /* Thẻ Item chức năng con */
+    .cn-item-card {
+        background: #fafafa;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 6px 10px;
+        transition: all 0.15s ease-in-out;
+        cursor: pointer;
+    }
+
+        .cn-item-card:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .cn-item-card .custom-control-label {
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.83rem;
+        }
+
+    /* Custom thanh cuộn */
+    .cn-scroll-box::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cn-scroll-box::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    .cn-scroll-box::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+    }
+</style>
+
+@using (Html.BeginForm("Edit", "NHOM_QUYEN", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Ma_Nhom_Quyen)
+
+    <div class="container-fluid" style="padding: 24px 0;">
+
+        <!-- STICKY HEADER -->
+        <div class="sticky-header d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="text-dark font-weight-bold mb-1">CHỈNH SỬA NHÓM QUYỀN</h4>
+                <p class="text-muted small mb-0">Cập nhật thông tin chi tiết và phân quyền chức năng</p>
+            </div>
+            <div>
+                <a href="@Url.Action("Index", "CHUC_NANG")" class="btn btn-outline-secondary font-weight-bold px-3" style="border-radius: 8px;">
+                    <i class="fas fa-arrow-left mr-1"></i> Quay lại
+                </a>
+                <button type="submit" class="btn btn-primary px-4 font-weight-bold me-2" style="border-radius: 8px;">
+                    <i class="fas fa-save mr-1"></i> Lưu thay đổi
+                </button>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm" style="border-radius: 16px; background: #ffffff;">
+            <div class="card-header bg-white py-3 border-0">
+                <h5 class="m-0 font-weight-bold text-dark">
+                    <i class="fas fa-user-shield text-primary me-2"></i> Thông tin chung
+                </h5>
+            </div>
+
+            <div class="card-body pt-0">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold text-dark small">Tên Nhóm Quyền <span class="text-danger">*</span></label>
+                        @Html.EditorFor(model => model.Ten_Nhom_Quyen, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nhập tên nhóm quyền...", @style = "border-radius: 8px;" } })
+                        @Html.ValidationMessageFor(model => model.Ten_Nhom_Quyen, "", new { @class = "text-danger small mt-1" })
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="font-weight-bold text-dark small">Mô Tả</label>
+                    @Html.TextAreaFor(model => model.Mo_Ta, new { @class = "form-control", @rows = 2, @placeholder = "Mô tả...", @style = "border-radius: 8px;" })
+                </div>
+
+                <hr class="my-4" style="border-top: 1px dashed #e2e8f0;" />
+
+                <!-- BẢNG PHÂN QUYỀN -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="m-0 font-weight-bold text-dark">
+                        <i class="fas fa-layer-group text-success me-2"></i> Phân quyền theo Nhóm Chức năng (Menu)
+                    </h6>
+                    <div class="btn-group" role="group">
+                        <button type="button" id="btnSelectAll" class="btn btn-xs btn-outline-primary py-1 px-2" style="font-size: 0.78rem;">
+                            <i class="fas fa-check-square mr-1"></i>Chọn tất cả
+                        </button>
+                        <button type="button" id="DeselectAll" class="btn btn-xs btn-outline-secondary py-1 px-2" style="font-size: 0.78rem;">
+                            <i class="far fa-square mr-1"></i>Bỏ chọn
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cn-scroll-box">
+                    @if (Model.ChucNang != null && Model.ChucNang.Any())
+                    {
+                        var listChucNang = Model.ChucNang.ToList();
+                        var groupedChucNang = listChucNang.GroupBy(cn =>
+                        {
+                            var menu = cn.MENU != null ? cn.MENU.FirstOrDefault() : null;
+                            return (menu != null && !string.IsNullOrEmpty(menu.Ten_Menu)) ? menu.Ten_Menu : "Chức năng hệ thống";
+                        });
+                        
+                        <div class="row g-3">
+                            @foreach (var group in groupedChucNang.OrderByDescending(g => g.Count()))
+                            {
+                                // Tạo ID duy nhất cho hiệu ứng Collapse & Group Checkbox
+                                string groupCode = "grp_" + Math.Abs(group.Key.GetHashCode());
+                                string collapseId = "collapse_" + groupCode;
+
+                                <div class="col-xl-4 col-md-6 mb-3">
+                                    <div class="menu-group-card">
+
+                                        <!-- HEADER CỦA MENU (CHỨA CHECKBOX TẤT CẢ & NÚT THU GỌN) -->
+                                        <div class="menu-group-header d-flex justify-content-between align-items-center">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox"
+                                                       class="custom-control-input chk-group-toggle"
+                                                       id="@groupCode"
+                                                       data-target-group="@groupCode" />
+                                                <label class="custom-control-label font-weight-bold text-dark small" for="@groupCode">
+                                                    <i class="fas fa-folder text-warning mr-1"></i> @group.Key
+                                                </label>
+                                            </div>
+
+                                            <div class="d-flex align-items-center">
+                                                <span class=" badge-pill me-2">@group.Count()</span>
+                                                <!-- Nút bấm Collapse Thu gọn/Mở rộng -->
+                                                <i class="fas fa-chevron-down btn-collapse-trigger"
+                                                   data-toggle="collapse"
+                                                   data-target="#@collapseId"
+                                                   aria-expanded="true"
+                                                   aria-controls="@collapseId"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- KHỐI CHỨA CÁC CHỨC NĂNG CON-->
+                                        <div id="@collapseId" class="collapse show">
+                                            <div class="p-2">
+                                                @foreach (var cn in group)
+                                                {
+                                                    bool isChecked = Model.SelectedChucNang != null && Model.SelectedChucNang.Contains(cn.Ma_Chuc_Nang);
+
+                                                    <div class="cn-item-card mb-2">
+                                                        <div class="custom-control custom-checkbox w-100 d-flex align-items-center">
+                                                            <input type="checkbox"
+                                                                   class="custom-control-input chk-chucnang @groupCode"
+                                                                   id="cn_@cn.Ma_Chuc_Nang"
+                                                                   name="SelectedChucNang"
+                                                                   value="@cn.Ma_Chuc_Nang"
+                                                                   data-group="@groupCode"
+                                                                   @(isChecked ? "checked" : "") />
+                                                            <label class="custom-control-label text-dark font-weight-bold mb-0 mx-1 text-truncate"
+                                                                   for="cn_@cn.Ma_Chuc_Nang"
+                                                                   title="@cn.Ten_Chuc_Nang (@cn.Ma_Chuc_Nang)">
+                                                                @cn.Ten_Chuc_Nang
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            // Hàm đồng bộ trạng thái Checkbox Header dựa trên các con bên trong
+            function updateHeaderCheckboxState(groupCode) {
+                var total = $('.' + groupCode).length;
+                var checked = $('.' + groupCode + ':checked').length;
+
+                var $headerChk = $('#' + groupCode);
+                if (total > 0 && total === checked) {
+                    $headerChk.prop('checked', true).prop('indeterminate', false);
+                } else if (checked > 0) {
+                    $headerChk.prop('checked', false).prop('indeterminate', true); // Trạng thái chọn 1 phần
+                } else {
+                    $headerChk.prop('checked', false).prop('indeterminate', false);
+                }
+            }
+
+            // Kiếm tra trạng thái ban đầu khi mới tải trang
+            $('.chk-group-toggle').each(function () {
+                var groupCode = $(this).attr('id');
+                updateHeaderCheckboxState(groupCode);
+            });
+
+            // 1. TÍNH NĂNG: Chọn Checkbox Header -> Chọn/Bỏ chọn TOÀN BỘ con trong Menu
+            $('.chk-group-toggle').change(function () {
+                var groupCode = $(this).data('target-group');
+                var isChecked = $(this).is(':checked');
+
+                // Set trạng thái cho tất cả checkbox con
+                $('.' + groupCode).prop('checked', isChecked);
+            });
+
+            // 2. TÍNH NĂNG: Chọn lẻ từng con -> Tự động cập nhật Checkbox Header
+            $('.chk-chucnang').change(function () {
+                var groupCode = $(this).data('group');
+                updateHeaderCheckboxState(groupCode);
+            });
+
+            // 3. TÍNH NĂNG: Nút Chọn tất cả toàn trang
+            $('#btnSelectAll').click(function () {
+                $('.chk-chucnang, .chk-group-toggle').prop('checked', true).prop('indeterminate', false);
+            });
+
+            // 4. TÍNH NĂNG: Nút Bỏ chọn tất cả toàn trang
+            $('#DeselectAll').click(function () {
+                $('.chk-chucnang, .chk-group-toggle').prop('checked', false).prop('indeterminate', false);
+            });
+
+            // 5. HIỆU ỨNG: Xoay mũi tên khi Collapse Đóng/Mở
+            $('.collapse').on('show.bs.collapse', function () {
+                $(this).parent().find('.btn-collapse-trigger').removeClass('collapsed');
+            }).on('hide.bs.collapse', function () {
+                $(this).parent().find('.btn-collapse-trigger').addClass('collapsed');
+            });
+        });
+    </script>
+}

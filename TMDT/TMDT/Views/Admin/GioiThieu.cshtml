@@ -1,0 +1,234 @@
+﻿@{
+    ViewBag.Title = "Giới Thiệu Hệ Thống";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    /* Styling tĩnh nâng cao giao diện Admin */
+    .hero-banner {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        border-radius: 20px;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 50%;
+            blur: 80px;
+            pointer-events: none;
+        }
+
+    .feature-card {
+        background: #ffffff;
+        border: 1px solid #f1f5f9;
+        border-radius: 16px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
+            border-color: #e2e8f0;
+        }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .tech-badge {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.825rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+</style>
+
+<div class="container-fluid" style="padding: 24px 0;">
+
+    <!-- HERO BANNER TỔNG QUAN -->
+    <div class="hero-banner p-4 p-lg-5 mb-4 shadow-sm">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mb-3 mb-lg-0">
+                <span class="badge bg-primary-soft text-primary px-3 py-1.5 rounded-pill font-weight-bold mb-3" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa !important; font-size: 0.8rem; letter-spacing: 0.5px;">
+                    <i class="fas fa-shield-alt mr-1"></i> ENTERPRISE MANAGEMENT SYSTEM
+                </span>
+                <h3 class="font-weight-bold mb-2 text-white" style="letter-spacing: -0.5px;">
+                    Hệ Thống Quản Trị PHONE-STORE
+                </h3>
+                <p class="text-slate-300 mb-0" style="color: #94a3b8; font-size: 0.95rem; max-width: 680px; line-height: 1.6;">
+                    Nền tảng vận hành và quản lý Sàn Thương mại Điện tử Chuyên biệt Bán Điện thoại. Giải pháp tối ưu hóa chuỗi cung ứng, theo dõi tiến độ đơn hàng và phân quyền điều phối chuyên nghiệp.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-right">
+                <div class="d-inline-flex flex-column align-items-lg-end">
+                    <span class="text-uppercase text-muted small font-weight-bold mb-1" style="color: #64748b !important; letter-spacing: 1px;">Phiên bản hiện tại</span>
+                    <span class="h4 font-weight-bold text-white mb-0">v2.5.0 <span class="badge bg-success font-weight-normal" style="font-size: 0.7rem; vertical-align: middle;">RELEASED</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHỐI CHỈ SỐ NHANH (KPI STATS) -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm p-3" style="border-radius: 14px; background: #ffffff;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-box bg-light text-primary" style="background-color: #eff6ff !important;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small font-weight-bold text-uppercase" style="font-size: 0.75rem;">Kiến trúc</div>
+                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">RBAC Security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm p-3" style="border-radius: 14px; background: #ffffff;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-box bg-light text-warning" style="background-color: #fffbeb !important;">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small font-weight-bold text-uppercase" style="font-size: 0.75rem;">Điều phối</div>
+                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">Shipper Realtime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm p-3" style="border-radius: 14px; background: #ffffff;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-box bg-light text-success" style="background-color: #f0fdf4 !important;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small font-weight-bold text-uppercase" style="font-size: 0.75rem;">Dữ liệu</div>
+                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">SQL Server + EF6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-3 mb-md-0">
+            <div class="card border-0 shadow-sm p-3" style="border-radius: 14px; background: #ffffff;">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon-box bg-light text-info" style="background-color: #f0f9ff !important;">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted small font-weight-bold text-uppercase" style="font-size: 0.75rem;">Nền tảng</div>
+                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">ASP.NET MVC 5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG TÍNH NĂNG & THÔNG TIN KỸ THUẬT -->
+    <div class="row">
+        <!-- CỘT BÊN TRÁI: DỊCH VỤ & TÍNH NĂNG CHÍNH -->
+        <div class="col-lg-12 mb-4">
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 18px; background: #ffffff;">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                    <h5 class="font-weight-bold text-dark mb-0">
+                        <i class="fas fa-cubes text-primary me-2"></i>Tính Năng Nổi Bật Hệ Thống
+                    </h5>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Feature 1 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-card p-3.5 h-100">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="icon-box bg-primary text-white flex-shrink-0" style="width: 40px; height: 40px; font-size: 1rem; border-radius: 10px;">
+                                    <i class="fas fa-receipt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Quản Lý Đơn Hàng Smart</h6>
+                                    <p class="small text-muted mb-0" style="line-height: 1.5;">
+                                        Kiểm duyệt hóa đơn thanh toán chuyển khoản, cập nhật trạng thái.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-card p-3.5 h-100">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="icon-box bg-success text-white flex-shrink-0" style="width: 40px; height: 40px; font-size: 1rem; border-radius: 10px;">
+                                    <i class="fas fa-user-lock"></i>
+                                </div>
+                                <div>
+                                    <h6 class="font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Phân Quyền Vai Trò (RBAC)</h6>
+                                    <p class="small text-muted mb-0" style="line-height: 1.5;">
+                                        Tự động kiểm soát giao diện và tính năng theo nhóm quyền, bảo mật thông tin tối đa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-card p-3.5 h-100">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="icon-box bg-warning text-white flex-shrink-0" style="width: 40px; height: 40px; font-size: 1rem; border-radius: 10px; background-color: #f59e0b !important;">
+                                    <i class="fas fa-boxes"></i>
+                                </div>
+                                <div>
+                                    <h6 class="font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Kho & Sản Phẩm Đa Dạng</h6>
+                                    <p class="small text-muted mb-0" style="line-height: 1.5;">
+                                        Quản lý danh mục smartphone, điều chỉnh cấu hình, màu sắc, giá bán và theo dõi lượng tồn kho tự động.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-card p-3.5 h-100">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="icon-box bg-info text-white flex-shrink-0" style="width: 40px; height: 40px; font-size: 1rem; border-radius: 10px;">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <div>
+                                    <h6 class="font-weight-bold text-dark mb-1" style="font-size: 0.95rem;">Nhật Ký Vận Chuyển</h6>
+                                    <p class="small text-muted mb-0" style="line-height: 1.5;">
+                                        Ghi lại chi tiết từng mốc thời gian, người thực hiện và ghi chú thay đổi trạng thái đơn hàng trong bảng.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

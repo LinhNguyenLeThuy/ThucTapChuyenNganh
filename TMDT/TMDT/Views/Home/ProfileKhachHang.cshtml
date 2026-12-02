@@ -1,0 +1,206 @@
+﻿@model TMDT.Models.KhachHangViewModel
+
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS Animation hiệu ứng ẩn/hiện mượt mà */
+    .edit-form-card {
+        display: none; /* Mặc định ẩn hẳn form */
+        opacity: 0;
+        transform: translateY(15px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+        .edit-form-card.show-smooth {
+            display: block !important;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    /* Đổi màu background nhẹ cho Avatar */
+    .avatar-circle {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Thông báo thành công từ Controller -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-1 shadow-sm" role="alert">
+            <i class="fas fa-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+    }
+
+    <div class="row g-4 justify-content-center" id="profileRowContainer">
+        <!-- ================= CỘT TRÁI: XEM THÔNG TIN ================= -->
+        <div id="colViewInfo" class="col-lg-5 transition-all">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-gradient text-dark py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 fw-bold">
+                        <i class="fas fa-person-badge me-2"></i>Thông tin tài khoản
+                    </h5>
+                    <button type="button" id="btnEnableEdit" class="btn btn-outline-primary fw-semibold px-3 py-1">
+                        <i class="fas fa-pencil-square me-2"></i>Chỉnh sửa
+                    </button>
+                </div>
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <!-- Avatar đại diện -->
+                        <div class="text-center mb-2">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-white rounded-circle shadow-sm mb-2 avatar-circle">
+                                @(!string.IsNullOrEmpty(Model.Ho_Va_Ten) ? Model.Ho_Va_Ten.Substring(0, 1).ToUpper() : "U")
+                            </div>
+                            <h5 class="fw-bold text-dark mb-1" id="lblHoVaTen">@Model.Ho_Va_Ten</h5>
+                        </div>
+
+                        <hr class="my-1 text-muted" />
+
+                        <div class="mb-1">
+                            <label class="text-muted small fw-bold d-block">SỐ ĐIỆN THOẠI</label>
+                            <span class="fs-6 fw-semibold text-dark" id="lblSoDienThoai">@Model.So_Dien_Thoai</span>
+                        </div>
+
+                        <div class="mb-1">
+                            <label class="text-muted small fw-bold d-block">EMAIL</label>
+                            <span class="fs-6 fw-semibold text-dark" id="lblEmail">@Model.Email</span>
+                        </div>
+
+                        <div class="mb-1">
+                            <label class="text-muted small fw-bold d-block">ĐỊA CHỈ</label>
+                            <span class="fs-6 text-dark" id="lblDiaChi">
+                                @(string.IsNullOrEmpty(Model.Dia_Chi) ? "Chưa cập nhật địa chỉ" : Model.Dia_Chi)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CỘT PHẢI: FORM CẬP NHẬT ================= -->
+        <div id="colEditForm" class="col-lg-7 edit-form-card">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 fw-bold text-dark">
+                        <i class="fas fa-sliders me-2"></i>Chỉnh sửa thông tin
+                    </h5>
+                    <span class="badge bg-warning text-dark">Đang chỉnh sửa</span>
+                </div>
+
+                <div class="card-body px-4 py-2">
+                    @using (Html.BeginForm("CapNhatProfile", "Home", FormMethod.Post, new { id = "profileForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.Ma_Khach_Hang)
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                @Html.LabelFor(m => m.Ho_Va_Ten, new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.Ho_Va_Ten, new { @class = "form-control", id = "txtHoVaTen" })
+                                @Html.ValidationMessageFor(m => m.Ho_Va_Ten, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6 my-2">
+                                @Html.LabelFor(m => m.So_Dien_Thoai, new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.So_Dien_Thoai, new { @class = "form-control", id = "txtSoDienThoai" })
+                                @Html.ValidationMessageFor(m => m.So_Dien_Thoai, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-md-6 my-2">
+                                @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", id = "txtEmail" })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="col-12">
+                                @Html.LabelFor(m => m.Dia_Chi, new { @class = "form-label fw-semibold" })
+                                @Html.TextAreaFor(m => m.Dia_Chi, new { @class = "form-control", rows = "3", id = "txtDiaChi" })
+                                @Html.ValidationMessageFor(m => m.Dia_Chi, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+
+                        <!-- Khối Nút Lưu & Hủy -->
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <button type="button" id="btnCancelEdit" class="btn btn-light px-4 border mx-3">
+                                Hủy
+                            </button>
+                            <button type="submit" id="btnSaveProfile" class="btn btn-success px-4 fw-semibold shadow-sm">
+                                <i class="fas fa-save me-1"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const $colEditForm = $('#colEditForm');
+            const $btnEnable = $('#btnEnableEdit');
+            const $btnCancel = $('#btnCancelEdit');
+
+            // 1. Khi bấm nút "Chỉnh sửa"
+            $btnEnable.on('click', function () {
+                // Đổ lại giá trị mới nhất từ Cột Xem sang Cột Nhập (Đảm bảo đồng bộ)
+                syncDataToForm();
+
+                // Hiển thị form cột phải 
+                $colEditForm.css('display', 'block');
+                setTimeout(function () {
+                    $colEditForm.addClass('show-smooth');
+                }, 10);
+
+                // Khóa tạm nút "Chỉnh sửa"
+                $btnEnable.addClass('disabled').prop('disabled', true);
+            });
+
+            // 2. Khi bấm nút "Hủy"
+            $btnCancel.on('click', function () {
+                hideFormSmooth();
+            });
+
+            // Hàm ẩn Form 
+            function hideFormSmooth() {
+                $colEditForm.removeClass('show-smooth');
+                setTimeout(function () {
+                    $colEditForm.css('display', 'none');
+                    $btnEnable.removeClass('disabled').prop('disabled', false);
+                }, 400); // Khớp với 0.4s trong CSS
+            }
+
+            // Hàm tự động copy dữ liệu đang hiển thị ở cột trái vào ô input cột phải
+            function syncDataToForm() {
+                $('#txtHoVaTen').val($('#lblHoVaTen').text().trim());
+                $('#txtSoDienThoai').val($('#lblSoDienThoai').text().trim());
+                $('#txtEmail').val($('#lblEmail').text().trim());
+
+                let diaChiText = $('#lblDiaChi').text().trim();
+                if (diaChiText === "Chưa cập nhật địa chỉ") {
+                    diaChiText = "";
+                }
+                $('#txtDiaChi').val(diaChiText);
+            }
+
+            // 3. Nếu Server trả về có lỗi Validate (ví dụ nhập Email sai định dạng) -> Tự động bật mở Form sẵn
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <text>
+                    $colEditForm.css('display', 'block').addClass('show-smooth');
+                    $btnEnable.addClass('disabled').prop('disabled', true);
+                </text>
+            }
+        });
+    </script>
+}

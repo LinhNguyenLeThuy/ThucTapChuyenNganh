@@ -1,0 +1,73 @@
+﻿@model TMDT.Models.CT_KHUYEN_MAI
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>CT_KHUYEN_MAI</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Ten_CTKM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Ten_CTKM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Noi_Dung_CT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Noi_Dung_CT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Dieu_Khoan)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Dieu_Khoan)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Anh_Banner)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Anh_Banner)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Ngay_Bat_Dau_CT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Ngay_Bat_Dau_CT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Ngay_Ket_Thuc_CT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Ngay_Ket_Thuc_CT)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

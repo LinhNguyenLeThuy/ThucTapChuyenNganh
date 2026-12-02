@@ -1,0 +1,2262 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="WebTMDTModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="ContextKey" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="Model" Type="varbinary(max)" Nullable="false" />
+          <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetRoles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserClaims">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ClaimType" Type="nvarchar(max)" />
+          <Property Name="ClaimValue" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="AspNetUserLogins">
+          <Key>
+            <PropertyRef Name="LoginProvider" />
+            <PropertyRef Name="ProviderKey" />
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="LoginProvider" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="ProviderKey" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserRoles">
+          <Key>
+            <PropertyRef Name="UserId" />
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="RoleId" Type="nvarchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="256" />
+          <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar(max)" />
+          <Property Name="SecurityStamp" Type="nvarchar(max)" />
+          <Property Name="PhoneNumber" Type="nvarchar(max)" />
+          <Property Name="PhoneNumberConfirmed" Type="bit" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+          <Property Name="LockoutEndDateUtc" Type="datetime" />
+          <Property Name="LockoutEnabled" Type="bit" Nullable="false" />
+          <Property Name="AccessFailedCount" Type="int" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BIEN_THE_SP">
+          <Key>
+            <PropertyRef Name="Ma_Bien_The" />
+          </Key>
+          <Property Name="Ma_Bien_The" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Ma_San_Pham" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Gia_Goc" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="So_Luong_Kho" Type="int" Nullable="false" />
+          <Property Name="Ma_Mau" Type="varchar" MaxLength="6" />
+          <Property Name="Ma_Dung_Luong" Type="varchar" MaxLength="6" />
+          <Property Name="SKU" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="COMBO">
+          <Key>
+            <PropertyRef Name="Ma_Com_Bo" />
+          </Key>
+          <Property Name="Ma_Com_Bo" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ten_Com_Bo" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Mo_Ta" Type="nvarchar(max)" />
+          <Property Name="Hinh_Anh" Type="varchar" MaxLength="255" />
+          <Property Name="Gia_Ban" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="Ma_Danh_Muc" Type="varchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CT_KHUYEN_MAI">
+          <Key>
+            <PropertyRef Name="Ma_CTKM" />
+          </Key>
+          <Property Name="Ma_CTKM" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_CTKM" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Noi_Dung_CT" Type="nvarchar(max)" />
+          <Property Name="Dieu_Khoan" Type="nvarchar(max)" />
+          <Property Name="Anh_Banner" Type="varchar" MaxLength="255" />
+          <Property Name="Ngay_Bat_Dau_CT" Type="datetime" Nullable="false" />
+          <Property Name="Ngay_Ket_Thuc_CT" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CTKM_SAN_PHAM">
+          <Key>
+            <PropertyRef Name="Ma_CTKM" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_CTKM" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ma_Doi_Tuong" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Muc_Giam_Gia" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Don_Vi" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Loai_Doi_Tuong" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_COMBO">
+          <Key>
+            <PropertyRef Name="Ma_Com_Bo" />
+            <PropertyRef Name="Ma_Bien_The" />
+          </Key>
+          <Property Name="Ma_Com_Bo" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_Bien_The" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="So_Luong" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_COMBO_DONHANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+            <PropertyRef Name="Ma_Com_Bo" />
+            <PropertyRef Name="Ma_Bien_The_Goc" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ma_Com_Bo" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_Bien_The_Goc" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Ten_San_Pham_Goc" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Ten_Bien_The_Goc" Type="nvarchar" MaxLength="250" />
+          <Property Name="So_Luong_Trong_Combo" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ma_Doi_Tuong" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="So_Luong_Mua" Type="int" Nullable="false" />
+          <Property Name="Gia_Mua" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="Loai_Doi_Tuong" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_THONG_SO">
+          <Key>
+            <PropertyRef Name="Ma_San_Pham" />
+            <PropertyRef Name="Ma_TSKT" />
+          </Key>
+          <Property Name="Ma_San_Pham" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_TSKT" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Noi_Dung" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHUC_NANG">
+          <Key>
+            <PropertyRef Name="Ma_Chuc_Nang" />
+          </Key>
+          <Property Name="Ma_Chuc_Nang" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Ten_Chuc_Nang" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DANH_MUC">
+          <Key>
+            <PropertyRef Name="Ma_Danh_Muc" />
+          </Key>
+          <Property Name="Ma_Danh_Muc" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_Danh_Muc" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Duong_Dan" Type="varchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ten_Nguoi_Nhan" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SDT_Nhan" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="Dia_Chi_Giao" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Anh_Bill_CK" Type="varchar" MaxLength="255" />
+          <Property Name="Ngay_Dat" Type="datetime" Nullable="false" />
+          <Property Name="Ghi_Chu" Type="nvarchar(max)" />
+          <Property Name="Ma_Khach_Hang" Type="varchar" MaxLength="7" />
+          <Property Name="Ma_PTTT" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ma_TTDH" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ma_Giao_Dich_VNP" Type="varchar" MaxLength="50" />
+          <Property Name="Ma_Ngan_Hang" Type="varchar" MaxLength="20" />
+          <Property Name="Ngay_Thanh_Toan" Type="datetime" />
+          <Property Name="Trang_Thai_Thanh_Toan" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DUNGLUONG">
+          <Key>
+            <PropertyRef Name="Ma_Dung_Luong" />
+          </Key>
+          <Property Name="Ma_Dung_Luong" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Dung_Luong" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="GIO_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Khach_Hang" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_Khach_Hang" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_Doi_Tuong" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="So_Luong_Chon" Type="int" Nullable="false" />
+          <Property Name="Loai_Doi_Tuong" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HANG_SAN_XUAT">
+          <Key>
+            <PropertyRef Name="Ma_Hang_SX" />
+          </Key>
+          <Property Name="Ma_Hang_SX" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_Hang_SX" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HINH_ANH">
+          <Key>
+            <PropertyRef Name="Ma_Hinh_Anh" />
+          </Key>
+          <Property Name="Ma_Hinh_Anh" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Duong_Dan_HA" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Ma_San_Pham" Type="varchar" MaxLength="7" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KHACH_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Khach_Hang" />
+          </Key>
+          <Property Name="Ma_Khach_Hang" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ho_Va_Ten" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="So_Dien_Thoai" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Dia_Chi" Type="nvarchar" MaxLength="255" />
+          <Property Name="Mat_Khau" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LICH_SU_DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_LSDH" />
+          </Key>
+          <Property Name="Ma_LSDH" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ghi_Chu" Type="nvarchar(max)" />
+          <Property Name="Thoi_Gian" Type="datetime" Nullable="false" />
+          <Property Name="Ma_Don_Hang" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Ma_Quan_Tri" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_TTDH" Type="varchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MAU_SAC">
+          <Key>
+            <PropertyRef Name="Ma_Mau" />
+          </Key>
+          <Property Name="Ma_Mau" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_Mau" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Ma_HEX" Type="varchar" MaxLength="7" />
+        </EntityType>
+        <EntityType Name="MENU">
+          <Key>
+            <PropertyRef Name="Ma_Menu" />
+          </Key>
+          <Property Name="Ma_Menu" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ten_Menu" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Duong_Dan_URL" Type="varchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MENU_CHUC_NANG">
+          <Key>
+            <PropertyRef Name="Ma_Menu" />
+            <PropertyRef Name="Ma_Chuc_Nang" />
+          </Key>
+          <Property Name="Ma_Menu" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_Chuc_Nang" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NHOM_QUYEN">
+          <Key>
+            <PropertyRef Name="Ma_Nhom_Quyen" />
+          </Key>
+          <Property Name="Ma_Nhom_Quyen" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_Nhom_Quyen" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Mo_Ta" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="NHOM_QUYEN_CHUC_NANG">
+          <Key>
+            <PropertyRef Name="Ma_Nhom_Quyen" />
+            <PropertyRef Name="Ma_Chuc_Nang" />
+          </Key>
+          <Property Name="Ma_Nhom_Quyen" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ma_Chuc_Nang" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PHUONG_THUC_TT">
+          <Key>
+            <PropertyRef Name="Ma_PTTT" />
+          </Key>
+          <Property Name="Ma_PTTT" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_PTTT" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="QUAN_TRI">
+          <Key>
+            <PropertyRef Name="Ma_Quan_Tri" />
+          </Key>
+          <Property Name="Ma_Quan_Tri" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ho_Va_Ten" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="So_Dien_Thoai" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Dia_Chi" Type="nvarchar" MaxLength="255" />
+          <Property Name="Mat_Khau" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="QUAN_TRI_NHOM_QUYEN">
+          <Key>
+            <PropertyRef Name="Ma_Quan_Tri" />
+            <PropertyRef Name="Ma_Nhom_Quyen" />
+          </Key>
+          <Property Name="Ma_Quan_Tri" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ma_Nhom_Quyen" Type="varchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SAN_PHAM">
+          <Key>
+            <PropertyRef Name="Ma_San_Pham" />
+          </Key>
+          <Property Name="Ma_San_Pham" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="Ten_San_Pham" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Mo_Ta" Type="nvarchar(max)" />
+          <Property Name="Ma_Hang_SX" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ma_Danh_Muc" Type="varchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="THONG_SO_KY_THUAT">
+          <Key>
+            <PropertyRef Name="Ma_TSKT" />
+          </Key>
+          <Property Name="Ma_TSKT" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_TSKT" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TRANG_THAI_DH">
+          <Key>
+            <PropertyRef Name="Ma_TTDH" />
+          </Key>
+          <Property Name="Ma_TTDH" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="Ten_TTDH" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_BienThe_DungLuong">
+          <End Role="DUNGLUONG" Type="Self.DUNGLUONG" Multiplicity="0..1" />
+          <End Role="BIEN_THE_SP" Type="Self.BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DUNGLUONG">
+              <PropertyRef Name="Ma_Dung_Luong" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Dung_Luong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BienThe_MauSac">
+          <End Role="MAU_SAC" Type="Self.MAU_SAC" Multiplicity="0..1" />
+          <End Role="BIEN_THE_SP" Type="Self.BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MAU_SAC">
+              <PropertyRef Name="Ma_Mau" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Mau" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BienThe_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BIEN_THE_SP" Type="Self.BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Combo_DanhMuc">
+          <End Role="DANH_MUC" Type="Self.DANH_MUC" Multiplicity="1" />
+          <End Role="COMBO" Type="Self.COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANH_MUC">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Principal>
+            <Dependent Role="COMBO">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTCB_BienThe">
+          <End Role="BIEN_THE_SP" Type="Self.BIEN_THE_SP" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_COMBO" Type="Self.CHI_TIET_COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Bien_The" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO">
+              <PropertyRef Name="Ma_Bien_The" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTCB_Combo">
+          <End Role="COMBO" Type="Self.COMBO" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_COMBO" Type="Self.CHI_TIET_COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTiet_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_THONG_SO" Type="Self.CHI_TIET_THONG_SO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="CHI_TIET_THONG_SO">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTiet_TSKT">
+          <End Role="THONG_SO_KY_THUAT" Type="Self.THONG_SO_KY_THUAT" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_THONG_SO" Type="Self.CHI_TIET_THONG_SO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="THONG_SO_KY_THUAT">
+              <PropertyRef Name="Ma_TSKT" />
+            </Principal>
+            <Dependent Role="CHI_TIET_THONG_SO">
+              <PropertyRef Name="Ma_TSKT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietComboDH_ComBo">
+          <End Role="COMBO" Type="Self.COMBO" Multiplicity="1" />
+          <End Role="CHI_TIET_COMBO_DONHANG" Type="Self.CHI_TIET_COMBO_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO_DONHANG">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietComboDH_DonHang">
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_COMBO_DONHANG" Type="Self.CHI_TIET_COMBO_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO_DONHANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietDH_DonHang">
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_DON_HANG" Type="Self.CHI_TIET_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="CHI_TIET_DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserClaims" Type="Self.AspNetUserClaims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserClaims">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserLogins" Type="Self.AspNetUserLogins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserLogins">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+          <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRoles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_KhachHang">
+          <End Role="KHACH_HANG" Type="Self.KHACH_HANG" Multiplicity="0..1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACH_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_PTTT">
+          <End Role="PHUONG_THUC_TT" Type="Self.PHUONG_THUC_TT" Multiplicity="1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PHUONG_THUC_TT">
+              <PropertyRef Name="Ma_PTTT" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_PTTT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_TTDH">
+          <End Role="TRANG_THAI_DH" Type="Self.TRANG_THAI_DH" Multiplicity="1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANG_THAI_DH">
+              <PropertyRef Name="Ma_TTDH" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_TTDH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GioHang_KhachHang">
+          <End Role="KHACH_HANG" Type="Self.KHACH_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="GIO_HANG" Type="Self.GIO_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACH_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Principal>
+            <Dependent Role="GIO_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HinhAnh_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="HINH_ANH" Type="Self.HINH_ANH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="HINH_ANH">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KM_SP_CTKM">
+          <End Role="CT_KHUYEN_MAI" Type="Self.CT_KHUYEN_MAI" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CTKM_SAN_PHAM" Type="Self.CTKM_SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CT_KHUYEN_MAI">
+              <PropertyRef Name="Ma_CTKM" />
+            </Principal>
+            <Dependent Role="CTKM_SAN_PHAM">
+              <PropertyRef Name="Ma_CTKM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_DonHang">
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_QuanTri">
+          <End Role="QUAN_TRI" Type="Self.QUAN_TRI" Multiplicity="1" />
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUAN_TRI">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_TrangThai">
+          <End Role="TRANG_THAI_DH" Type="Self.TRANG_THAI_DH" Multiplicity="1" />
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANG_THAI_DH">
+              <PropertyRef Name="Ma_TTDH" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_TTDH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MENUCN_ChucNang">
+          <End Role="CHUC_NANG" Type="Self.CHUC_NANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="MENU_CHUC_NANG" Type="Self.MENU_CHUC_NANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHUC_NANG">
+              <PropertyRef Name="Ma_Chuc_Nang" />
+            </Principal>
+            <Dependent Role="MENU_CHUC_NANG">
+              <PropertyRef Name="Ma_Chuc_Nang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MENUCN_Menu">
+          <End Role="MENU" Type="Self.MENU" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="MENU_CHUC_NANG" Type="Self.MENU_CHUC_NANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MENU">
+              <PropertyRef Name="Ma_Menu" />
+            </Principal>
+            <Dependent Role="MENU_CHUC_NANG">
+              <PropertyRef Name="Ma_Menu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NQMENU_Menu">
+          <End Role="CHUC_NANG" Type="Self.CHUC_NANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NHOM_QUYEN_CHUC_NANG" Type="Self.NHOM_QUYEN_CHUC_NANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CHUC_NANG">
+              <PropertyRef Name="Ma_Chuc_Nang" />
+            </Principal>
+            <Dependent Role="NHOM_QUYEN_CHUC_NANG">
+              <PropertyRef Name="Ma_Chuc_Nang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NQMENU_NhomQuyen">
+          <End Role="NHOM_QUYEN" Type="Self.NHOM_QUYEN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="NHOM_QUYEN_CHUC_NANG" Type="Self.NHOM_QUYEN_CHUC_NANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHOM_QUYEN">
+              <PropertyRef Name="Ma_Nhom_Quyen" />
+            </Principal>
+            <Dependent Role="NHOM_QUYEN_CHUC_NANG">
+              <PropertyRef Name="Ma_Nhom_Quyen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QTNQ_NhomQuyen">
+          <End Role="NHOM_QUYEN" Type="Self.NHOM_QUYEN" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="QUAN_TRI_NHOM_QUYEN" Type="Self.QUAN_TRI_NHOM_QUYEN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NHOM_QUYEN">
+              <PropertyRef Name="Ma_Nhom_Quyen" />
+            </Principal>
+            <Dependent Role="QUAN_TRI_NHOM_QUYEN">
+              <PropertyRef Name="Ma_Nhom_Quyen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QTNQ_QuanTri">
+          <End Role="QUAN_TRI" Type="Self.QUAN_TRI" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="QUAN_TRI_NHOM_QUYEN" Type="Self.QUAN_TRI_NHOM_QUYEN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUAN_TRI">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Principal>
+            <Dependent Role="QUAN_TRI_NHOM_QUYEN">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPham_DanhMuc">
+          <End Role="DANH_MUC" Type="Self.DANH_MUC" Multiplicity="1" />
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANH_MUC">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Principal>
+            <Dependent Role="SAN_PHAM">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPham_HangSX">
+          <End Role="HANG_SAN_XUAT" Type="Self.HANG_SAN_XUAT" Multiplicity="1" />
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HANG_SAN_XUAT">
+              <PropertyRef Name="Ma_Hang_SX" />
+            </Principal>
+            <Dependent Role="SAN_PHAM">
+              <PropertyRef Name="Ma_Hang_SX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_AutoCancelExpiredVNPayOrders" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="WebTMDTModelStoreContainer">
+          <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaims" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogins" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BIEN_THE_SP" EntityType="Self.BIEN_THE_SP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COMBO" EntityType="Self.COMBO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CT_KHUYEN_MAI" EntityType="Self.CT_KHUYEN_MAI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CTKM_SAN_PHAM" EntityType="Self.CTKM_SAN_PHAM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHI_TIET_COMBO" EntityType="Self.CHI_TIET_COMBO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHI_TIET_COMBO_DONHANG" EntityType="Self.CHI_TIET_COMBO_DONHANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHI_TIET_DON_HANG" EntityType="Self.CHI_TIET_DON_HANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHI_TIET_THONG_SO" EntityType="Self.CHI_TIET_THONG_SO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CHUC_NANG" EntityType="Self.CHUC_NANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DANH_MUC" EntityType="Self.DANH_MUC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DON_HANG" EntityType="Self.DON_HANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DUNGLUONG" EntityType="Self.DUNGLUONG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GIO_HANG" EntityType="Self.GIO_HANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HANG_SAN_XUAT" EntityType="Self.HANG_SAN_XUAT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HINH_ANH" EntityType="Self.HINH_ANH" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KHACH_HANG" EntityType="Self.KHACH_HANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LICH_SU_DON_HANG" EntityType="Self.LICH_SU_DON_HANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MAU_SAC" EntityType="Self.MAU_SAC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MENU" EntityType="Self.MENU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MENU_CHUC_NANG" EntityType="Self.MENU_CHUC_NANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NHOM_QUYEN" EntityType="Self.NHOM_QUYEN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NHOM_QUYEN_CHUC_NANG" EntityType="Self.NHOM_QUYEN_CHUC_NANG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PHUONG_THUC_TT" EntityType="Self.PHUONG_THUC_TT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QUAN_TRI" EntityType="Self.QUAN_TRI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QUAN_TRI_NHOM_QUYEN" EntityType="Self.QUAN_TRI_NHOM_QUYEN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SAN_PHAM" EntityType="Self.SAN_PHAM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="THONG_SO_KY_THUAT" EntityType="Self.THONG_SO_KY_THUAT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRANG_THAI_DH" EntityType="Self.TRANG_THAI_DH" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_BienThe_DungLuong" Association="Self.FK_BienThe_DungLuong">
+            <End Role="DUNGLUONG" EntitySet="DUNGLUONG" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BienThe_MauSac" Association="Self.FK_BienThe_MauSac">
+            <End Role="MAU_SAC" EntitySet="MAU_SAC" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BienThe_SanPham" Association="Self.FK_BienThe_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Combo_DanhMuc" Association="Self.FK_Combo_DanhMuc">
+            <End Role="DANH_MUC" EntitySet="DANH_MUC" />
+            <End Role="COMBO" EntitySet="COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTCB_BienThe" Association="Self.FK_CTCB_BienThe">
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+            <End Role="CHI_TIET_COMBO" EntitySet="CHI_TIET_COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTCB_Combo" Association="Self.FK_CTCB_Combo">
+            <End Role="COMBO" EntitySet="COMBO" />
+            <End Role="CHI_TIET_COMBO" EntitySet="CHI_TIET_COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTiet_SanPham" Association="Self.FK_ChiTiet_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="CHI_TIET_THONG_SO" EntitySet="CHI_TIET_THONG_SO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTiet_TSKT" Association="Self.FK_ChiTiet_TSKT">
+            <End Role="THONG_SO_KY_THUAT" EntitySet="THONG_SO_KY_THUAT" />
+            <End Role="CHI_TIET_THONG_SO" EntitySet="CHI_TIET_THONG_SO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietComboDH_ComBo" Association="Self.FK_ChiTietComboDH_ComBo">
+            <End Role="COMBO" EntitySet="COMBO" />
+            <End Role="CHI_TIET_COMBO_DONHANG" EntitySet="CHI_TIET_COMBO_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietComboDH_DonHang" Association="Self.FK_ChiTietComboDH_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="CHI_TIET_COMBO_DONHANG" EntitySet="CHI_TIET_COMBO_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietDH_DonHang" Association="Self.FK_ChiTietDH_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="CHI_TIET_DON_HANG" EntitySet="CHI_TIET_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+            <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_KhachHang" Association="Self.FK_DonHang_KhachHang">
+            <End Role="KHACH_HANG" EntitySet="KHACH_HANG" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_PTTT" Association="Self.FK_DonHang_PTTT">
+            <End Role="PHUONG_THUC_TT" EntitySet="PHUONG_THUC_TT" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_TTDH" Association="Self.FK_DonHang_TTDH">
+            <End Role="TRANG_THAI_DH" EntitySet="TRANG_THAI_DH" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GioHang_KhachHang" Association="Self.FK_GioHang_KhachHang">
+            <End Role="KHACH_HANG" EntitySet="KHACH_HANG" />
+            <End Role="GIO_HANG" EntitySet="GIO_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HinhAnh_SanPham" Association="Self.FK_HinhAnh_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="HINH_ANH" EntitySet="HINH_ANH" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KM_SP_CTKM" Association="Self.FK_KM_SP_CTKM">
+            <End Role="CT_KHUYEN_MAI" EntitySet="CT_KHUYEN_MAI" />
+            <End Role="CTKM_SAN_PHAM" EntitySet="CTKM_SAN_PHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_DonHang" Association="Self.FK_LichSu_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_QuanTri" Association="Self.FK_LichSu_QuanTri">
+            <End Role="QUAN_TRI" EntitySet="QUAN_TRI" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_TrangThai" Association="Self.FK_LichSu_TrangThai">
+            <End Role="TRANG_THAI_DH" EntitySet="TRANG_THAI_DH" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MENUCN_ChucNang" Association="Self.FK_MENUCN_ChucNang">
+            <End Role="CHUC_NANG" EntitySet="CHUC_NANG" />
+            <End Role="MENU_CHUC_NANG" EntitySet="MENU_CHUC_NANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MENUCN_Menu" Association="Self.FK_MENUCN_Menu">
+            <End Role="MENU" EntitySet="MENU" />
+            <End Role="MENU_CHUC_NANG" EntitySet="MENU_CHUC_NANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NQMENU_Menu" Association="Self.FK_NQMENU_Menu">
+            <End Role="CHUC_NANG" EntitySet="CHUC_NANG" />
+            <End Role="NHOM_QUYEN_CHUC_NANG" EntitySet="NHOM_QUYEN_CHUC_NANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NQMENU_NhomQuyen" Association="Self.FK_NQMENU_NhomQuyen">
+            <End Role="NHOM_QUYEN" EntitySet="NHOM_QUYEN" />
+            <End Role="NHOM_QUYEN_CHUC_NANG" EntitySet="NHOM_QUYEN_CHUC_NANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QTNQ_NhomQuyen" Association="Self.FK_QTNQ_NhomQuyen">
+            <End Role="NHOM_QUYEN" EntitySet="NHOM_QUYEN" />
+            <End Role="QUAN_TRI_NHOM_QUYEN" EntitySet="QUAN_TRI_NHOM_QUYEN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QTNQ_QuanTri" Association="Self.FK_QTNQ_QuanTri">
+            <End Role="QUAN_TRI" EntitySet="QUAN_TRI" />
+            <End Role="QUAN_TRI_NHOM_QUYEN" EntitySet="QUAN_TRI_NHOM_QUYEN" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPham_DanhMuc" Association="Self.FK_SanPham_DanhMuc">
+            <End Role="DANH_MUC" EntitySet="DANH_MUC" />
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPham_HangSX" Association="Self.FK_SanPham_HangSX">
+            <End Role="HANG_SAN_XUAT" EntitySet="HANG_SAN_XUAT" />
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WebTMDTModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BIEN_THE_SP">
+          <Key>
+            <PropertyRef Name="Ma_Bien_The" />
+          </Key>
+          <Property Name="Ma_Bien_The" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_San_Pham" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Gia_Goc" Type="Decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="So_Luong_Kho" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="SAN_PHAM" Relationship="Self.FK_BienThe_SanPham" FromRole="BIEN_THE_SP" ToRole="SAN_PHAM" />
+          <Property Name="Ma_Mau" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Dung_Luong" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DUNGLUONG" Relationship="WebTMDTModel.FK_BienThe_DungLuong" FromRole="BIEN_THE_SP" ToRole="DUNGLUONG" />
+          <NavigationProperty Name="MAU_SAC" Relationship="WebTMDTModel.FK_BienThe_MauSac" FromRole="BIEN_THE_SP" ToRole="MAU_SAC" />
+          <NavigationProperty Name="CHI_TIET_COMBO" Relationship="WebTMDTModel.FK_CTCB_BienThe" FromRole="BIEN_THE_SP" ToRole="CHI_TIET_COMBO" />
+          <Property Name="SKU" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CT_KHUYEN_MAI">
+          <Key>
+            <PropertyRef Name="Ma_CTKM" />
+          </Key>
+          <Property Name="Ma_CTKM" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_CTKM" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Noi_Dung_CT" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Dieu_Khoan" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Anh_Banner" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Ngay_Bat_Dau_CT" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Ngay_Ket_Thuc_CT" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CTKM_SAN_PHAM" Relationship="WebTMDTModel.FK_KM_SP_CTKM" FromRole="CT_KHUYEN_MAI" ToRole="CTKM_SAN_PHAM" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_THONG_SO">
+          <Key>
+            <PropertyRef Name="Ma_San_Pham" />
+            <PropertyRef Name="Ma_TSKT" />
+          </Key>
+          <Property Name="Ma_San_Pham" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_TSKT" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Noi_Dung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="SAN_PHAM" Relationship="Self.FK_ChiTiet_SanPham" FromRole="CHI_TIET_THONG_SO" ToRole="SAN_PHAM" />
+          <NavigationProperty Name="THONG_SO_KY_THUAT" Relationship="Self.FK_ChiTiet_TSKT" FromRole="CHI_TIET_THONG_SO" ToRole="THONG_SO_KY_THUAT" />
+        </EntityType>
+        <EntityType Name="CHUC_NANG">
+          <Key>
+            <PropertyRef Name="Ma_Chuc_Nang" />
+          </Key>
+          <Property Name="Ma_Chuc_Nang" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Chuc_Nang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="MENU" Relationship="Self.MENU_CHUC_NANG" FromRole="CHUC_NANG" ToRole="MENU" />
+          <NavigationProperty Name="NHOM_QUYEN" Relationship="Self.NHOM_QUYEN_CHUC_NANG" FromRole="CHUC_NANG" ToRole="NHOM_QUYEN" />
+        </EntityType>
+        <EntityType Name="DANH_MUC">
+          <Key>
+            <PropertyRef Name="Ma_Danh_Muc" />
+          </Key>
+          <Property Name="Ma_Danh_Muc" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Danh_Muc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Duong_Dan" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="SAN_PHAM" Relationship="Self.FK_SanPham_DanhMuc" FromRole="DANH_MUC" ToRole="SAN_PHAM" />
+          <NavigationProperty Name="COMBO" Relationship="WebTMDTModel.FK_Combo_DanhMuc" FromRole="DANH_MUC" ToRole="COMBO" />
+        </EntityType>
+        <EntityType Name="DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Nguoi_Nhan" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SDT_Nhan" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Dia_Chi_Giao" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Anh_Bill_CK" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Ngay_Dat" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Ghi_Chu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Ma_Khach_Hang" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_PTTT" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_TTDH" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="KHACH_HANG" Relationship="Self.FK_DonHang_KhachHang" FromRole="DON_HANG" ToRole="KHACH_HANG" />
+          <NavigationProperty Name="PHUONG_THUC_TT" Relationship="Self.FK_DonHang_PTTT" FromRole="DON_HANG" ToRole="PHUONG_THUC_TT" />
+          <NavigationProperty Name="TRANG_THAI_DH" Relationship="Self.FK_DonHang_TTDH" FromRole="DON_HANG" ToRole="TRANG_THAI_DH" />
+          <NavigationProperty Name="LICH_SU_DON_HANG" Relationship="Self.FK_LichSu_DonHang" FromRole="DON_HANG" ToRole="LICH_SU_DON_HANG" />
+          <NavigationProperty Name="CHI_TIET_COMBO_DONHANG" Relationship="WebTMDTModel.FK_ChiTietComboDH_DonHang" FromRole="DON_HANG" ToRole="CHI_TIET_COMBO_DONHANG" />
+          <NavigationProperty Name="CHI_TIET_DON_HANG" Relationship="WebTMDTModel.FK_ChiTietDH_DonHang" FromRole="DON_HANG" ToRole="CHI_TIET_DON_HANG" />
+          <Property Name="Ma_Giao_Dich_VNP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Ngan_Hang" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Ngay_Thanh_Toan" Type="DateTime" Precision="3" />
+          <Property Name="Trang_Thai_Thanh_Toan" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="HANG_SAN_XUAT">
+          <Key>
+            <PropertyRef Name="Ma_Hang_SX" />
+          </Key>
+          <Property Name="Ma_Hang_SX" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Hang_SX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="SAN_PHAM" Relationship="Self.FK_SanPham_HangSX" FromRole="HANG_SAN_XUAT" ToRole="SAN_PHAM" />
+        </EntityType>
+        <EntityType Name="HINH_ANH">
+          <Key>
+            <PropertyRef Name="Ma_Hinh_Anh" />
+          </Key>
+          <Property Name="Ma_Hinh_Anh" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Duong_Dan_HA" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_San_Pham" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="SAN_PHAM" Relationship="Self.FK_HinhAnh_SanPham" FromRole="HINH_ANH" ToRole="SAN_PHAM" />
+        </EntityType>
+        <EntityType Name="KHACH_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Khach_Hang" />
+          </Key>
+          <Property Name="Ma_Khach_Hang" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ho_Va_Ten" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="So_Dien_Thoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Dia_Chi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Mat_Khau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="DON_HANG" Relationship="Self.FK_DonHang_KhachHang" FromRole="KHACH_HANG" ToRole="DON_HANG" />
+          <NavigationProperty Name="GIO_HANG" Relationship="WebTMDTModel.FK_GioHang_KhachHang" FromRole="KHACH_HANG" ToRole="GIO_HANG" />
+        </EntityType>
+        <EntityType Name="LICH_SU_DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_LSDH" />
+          </Key>
+          <Property Name="Ma_LSDH" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ghi_Chu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Thoi_Gian" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Ma_Don_Hang" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_Quan_Tri" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_TTDH" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="DON_HANG" Relationship="Self.FK_LichSu_DonHang" FromRole="LICH_SU_DON_HANG" ToRole="DON_HANG" />
+          <NavigationProperty Name="QUAN_TRI" Relationship="Self.FK_LichSu_QuanTri" FromRole="LICH_SU_DON_HANG" ToRole="QUAN_TRI" />
+          <NavigationProperty Name="TRANG_THAI_DH" Relationship="Self.FK_LichSu_TrangThai" FromRole="LICH_SU_DON_HANG" ToRole="TRANG_THAI_DH" />
+        </EntityType>
+        <EntityType Name="MENU">
+          <Key>
+            <PropertyRef Name="Ma_Menu" />
+          </Key>
+          <Property Name="Ma_Menu" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Menu" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Duong_Dan_URL" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="CHUC_NANG" Relationship="Self.MENU_CHUC_NANG" FromRole="MENU" ToRole="CHUC_NANG" />
+        </EntityType>
+        <EntityType Name="NHOM_QUYEN">
+          <Key>
+            <PropertyRef Name="Ma_Nhom_Quyen" />
+          </Key>
+          <Property Name="Ma_Nhom_Quyen" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_Nhom_Quyen" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mo_Ta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CHUC_NANG" Relationship="Self.NHOM_QUYEN_CHUC_NANG" FromRole="NHOM_QUYEN" ToRole="CHUC_NANG" />
+          <NavigationProperty Name="QUAN_TRI" Relationship="Self.QUAN_TRI_NHOM_QUYEN" FromRole="NHOM_QUYEN" ToRole="QUAN_TRI" />
+        </EntityType>
+        <EntityType Name="PHUONG_THUC_TT">
+          <Key>
+            <PropertyRef Name="Ma_PTTT" />
+          </Key>
+          <Property Name="Ma_PTTT" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_PTTT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="DON_HANG" Relationship="Self.FK_DonHang_PTTT" FromRole="PHUONG_THUC_TT" ToRole="DON_HANG" />
+        </EntityType>
+        <EntityType Name="QUAN_TRI">
+          <Key>
+            <PropertyRef Name="Ma_Quan_Tri" />
+          </Key>
+          <Property Name="Ma_Quan_Tri" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ho_Va_Ten" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="So_Dien_Thoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Dia_Chi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Mat_Khau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="LICH_SU_DON_HANG" Relationship="Self.FK_LichSu_QuanTri" FromRole="QUAN_TRI" ToRole="LICH_SU_DON_HANG" />
+          <NavigationProperty Name="NHOM_QUYEN" Relationship="Self.QUAN_TRI_NHOM_QUYEN" FromRole="QUAN_TRI" ToRole="NHOM_QUYEN" />
+        </EntityType>
+        <EntityType Name="SAN_PHAM">
+          <Key>
+            <PropertyRef Name="Ma_San_Pham" />
+          </Key>
+          <Property Name="Ma_San_Pham" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_San_Pham" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mo_Ta" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Ma_Hang_SX" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ma_Danh_Muc" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="BIEN_THE_SP" Relationship="Self.FK_BienThe_SanPham" FromRole="SAN_PHAM" ToRole="BIEN_THE_SP" />
+          <NavigationProperty Name="CHI_TIET_THONG_SO" Relationship="Self.FK_ChiTiet_SanPham" FromRole="SAN_PHAM" ToRole="CHI_TIET_THONG_SO" />
+          <NavigationProperty Name="DANH_MUC" Relationship="Self.FK_SanPham_DanhMuc" FromRole="SAN_PHAM" ToRole="DANH_MUC" />
+          <NavigationProperty Name="HANG_SAN_XUAT" Relationship="Self.FK_SanPham_HangSX" FromRole="SAN_PHAM" ToRole="HANG_SAN_XUAT" />
+          <NavigationProperty Name="HINH_ANH" Relationship="Self.FK_HinhAnh_SanPham" FromRole="SAN_PHAM" ToRole="HINH_ANH" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="THONG_SO_KY_THUAT">
+          <Key>
+            <PropertyRef Name="Ma_TSKT" />
+          </Key>
+          <Property Name="Ma_TSKT" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_TSKT" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CHI_TIET_THONG_SO" Relationship="Self.FK_ChiTiet_TSKT" FromRole="THONG_SO_KY_THUAT" ToRole="CHI_TIET_THONG_SO" />
+        </EntityType>
+        <EntityType Name="TRANG_THAI_DH">
+          <Key>
+            <PropertyRef Name="Ma_TTDH" />
+          </Key>
+          <Property Name="Ma_TTDH" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ten_TTDH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="DON_HANG" Relationship="Self.FK_DonHang_TTDH" FromRole="TRANG_THAI_DH" ToRole="DON_HANG" />
+          <NavigationProperty Name="LICH_SU_DON_HANG" Relationship="Self.FK_LichSu_TrangThai" FromRole="TRANG_THAI_DH" ToRole="LICH_SU_DON_HANG" />
+        </EntityType>
+        <Association Name="FK_BienThe_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BIEN_THE_SP" Type="Self.BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTiet_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_THONG_SO" Type="Self.CHI_TIET_THONG_SO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="CHI_TIET_THONG_SO">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTiet_TSKT">
+          <End Role="THONG_SO_KY_THUAT" Type="Self.THONG_SO_KY_THUAT" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CHI_TIET_THONG_SO" Type="Self.CHI_TIET_THONG_SO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="THONG_SO_KY_THUAT">
+              <PropertyRef Name="Ma_TSKT" />
+            </Principal>
+            <Dependent Role="CHI_TIET_THONG_SO">
+              <PropertyRef Name="Ma_TSKT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPham_DanhMuc">
+          <End Role="DANH_MUC" Type="Self.DANH_MUC" Multiplicity="1" />
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANH_MUC">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Principal>
+            <Dependent Role="SAN_PHAM">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_KhachHang">
+          <End Role="KHACH_HANG" Type="Self.KHACH_HANG" Multiplicity="0..1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACH_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_PTTT">
+          <End Role="PHUONG_THUC_TT" Type="Self.PHUONG_THUC_TT" Multiplicity="1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PHUONG_THUC_TT">
+              <PropertyRef Name="Ma_PTTT" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_PTTT" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DonHang_TTDH">
+          <End Role="TRANG_THAI_DH" Type="Self.TRANG_THAI_DH" Multiplicity="1" />
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANG_THAI_DH">
+              <PropertyRef Name="Ma_TTDH" />
+            </Principal>
+            <Dependent Role="DON_HANG">
+              <PropertyRef Name="Ma_TTDH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_DonHang">
+          <End Role="DON_HANG" Type="Self.DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPham_HangSX">
+          <End Role="HANG_SAN_XUAT" Type="Self.HANG_SAN_XUAT" Multiplicity="1" />
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HANG_SAN_XUAT">
+              <PropertyRef Name="Ma_Hang_SX" />
+            </Principal>
+            <Dependent Role="SAN_PHAM">
+              <PropertyRef Name="Ma_Hang_SX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HinhAnh_SanPham">
+          <End Role="SAN_PHAM" Type="Self.SAN_PHAM" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="HINH_ANH" Type="Self.HINH_ANH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SAN_PHAM">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Principal>
+            <Dependent Role="HINH_ANH">
+              <PropertyRef Name="Ma_San_Pham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_QuanTri">
+          <End Role="QUAN_TRI" Type="Self.QUAN_TRI" Multiplicity="1" />
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QUAN_TRI">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_Quan_Tri" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LichSu_TrangThai">
+          <End Role="TRANG_THAI_DH" Type="Self.TRANG_THAI_DH" Multiplicity="1" />
+          <End Role="LICH_SU_DON_HANG" Type="Self.LICH_SU_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRANG_THAI_DH">
+              <PropertyRef Name="Ma_TTDH" />
+            </Principal>
+            <Dependent Role="LICH_SU_DON_HANG">
+              <PropertyRef Name="Ma_TTDH" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="MENU_CHUC_NANG">
+          <End Role="CHUC_NANG" Type="Self.CHUC_NANG" Multiplicity="*" />
+          <End Role="MENU" Type="Self.MENU" Multiplicity="*" />
+        </Association>
+        <Association Name="NHOM_QUYEN_CHUC_NANG">
+          <End Role="CHUC_NANG" Type="Self.CHUC_NANG" Multiplicity="*" />
+          <End Role="NHOM_QUYEN" Type="Self.NHOM_QUYEN" Multiplicity="*" />
+        </Association>
+        <Association Name="QUAN_TRI_NHOM_QUYEN">
+          <End Role="NHOM_QUYEN" Type="Self.NHOM_QUYEN" Multiplicity="*" />
+          <End Role="QUAN_TRI" Type="Self.QUAN_TRI" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="WebTMDTEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BIEN_THE_SP" EntityType="Self.BIEN_THE_SP" />
+          <EntitySet Name="CT_KHUYEN_MAI" EntityType="Self.CT_KHUYEN_MAI" />
+          <EntitySet Name="CHI_TIET_THONG_SO" EntityType="Self.CHI_TIET_THONG_SO" />
+          <EntitySet Name="CHUC_NANG" EntityType="Self.CHUC_NANG" />
+          <EntitySet Name="DANH_MUC" EntityType="Self.DANH_MUC" />
+          <EntitySet Name="DON_HANG" EntityType="Self.DON_HANG" />
+          <EntitySet Name="HANG_SAN_XUAT" EntityType="Self.HANG_SAN_XUAT" />
+          <EntitySet Name="HINH_ANH" EntityType="Self.HINH_ANH" />
+          <EntitySet Name="KHACH_HANG" EntityType="Self.KHACH_HANG" />
+          <EntitySet Name="LICH_SU_DON_HANG" EntityType="Self.LICH_SU_DON_HANG" />
+          <EntitySet Name="MENU" EntityType="Self.MENU" />
+          <EntitySet Name="NHOM_QUYEN" EntityType="Self.NHOM_QUYEN" />
+          <EntitySet Name="PHUONG_THUC_TT" EntityType="Self.PHUONG_THUC_TT" />
+          <EntitySet Name="QUAN_TRI" EntityType="Self.QUAN_TRI" />
+          <EntitySet Name="SAN_PHAM" EntityType="Self.SAN_PHAM" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="THONG_SO_KY_THUAT" EntityType="Self.THONG_SO_KY_THUAT" />
+          <EntitySet Name="TRANG_THAI_DH" EntityType="Self.TRANG_THAI_DH" />
+          <AssociationSet Name="FK_BienThe_SanPham" Association="Self.FK_BienThe_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTiet_SanPham" Association="Self.FK_ChiTiet_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="CHI_TIET_THONG_SO" EntitySet="CHI_TIET_THONG_SO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTiet_TSKT" Association="Self.FK_ChiTiet_TSKT">
+            <End Role="THONG_SO_KY_THUAT" EntitySet="THONG_SO_KY_THUAT" />
+            <End Role="CHI_TIET_THONG_SO" EntitySet="CHI_TIET_THONG_SO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPham_DanhMuc" Association="Self.FK_SanPham_DanhMuc">
+            <End Role="DANH_MUC" EntitySet="DANH_MUC" />
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_KhachHang" Association="Self.FK_DonHang_KhachHang">
+            <End Role="KHACH_HANG" EntitySet="KHACH_HANG" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_PTTT" Association="Self.FK_DonHang_PTTT">
+            <End Role="PHUONG_THUC_TT" EntitySet="PHUONG_THUC_TT" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DonHang_TTDH" Association="Self.FK_DonHang_TTDH">
+            <End Role="TRANG_THAI_DH" EntitySet="TRANG_THAI_DH" />
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_DonHang" Association="Self.FK_LichSu_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPham_HangSX" Association="Self.FK_SanPham_HangSX">
+            <End Role="HANG_SAN_XUAT" EntitySet="HANG_SAN_XUAT" />
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HinhAnh_SanPham" Association="Self.FK_HinhAnh_SanPham">
+            <End Role="SAN_PHAM" EntitySet="SAN_PHAM" />
+            <End Role="HINH_ANH" EntitySet="HINH_ANH" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_QuanTri" Association="Self.FK_LichSu_QuanTri">
+            <End Role="QUAN_TRI" EntitySet="QUAN_TRI" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LichSu_TrangThai" Association="Self.FK_LichSu_TrangThai">
+            <End Role="TRANG_THAI_DH" EntitySet="TRANG_THAI_DH" />
+            <End Role="LICH_SU_DON_HANG" EntitySet="LICH_SU_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="MENU_CHUC_NANG" Association="Self.MENU_CHUC_NANG">
+            <End Role="CHUC_NANG" EntitySet="CHUC_NANG" />
+            <End Role="MENU" EntitySet="MENU" />
+          </AssociationSet>
+          <AssociationSet Name="NHOM_QUYEN_CHUC_NANG" Association="Self.NHOM_QUYEN_CHUC_NANG">
+            <End Role="CHUC_NANG" EntitySet="CHUC_NANG" />
+            <End Role="NHOM_QUYEN" EntitySet="NHOM_QUYEN" />
+          </AssociationSet>
+          <AssociationSet Name="QUAN_TRI_NHOM_QUYEN" Association="Self.QUAN_TRI_NHOM_QUYEN">
+            <End Role="NHOM_QUYEN" EntitySet="NHOM_QUYEN" />
+            <End Role="QUAN_TRI" EntitySet="QUAN_TRI" />
+          </AssociationSet>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(WebTMDTModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(WebTMDTModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <EntitySet Name="C__MigrationHistory" EntityType="WebTMDTModel.C__MigrationHistory" />
+          <EntitySet Name="AspNetRoles" EntityType="WebTMDTModel.AspNetRoles" />
+          <EntitySet Name="AspNetUserClaims" EntityType="WebTMDTModel.AspNetUserClaims" />
+          <EntitySet Name="AspNetUserLogins" EntityType="WebTMDTModel.AspNetUserLogins" />
+          <EntitySet Name="AspNetUsers" EntityType="WebTMDTModel.AspNetUsers" />
+          <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="WebTMDTModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="WebTMDTModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+          </AssociationSet>
+          <AssociationSet Name="AspNetUserRoles" Association="WebTMDTModel.AspNetUserRoles">
+            <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+          </AssociationSet>
+          <EntitySet Name="DUNGLUONG" EntityType="WebTMDTModel.DUNGLUONG" />
+          <EntitySet Name="MAU_SAC" EntityType="WebTMDTModel.MAU_SAC" />
+          <AssociationSet Name="FK_BienThe_DungLuong" Association="WebTMDTModel.FK_BienThe_DungLuong">
+            <End Role="DUNGLUONG" EntitySet="DUNGLUONG" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BienThe_MauSac" Association="WebTMDTModel.FK_BienThe_MauSac">
+            <End Role="MAU_SAC" EntitySet="MAU_SAC" />
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+          </AssociationSet>
+          <EntitySet Name="COMBO" EntityType="WebTMDTModel.COMBO" />
+          <EntitySet Name="CHI_TIET_COMBO" EntityType="WebTMDTModel.CHI_TIET_COMBO" />
+          <EntitySet Name="CHI_TIET_COMBO_DONHANG" EntityType="WebTMDTModel.CHI_TIET_COMBO_DONHANG" />
+          <AssociationSet Name="FK_CTCB_BienThe" Association="WebTMDTModel.FK_CTCB_BienThe">
+            <End Role="BIEN_THE_SP" EntitySet="BIEN_THE_SP" />
+            <End Role="CHI_TIET_COMBO" EntitySet="CHI_TIET_COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Combo_DanhMuc" Association="WebTMDTModel.FK_Combo_DanhMuc">
+            <End Role="DANH_MUC" EntitySet="DANH_MUC" />
+            <End Role="COMBO" EntitySet="COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CTCB_Combo" Association="WebTMDTModel.FK_CTCB_Combo">
+            <End Role="COMBO" EntitySet="COMBO" />
+            <End Role="CHI_TIET_COMBO" EntitySet="CHI_TIET_COMBO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietComboDH_ComBo" Association="WebTMDTModel.FK_ChiTietComboDH_ComBo">
+            <End Role="COMBO" EntitySet="COMBO" />
+            <End Role="CHI_TIET_COMBO_DONHANG" EntitySet="CHI_TIET_COMBO_DONHANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietComboDH_DonHang" Association="WebTMDTModel.FK_ChiTietComboDH_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="CHI_TIET_COMBO_DONHANG" EntitySet="CHI_TIET_COMBO_DONHANG" />
+          </AssociationSet>
+          <EntitySet Name="CTKM_SAN_PHAM" EntityType="WebTMDTModel.CTKM_SAN_PHAM" />
+          <EntitySet Name="CHI_TIET_DON_HANG" EntityType="WebTMDTModel.CHI_TIET_DON_HANG" />
+          <EntitySet Name="GIO_HANG" EntityType="WebTMDTModel.GIO_HANG" />
+          <AssociationSet Name="FK_KM_SP_CTKM" Association="WebTMDTModel.FK_KM_SP_CTKM">
+            <End Role="CT_KHUYEN_MAI" EntitySet="CT_KHUYEN_MAI" />
+            <End Role="CTKM_SAN_PHAM" EntitySet="CTKM_SAN_PHAM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChiTietDH_DonHang" Association="WebTMDTModel.FK_ChiTietDH_DonHang">
+            <End Role="DON_HANG" EntitySet="DON_HANG" />
+            <End Role="CHI_TIET_DON_HANG" EntitySet="CHI_TIET_DON_HANG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GioHang_KhachHang" Association="WebTMDTModel.FK_GioHang_KhachHang">
+            <End Role="KHACH_HANG" EntitySet="KHACH_HANG" />
+            <End Role="GIO_HANG" EntitySet="GIO_HANG" />
+          </AssociationSet>
+          <FunctionImport Name="sp_AutoCancelExpiredVNPayOrders" />
+        </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <EntityType Name="C__MigrationHistory">
+          <Key>
+            <PropertyRef Name="MigrationId" />
+            <PropertyRef Name="ContextKey" />
+          </Key>
+          <Property Name="MigrationId" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ContextKey" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Model" Type="Binary" Nullable="false" MaxLength="Max" FixedLength="false" />
+          <Property Name="ProductVersion" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AspNetRoles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUsers" Relationship="WebTMDTModel.AspNetUserRoles" FromRole="AspNetRoles" ToRole="AspNetUsers" />
+        </EntityType>
+        <EntityType Name="AspNetUserClaims">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ClaimType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ClaimValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUsers" Relationship="WebTMDTModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUserClaims" ToRole="AspNetUsers" />
+        </EntityType>
+        <EntityType Name="AspNetUserLogins">
+          <Key>
+            <PropertyRef Name="LoginProvider" />
+            <PropertyRef Name="ProviderKey" />
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="LoginProvider" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="ProviderKey" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUsers" Relationship="WebTMDTModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUserLogins" ToRole="AspNetUsers" />
+        </EntityType>
+        <EntityType Name="AspNetUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="EmailConfirmed" Type="Boolean" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityStamp" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumberConfirmed" Type="Boolean" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="LockoutEndDateUtc" Type="DateTime" Precision="3" />
+          <Property Name="LockoutEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="AccessFailedCount" Type="Int32" Nullable="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUserClaims" Relationship="WebTMDTModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUsers" ToRole="AspNetUserClaims" />
+          <NavigationProperty Name="AspNetUserLogins" Relationship="WebTMDTModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUsers" ToRole="AspNetUserLogins" />
+          <NavigationProperty Name="AspNetRoles" Relationship="WebTMDTModel.AspNetUserRoles" FromRole="AspNetUsers" ToRole="AspNetRoles" />
+        </EntityType>
+        <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+          <End Type="WebTMDTModel.AspNetUsers" Role="AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.AspNetUserClaims" Role="AspNetUserClaims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserClaims">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+          <End Type="WebTMDTModel.AspNetUsers" Role="AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.AspNetUserLogins" Role="AspNetUserLogins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserLogins">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AspNetUserRoles">
+          <End Type="WebTMDTModel.AspNetRoles" Role="AspNetRoles" Multiplicity="*" />
+          <End Type="WebTMDTModel.AspNetUsers" Role="AspNetUsers" Multiplicity="*" />
+        </Association>
+        <EntityType Name="DUNGLUONG">
+          <Key>
+            <PropertyRef Name="Ma_Dung_Luong" />
+          </Key>
+          <Property Name="Ma_Dung_Luong" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="Dung_Luong" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BIEN_THE_SP" Relationship="WebTMDTModel.FK_BienThe_DungLuong" FromRole="DUNGLUONG" ToRole="BIEN_THE_SP" />
+        </EntityType>
+        <EntityType Name="MAU_SAC">
+          <Key>
+            <PropertyRef Name="Ma_Mau" />
+          </Key>
+          <Property Name="Ma_Mau" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="Ten_Mau" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Ma_HEX" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BIEN_THE_SP" Relationship="WebTMDTModel.FK_BienThe_MauSac" FromRole="MAU_SAC" ToRole="BIEN_THE_SP" />
+        </EntityType>
+        <Association Name="FK_BienThe_DungLuong">
+          <End Type="WebTMDTModel.DUNGLUONG" Role="DUNGLUONG" Multiplicity="0..1" />
+          <End Type="WebTMDTModel.BIEN_THE_SP" Role="BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DUNGLUONG">
+              <PropertyRef Name="Ma_Dung_Luong" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Dung_Luong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BienThe_MauSac">
+          <End Type="WebTMDTModel.MAU_SAC" Role="MAU_SAC" Multiplicity="0..1" />
+          <End Type="WebTMDTModel.BIEN_THE_SP" Role="BIEN_THE_SP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MAU_SAC">
+              <PropertyRef Name="Ma_Mau" />
+            </Principal>
+            <Dependent Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Mau" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COMBO">
+          <Key>
+            <PropertyRef Name="Ma_Com_Bo" />
+          </Key>
+          <Property Name="Ma_Com_Bo" Type="String" Nullable="false" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="Ten_Com_Bo" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Mo_Ta" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Hinh_Anh" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Gia_Ban" Type="Decimal" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="Ma_Danh_Muc" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DANH_MUC" Relationship="WebTMDTModel.FK_Combo_DanhMuc" FromRole="COMBO" ToRole="DANH_MUC" />
+          <NavigationProperty Name="CHI_TIET_COMBO" Relationship="WebTMDTModel.FK_CTCB_Combo" FromRole="COMBO" ToRole="CHI_TIET_COMBO" />
+          <NavigationProperty Name="CHI_TIET_COMBO_DONHANG" Relationship="WebTMDTModel.FK_ChiTietComboDH_ComBo" FromRole="COMBO" ToRole="CHI_TIET_COMBO_DONHANG" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_COMBO">
+          <Key>
+            <PropertyRef Name="Ma_Com_Bo" />
+            <PropertyRef Name="Ma_Bien_The" />
+          </Key>
+          <Property Name="Ma_Com_Bo" Type="String" Nullable="false" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Bien_The" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="So_Luong" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="BIEN_THE_SP" Relationship="WebTMDTModel.FK_CTCB_BienThe" FromRole="CHI_TIET_COMBO" ToRole="BIEN_THE_SP" />
+          <NavigationProperty Name="COMBO" Relationship="WebTMDTModel.FK_CTCB_Combo" FromRole="CHI_TIET_COMBO" ToRole="COMBO" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_COMBO_DONHANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+            <PropertyRef Name="Ma_Com_Bo" />
+            <PropertyRef Name="Ma_Bien_The_Goc" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Com_Bo" Type="String" Nullable="false" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Bien_The_Goc" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Ten_San_Pham_Goc" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Ten_Bien_The_Goc" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="So_Luong_Trong_Combo" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="COMBO" Relationship="WebTMDTModel.FK_ChiTietComboDH_ComBo" FromRole="CHI_TIET_COMBO_DONHANG" ToRole="COMBO" />
+          <NavigationProperty Name="DON_HANG" Relationship="WebTMDTModel.FK_ChiTietComboDH_DonHang" FromRole="CHI_TIET_COMBO_DONHANG" ToRole="DON_HANG" />
+        </EntityType>
+        <Association Name="FK_CTCB_BienThe">
+          <End Type="WebTMDTModel.BIEN_THE_SP" Role="BIEN_THE_SP" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.CHI_TIET_COMBO" Role="CHI_TIET_COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BIEN_THE_SP">
+              <PropertyRef Name="Ma_Bien_The" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO">
+              <PropertyRef Name="Ma_Bien_The" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Combo_DanhMuc">
+          <End Type="WebTMDTModel.DANH_MUC" Role="DANH_MUC" Multiplicity="1" />
+          <End Type="WebTMDTModel.COMBO" Role="COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DANH_MUC">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Principal>
+            <Dependent Role="COMBO">
+              <PropertyRef Name="Ma_Danh_Muc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CTCB_Combo">
+          <End Type="WebTMDTModel.COMBO" Role="COMBO" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.CHI_TIET_COMBO" Role="CHI_TIET_COMBO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietComboDH_ComBo">
+          <End Type="WebTMDTModel.COMBO" Role="COMBO" Multiplicity="1" />
+          <End Type="WebTMDTModel.CHI_TIET_COMBO_DONHANG" Role="CHI_TIET_COMBO_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMBO">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO_DONHANG">
+              <PropertyRef Name="Ma_Com_Bo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietComboDH_DonHang">
+          <End Type="WebTMDTModel.DON_HANG" Role="DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.CHI_TIET_COMBO_DONHANG" Role="CHI_TIET_COMBO_DONHANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="CHI_TIET_COMBO_DONHANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CTKM_SAN_PHAM">
+          <Key>
+            <PropertyRef Name="Ma_CTKM" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_CTKM" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Doi_Tuong" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Muc_Giam_Gia" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Don_Vi" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Loai_Doi_Tuong" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CT_KHUYEN_MAI" Relationship="WebTMDTModel.FK_KM_SP_CTKM" FromRole="CTKM_SAN_PHAM" ToRole="CT_KHUYEN_MAI" />
+        </EntityType>
+        <EntityType Name="CHI_TIET_DON_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Don_Hang" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_Don_Hang" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Doi_Tuong" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="So_Luong_Mua" Type="Int32" Nullable="false" />
+          <Property Name="Gia_Mua" Type="Decimal" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="Loai_Doi_Tuong" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DON_HANG" Relationship="WebTMDTModel.FK_ChiTietDH_DonHang" FromRole="CHI_TIET_DON_HANG" ToRole="DON_HANG" />
+        </EntityType>
+        <EntityType Name="GIO_HANG">
+          <Key>
+            <PropertyRef Name="Ma_Khach_Hang" />
+            <PropertyRef Name="Ma_Doi_Tuong" />
+          </Key>
+          <Property Name="Ma_Khach_Hang" Type="String" Nullable="false" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="Ma_Doi_Tuong" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="So_Luong_Chon" Type="Int32" Nullable="false" />
+          <Property Name="Loai_Doi_Tuong" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="KHACH_HANG" Relationship="WebTMDTModel.FK_GioHang_KhachHang" FromRole="GIO_HANG" ToRole="KHACH_HANG" />
+        </EntityType>
+        <Association Name="FK_KM_SP_CTKM">
+          <End Type="WebTMDTModel.CT_KHUYEN_MAI" Role="CT_KHUYEN_MAI" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.CTKM_SAN_PHAM" Role="CTKM_SAN_PHAM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CT_KHUYEN_MAI">
+              <PropertyRef Name="Ma_CTKM" />
+            </Principal>
+            <Dependent Role="CTKM_SAN_PHAM">
+              <PropertyRef Name="Ma_CTKM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChiTietDH_DonHang">
+          <End Type="WebTMDTModel.DON_HANG" Role="DON_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.CHI_TIET_DON_HANG" Role="CHI_TIET_DON_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Principal>
+            <Dependent Role="CHI_TIET_DON_HANG">
+              <PropertyRef Name="Ma_Don_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GioHang_KhachHang">
+          <End Type="WebTMDTModel.KHACH_HANG" Role="KHACH_HANG" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="WebTMDTModel.GIO_HANG" Role="GIO_HANG" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KHACH_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Principal>
+            <Dependent Role="GIO_HANG">
+              <PropertyRef Name="Ma_Khach_Hang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="WebTMDTModelStoreContainer" CdmEntityContainer="WebTMDTEntities1">
+          <EntitySetMapping Name="BIEN_THE_SP">
+            <EntityTypeMapping TypeName="WebTMDTModel.BIEN_THE_SP">
+              <MappingFragment StoreEntitySet="BIEN_THE_SP">
+                <ScalarProperty Name="SKU" ColumnName="SKU" />
+                <ScalarProperty Name="Ma_Dung_Luong" ColumnName="Ma_Dung_Luong" />
+                <ScalarProperty Name="Ma_Mau" ColumnName="Ma_Mau" />
+                <ScalarProperty Name="Ma_Bien_The" ColumnName="Ma_Bien_The" />
+                <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+                <ScalarProperty Name="Gia_Goc" ColumnName="Gia_Goc" />
+                <ScalarProperty Name="So_Luong_Kho" ColumnName="So_Luong_Kho" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CT_KHUYEN_MAI">
+            <EntityTypeMapping TypeName="WebTMDTModel.CT_KHUYEN_MAI">
+              <MappingFragment StoreEntitySet="CT_KHUYEN_MAI">
+                <ScalarProperty Name="Ma_CTKM" ColumnName="Ma_CTKM" />
+                <ScalarProperty Name="Ten_CTKM" ColumnName="Ten_CTKM" />
+                <ScalarProperty Name="Noi_Dung_CT" ColumnName="Noi_Dung_CT" />
+                <ScalarProperty Name="Dieu_Khoan" ColumnName="Dieu_Khoan" />
+                <ScalarProperty Name="Anh_Banner" ColumnName="Anh_Banner" />
+                <ScalarProperty Name="Ngay_Bat_Dau_CT" ColumnName="Ngay_Bat_Dau_CT" />
+                <ScalarProperty Name="Ngay_Ket_Thuc_CT" ColumnName="Ngay_Ket_Thuc_CT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHI_TIET_THONG_SO">
+            <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_THONG_SO">
+              <MappingFragment StoreEntitySet="CHI_TIET_THONG_SO">
+                <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+                <ScalarProperty Name="Ma_TSKT" ColumnName="Ma_TSKT" />
+                <ScalarProperty Name="Noi_Dung" ColumnName="Noi_Dung" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHUC_NANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.CHUC_NANG">
+              <MappingFragment StoreEntitySet="CHUC_NANG">
+                <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+                <ScalarProperty Name="Ten_Chuc_Nang" ColumnName="Ten_Chuc_Nang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DANH_MUC">
+            <EntityTypeMapping TypeName="WebTMDTModel.DANH_MUC">
+              <MappingFragment StoreEntitySet="DANH_MUC">
+                <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+                <ScalarProperty Name="Ten_Danh_Muc" ColumnName="Ten_Danh_Muc" />
+                <ScalarProperty Name="Duong_Dan" ColumnName="Duong_Dan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DON_HANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.DON_HANG">
+              <MappingFragment StoreEntitySet="DON_HANG">
+                <ScalarProperty Name="Trang_Thai_Thanh_Toan" ColumnName="Trang_Thai_Thanh_Toan" />
+                <ScalarProperty Name="Ngay_Thanh_Toan" ColumnName="Ngay_Thanh_Toan" />
+                <ScalarProperty Name="Ma_Ngan_Hang" ColumnName="Ma_Ngan_Hang" />
+                <ScalarProperty Name="Ma_Giao_Dich_VNP" ColumnName="Ma_Giao_Dich_VNP" />
+                <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+                <ScalarProperty Name="Ten_Nguoi_Nhan" ColumnName="Ten_Nguoi_Nhan" />
+                <ScalarProperty Name="SDT_Nhan" ColumnName="SDT_Nhan" />
+                <ScalarProperty Name="Dia_Chi_Giao" ColumnName="Dia_Chi_Giao" />
+                <ScalarProperty Name="Anh_Bill_CK" ColumnName="Anh_Bill_CK" />
+                <ScalarProperty Name="Ngay_Dat" ColumnName="Ngay_Dat" />
+                <ScalarProperty Name="Ghi_Chu" ColumnName="Ghi_Chu" />
+                <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+                <ScalarProperty Name="Ma_PTTT" ColumnName="Ma_PTTT" />
+                <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HANG_SAN_XUAT">
+            <EntityTypeMapping TypeName="WebTMDTModel.HANG_SAN_XUAT">
+              <MappingFragment StoreEntitySet="HANG_SAN_XUAT">
+                <ScalarProperty Name="Ma_Hang_SX" ColumnName="Ma_Hang_SX" />
+                <ScalarProperty Name="Ten_Hang_SX" ColumnName="Ten_Hang_SX" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HINH_ANH">
+            <EntityTypeMapping TypeName="WebTMDTModel.HINH_ANH">
+              <MappingFragment StoreEntitySet="HINH_ANH">
+                <ScalarProperty Name="Ma_Hinh_Anh" ColumnName="Ma_Hinh_Anh" />
+                <ScalarProperty Name="Duong_Dan_HA" ColumnName="Duong_Dan_HA" />
+                <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KHACH_HANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.KHACH_HANG">
+              <MappingFragment StoreEntitySet="KHACH_HANG">
+                <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+                <ScalarProperty Name="Ho_Va_Ten" ColumnName="Ho_Va_Ten" />
+                <ScalarProperty Name="So_Dien_Thoai" ColumnName="So_Dien_Thoai" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Dia_Chi" ColumnName="Dia_Chi" />
+                <ScalarProperty Name="Mat_Khau" ColumnName="Mat_Khau" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LICH_SU_DON_HANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.LICH_SU_DON_HANG">
+              <MappingFragment StoreEntitySet="LICH_SU_DON_HANG">
+                <ScalarProperty Name="Ma_LSDH" ColumnName="Ma_LSDH" />
+                <ScalarProperty Name="Ghi_Chu" ColumnName="Ghi_Chu" />
+                <ScalarProperty Name="Thoi_Gian" ColumnName="Thoi_Gian" />
+                <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+                <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+                <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MENU">
+            <EntityTypeMapping TypeName="WebTMDTModel.MENU">
+              <MappingFragment StoreEntitySet="MENU">
+                <ScalarProperty Name="Ma_Menu" ColumnName="Ma_Menu" />
+                <ScalarProperty Name="Ten_Menu" ColumnName="Ten_Menu" />
+                <ScalarProperty Name="Duong_Dan_URL" ColumnName="Duong_Dan_URL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NHOM_QUYEN">
+            <EntityTypeMapping TypeName="WebTMDTModel.NHOM_QUYEN">
+              <MappingFragment StoreEntitySet="NHOM_QUYEN">
+                <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+                <ScalarProperty Name="Ten_Nhom_Quyen" ColumnName="Ten_Nhom_Quyen" />
+                <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PHUONG_THUC_TT">
+            <EntityTypeMapping TypeName="WebTMDTModel.PHUONG_THUC_TT">
+              <MappingFragment StoreEntitySet="PHUONG_THUC_TT">
+                <ScalarProperty Name="Ma_PTTT" ColumnName="Ma_PTTT" />
+                <ScalarProperty Name="Ten_PTTT" ColumnName="Ten_PTTT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QUAN_TRI">
+            <EntityTypeMapping TypeName="WebTMDTModel.QUAN_TRI">
+              <MappingFragment StoreEntitySet="QUAN_TRI">
+                <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+                <ScalarProperty Name="Ho_Va_Ten" ColumnName="Ho_Va_Ten" />
+                <ScalarProperty Name="So_Dien_Thoai" ColumnName="So_Dien_Thoai" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Dia_Chi" ColumnName="Dia_Chi" />
+                <ScalarProperty Name="Mat_Khau" ColumnName="Mat_Khau" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SAN_PHAM">
+            <EntityTypeMapping TypeName="WebTMDTModel.SAN_PHAM">
+              <MappingFragment StoreEntitySet="SAN_PHAM">
+                <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+                <ScalarProperty Name="Ten_San_Pham" ColumnName="Ten_San_Pham" />
+                <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+                <ScalarProperty Name="Ma_Hang_SX" ColumnName="Ma_Hang_SX" />
+                <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="WebTMDTModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="THONG_SO_KY_THUAT">
+            <EntityTypeMapping TypeName="WebTMDTModel.THONG_SO_KY_THUAT">
+              <MappingFragment StoreEntitySet="THONG_SO_KY_THUAT">
+                <ScalarProperty Name="Ma_TSKT" ColumnName="Ma_TSKT" />
+                <ScalarProperty Name="Ten_TSKT" ColumnName="Ten_TSKT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRANG_THAI_DH">
+            <EntityTypeMapping TypeName="WebTMDTModel.TRANG_THAI_DH">
+              <MappingFragment StoreEntitySet="TRANG_THAI_DH">
+                <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+                <ScalarProperty Name="Ten_TTDH" ColumnName="Ten_TTDH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="MENU_CHUC_NANG" TypeName="WebTMDTModel.MENU_CHUC_NANG" StoreEntitySet="MENU_CHUC_NANG">
+            <EndProperty Name="CHUC_NANG">
+              <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+            </EndProperty>
+            <EndProperty Name="MENU">
+              <ScalarProperty Name="Ma_Menu" ColumnName="Ma_Menu" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="NHOM_QUYEN_CHUC_NANG" TypeName="WebTMDTModel.NHOM_QUYEN_CHUC_NANG" StoreEntitySet="NHOM_QUYEN_CHUC_NANG">
+            <EndProperty Name="CHUC_NANG">
+              <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+            </EndProperty>
+            <EndProperty Name="NHOM_QUYEN">
+              <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="QUAN_TRI_NHOM_QUYEN" TypeName="WebTMDTModel.QUAN_TRI_NHOM_QUYEN" StoreEntitySet="QUAN_TRI_NHOM_QUYEN">
+            <EndProperty Name="NHOM_QUYEN">
+              <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+            </EndProperty>
+            <EndProperty Name="QUAN_TRI">
+              <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="WebTMDTModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="WebTMDTModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="WebTMDTModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="WebTMDTModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="WebTMDTModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="WebTMDTModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="WebTMDTModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="WebTMDTModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="WebTMDTModel.Store.sp_upgraddiagrams" />
+          <EntitySetMapping Name="C__MigrationHistory">
+            <EntityTypeMapping TypeName="WebTMDTModel.C__MigrationHistory">
+              <MappingFragment StoreEntitySet="__MigrationHistory">
+                <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="ContextKey" ColumnName="ContextKey" />
+                <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetRoles">
+            <EntityTypeMapping TypeName="WebTMDTModel.AspNetRoles">
+              <MappingFragment StoreEntitySet="AspNetRoles">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUserClaims">
+            <EntityTypeMapping TypeName="WebTMDTModel.AspNetUserClaims">
+              <MappingFragment StoreEntitySet="AspNetUserClaims">
+                <ScalarProperty Name="ClaimValue" ColumnName="ClaimValue" />
+                <ScalarProperty Name="ClaimType" ColumnName="ClaimType" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUserLogins">
+            <EntityTypeMapping TypeName="WebTMDTModel.AspNetUserLogins">
+              <MappingFragment StoreEntitySet="AspNetUserLogins">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="ProviderKey" ColumnName="ProviderKey" />
+                <ScalarProperty Name="LoginProvider" ColumnName="LoginProvider" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AspNetUsers">
+            <EntityTypeMapping TypeName="WebTMDTModel.AspNetUsers">
+              <MappingFragment StoreEntitySet="AspNetUsers">
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="AccessFailedCount" ColumnName="AccessFailedCount" />
+                <ScalarProperty Name="LockoutEnabled" ColumnName="LockoutEnabled" />
+                <ScalarProperty Name="LockoutEndDateUtc" ColumnName="LockoutEndDateUtc" />
+                <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+                <ScalarProperty Name="PhoneNumberConfirmed" ColumnName="PhoneNumberConfirmed" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="EmailConfirmed" ColumnName="EmailConfirmed" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="AspNetUserRoles" TypeName="WebTMDTModel.AspNetUserRoles" StoreEntitySet="AspNetUserRoles">
+            <EndProperty Name="AspNetUsers">
+              <ScalarProperty Name="Id" ColumnName="UserId" />
+            </EndProperty>
+            <EndProperty Name="AspNetRoles">
+              <ScalarProperty Name="Id" ColumnName="RoleId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="DUNGLUONG">
+            <EntityTypeMapping TypeName="WebTMDTModel.DUNGLUONG">
+              <MappingFragment StoreEntitySet="DUNGLUONG">
+                <ScalarProperty Name="Dung_Luong" ColumnName="Dung_Luong" />
+                <ScalarProperty Name="Ma_Dung_Luong" ColumnName="Ma_Dung_Luong" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MAU_SAC">
+            <EntityTypeMapping TypeName="WebTMDTModel.MAU_SAC">
+              <MappingFragment StoreEntitySet="MAU_SAC">
+                <ScalarProperty Name="Ma_HEX" ColumnName="Ma_HEX" />
+                <ScalarProperty Name="Ten_Mau" ColumnName="Ten_Mau" />
+                <ScalarProperty Name="Ma_Mau" ColumnName="Ma_Mau" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMBO">
+            <EntityTypeMapping TypeName="WebTMDTModel.COMBO">
+              <MappingFragment StoreEntitySet="COMBO">
+                <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+                <ScalarProperty Name="Gia_Ban" ColumnName="Gia_Ban" />
+                <ScalarProperty Name="Hinh_Anh" ColumnName="Hinh_Anh" />
+                <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+                <ScalarProperty Name="Ten_Com_Bo" ColumnName="Ten_Com_Bo" />
+                <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHI_TIET_COMBO">
+            <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_COMBO">
+              <MappingFragment StoreEntitySet="CHI_TIET_COMBO">
+                <ScalarProperty Name="So_Luong" ColumnName="So_Luong" />
+                <ScalarProperty Name="Ma_Bien_The" ColumnName="Ma_Bien_The" />
+                <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHI_TIET_COMBO_DONHANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_COMBO_DONHANG">
+              <MappingFragment StoreEntitySet="CHI_TIET_COMBO_DONHANG">
+                <ScalarProperty Name="So_Luong_Trong_Combo" ColumnName="So_Luong_Trong_Combo" />
+                <ScalarProperty Name="Ten_Bien_The_Goc" ColumnName="Ten_Bien_The_Goc" />
+                <ScalarProperty Name="Ten_San_Pham_Goc" ColumnName="Ten_San_Pham_Goc" />
+                <ScalarProperty Name="Ma_Bien_The_Goc" ColumnName="Ma_Bien_The_Goc" />
+                <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+                <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CTKM_SAN_PHAM">
+            <EntityTypeMapping TypeName="WebTMDTModel.CTKM_SAN_PHAM">
+              <MappingFragment StoreEntitySet="CTKM_SAN_PHAM">
+                <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+                <ScalarProperty Name="Don_Vi" ColumnName="Don_Vi" />
+                <ScalarProperty Name="Muc_Giam_Gia" ColumnName="Muc_Giam_Gia" />
+                <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+                <ScalarProperty Name="Ma_CTKM" ColumnName="Ma_CTKM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHI_TIET_DON_HANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_DON_HANG">
+              <MappingFragment StoreEntitySet="CHI_TIET_DON_HANG">
+                <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+                <ScalarProperty Name="Gia_Mua" ColumnName="Gia_Mua" />
+                <ScalarProperty Name="So_Luong_Mua" ColumnName="So_Luong_Mua" />
+                <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+                <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GIO_HANG">
+            <EntityTypeMapping TypeName="WebTMDTModel.GIO_HANG">
+              <MappingFragment StoreEntitySet="GIO_HANG">
+                <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+                <ScalarProperty Name="So_Luong_Chon" ColumnName="So_Luong_Chon" />
+                <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+                <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_AutoCancelExpiredVNPayOrders" FunctionName="WebTMDTModel.Store.sp_AutoCancelExpiredVNPayOrders" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

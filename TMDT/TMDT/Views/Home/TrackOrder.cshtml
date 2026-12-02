@@ -1,0 +1,320 @@
+﻿@model List<TMDT.Models.DON_HANG>
+@{
+    ViewBag.Title = "Lịch sử đơn hàng - PHONE-STORE";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var dictBienThe = ViewBag.DictBienThe as Dictionary<string, TMDT.Models.BIEN_THE_SP> ?? new Dictionary<string, TMDT.Models.BIEN_THE_SP>();
+    var dictCombo = ViewBag.DictCombo as Dictionary<string, TMDT.Models.COMBO> ?? new Dictionary<string, TMDT.Models.COMBO>();
+}
+
+<style>
+    @@media (min-width: 768px) {
+        .border-right-md {
+            border-right: 1px solid #f1f5f9 !important;
+        }
+    }
+
+    .timeline-container {
+        border-left: none;
+    }
+
+    .timeline-item.active-node .font-weight-bold {
+        color: #28a745 !important;
+    }
+
+    /* ĐỊNH DẠNG KHỐI HIỂN THỊ THÀNH PHẦN COMBO TRONG LỊCH SỬ */
+    .combo-history-container {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 8px 12px;
+        margin-top: 8px;
+        max-height: 180px;
+        overflow-y: auto;
+    }
+
+    .combo-history-container::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .combo-history-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .combo-history-container::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+    }
+
+    .combo-history-item {
+        font-size: 0.8rem;
+        color: #4b5563;
+        padding: 4px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .combo-history-item:not(:last-child) {
+        border-bottom: 1px dashed #e2e8f0;
+    }
+</style>
+
+<div class="container py-2">
+    <div class="text-center mb-3">
+        <h3 class="font-weight-bold text-dark">LỊCH SỬ ĐƠN HÀNG</h3>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card border-0 shadow-sm text-center p-4 mx-auto" style="max-width: 600px; border-radius: 16px; background: #ffffff;">
+            <div class="mb-3">
+                <i class="fas fa-box-open fa-4x text-muted"></i>
+            </div>
+            <h5 class="font-weight-bold text-secondary mb-2">Không tìm thấy đơn hàng nào!</h5>
+            <p class="text-muted small mb-4">Hiện tại bạn chưa có lịch sử mua hàng hoặc đơn hàng chưa được ghi nhận trên hệ thống.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary rounded-pill px-4 font-weight-bold">
+                <i class="fas fa-shopping-bag me-2"></i> Quay lại mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                @foreach (var donHang in Model)
+                {
+                    decimal tongTienDonHang = donHang.CHI_TIET_DON_HANG != null ? donHang.CHI_TIET_DON_HANG.Sum(ct => ct.So_Luong_Mua * ct.Gia_Mua) : 0;
+
+                    string badgeClass = "badge-secondary";
+                    if (donHang.Ma_TTDH == "TTDH01") { badgeClass = "badge-warning text-dark"; }
+                    else if (donHang.Ma_TTDH == "TTDH02") { badgeClass = "badge-info"; }
+                    else if (donHang.Ma_TTDH == "TTDH03") { badgeClass = "badge-primary"; }
+                    else if (donHang.Ma_TTDH == "TTDH04") { badgeClass = "badge-success"; }
+                    else if (donHang.Ma_TTDH == "TTDH05") { badgeClass = "badge-danger"; }
+                    bool isCanThanhToanLai = (donHang.Ma_PTTT == "PTTT03"
+                          && donHang.Trang_Thai_Thanh_Toan != "DA_THANH_TOAN"
+                          && donHang.Ma_TTDH != "TTDH05");
+                    <div class="card border-0 shadow-sm mb-4" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
+                        <div class="card-header bg-white border-0 py-3 px-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" style="border-bottom: 1px solid #f1f5f9 !important;">
+                            <div>
+                                <span class="text-muted small uppercase font-weight-bold">Mã đơn hàng:</span>
+                                <strong class="text-dark ml-1" style="font-size: 1.05rem;">#@donHang.Ma_Don_Hang</strong>
+                                <span class="text-muted mx-2 d-none d-sm-inline">|</span>
+                                <span class="text-muted small d-block d-sm-inline mt-1 mt-sm-0">
+                                    <i class="far fa-calendar-alt mr-1"></i> Đặt ngày: @donHang.Ngay_Dat.ToString("dd/MM/yyyy HH:mm")
+                                </span>
+                            </div>
+                            <div class="mt-2 mt-sm-0 d-flex align-items-center gap-2">
+                                @* Trạng thái thanh toán *@
+                                @if (donHang.Trang_Thai_Thanh_Toan == "DA_THANH_TOAN")
+                                {
+                                    <span class="badge badge-success px-2 py-1 mr-1" style="border-radius: 6px; font-size: 0.75rem;">
+                                        <i class="fas fa-check-circle me-1"></i> Đã thanh toán
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-secondary px-2 py-1 mr-1" style="border-radius: 6px; font-size: 0.75rem;">
+                                        <i class="fas fa-clock me-1"></i> Chưa thanh toán
+                                    </span>
+                                }
+
+                                @* Trạng thái đơn hàng *@
+                                <span class="badge @badgeClass px-3 py-2 font-weight-bold" style="border-radius: 8px; font-size: 0.8rem;">
+                                    @(donHang.TRANG_THAI_DH != null ? donHang.TRANG_THAI_DH.Ten_TTDH : "Đang xử lý")
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <!-- CỘT TRÁI: CÁC SẢN PHẨM ĐÃ MUA -->
+                                <div class="col-md-7 border-right-md mb-4 mb-md-0" style="border-color: #f1f5f9;">
+                                    <h6 class="font-weight-bold text-secondary mb-3"><i class="fas fa-box me-2"></i> Sản phẩm đã đặt</h6>
+
+                                    @if (donHang.CHI_TIET_DON_HANG != null && donHang.CHI_TIET_DON_HANG.Any())
+                                    {
+                                        foreach (var ct in donHang.CHI_TIET_DON_HANG)
+                                        {
+                                            if (ct.Loai_Doi_Tuong == "BIEN_THE")
+                                            {
+                                                // TRA CỨU SẢN PHẨM/BIẾN THỂ LẺ
+                                                var bienThe = dictBienThe.ContainsKey(ct.Ma_Doi_Tuong) ? dictBienThe[ct.Ma_Doi_Tuong] : null;
+                                                var sanPham = bienThe?.SAN_PHAM;
+                                                var hinhAnh = sanPham?.HINH_ANH?.FirstOrDefault();
+                                                var tenMau = bienThe?.MAU_SAC?.Ten_Mau ?? "";
+                                                var dungLuong = bienThe?.DUNGLUONG?.Dung_Luong ?? "";
+                                                var tenSP = sanPham != null ? sanPham.Ten_San_Pham : ct.Ma_Doi_Tuong;
+
+                                                <div class="d-flex align-items-center mb-3 p-2 rounded border-bottom">
+                                                    <div class="bg-light p-1 rounded text-center mr-3" style="width: 60px; height: 60px; flex-shrink: 0;">
+                                                        <img src="@Url.Content("~/Images/" + (hinhAnh != null ? hinhAnh.Duong_Dan_HA : "Products/default.png"))" class="img-fluid h-100" style="object-fit: contain;" alt="@tenSP" onerror="this.src='/Images/Products/default.png'">
+                                                    </div>
+                                                    <div class="flex-grow-1 text-left">
+                                                        <h6 class="text-dark font-weight-bold  mb-1 pe-2"  title="@tenSP">@tenSP  </h6>
+                                                        <small class="text-danger font-weight-bold"> @ct.Gia_Mua.ToString("#,##0") đ </small>
+                                                        <span class="text-muted small font-weight-normal">x @ct.So_Luong_Mua</span>
+
+                                                        @if (tenMau != "None" || dungLuong != "None")
+                                                        {
+                                                            <small class="text-muted " style="font-size: 0.8rem;">
+                                                                Phân loại: @(tenMau == "None" ?"": tenMau)  @(dungLuong == "None" ?"":  " - " + dungLuong)
+                                                            </small>
+                                                        }
+
+                                                    </div>
+                                                </div>
+                                            }
+                                            else if (ct.Loai_Doi_Tuong == "COMBO")
+                                            {
+                                                // TRA CỨU GÓI COMBO
+                                                var combo = dictCombo.ContainsKey(ct.Ma_Doi_Tuong) ? dictCombo[ct.Ma_Doi_Tuong] : null;
+                                                var tenCombo = combo != null ? combo.Ten_Com_Bo : ct.Ma_Doi_Tuong;
+                                                var imgCombo = combo != null && !string.IsNullOrEmpty(combo.Hinh_Anh) ? combo.Hinh_Anh : "no-image.jpg";
+
+                                                // LẤY DỮ LIỆU CÁC BIẾN THỂ TỪ BẢNG CHI_TIET_COMBO_DONHANG
+                                                var listThanhPhanSnapshots = donHang.CHI_TIET_COMBO_DONHANG != null
+                                                    ? donHang.CHI_TIET_COMBO_DONHANG.Where(x => x.Ma_Com_Bo == ct.Ma_Doi_Tuong).ToList()
+                                                    : new List<TMDT.Models.CHI_TIET_COMBO_DONHANG>();
+
+                                                <div class="mb-3 p-2 rounded border">
+                                                    <div class="d-flex align-items-center mb-2">
+                                                        <div class="bg-light p-1 rounded text-center mr-3" style="width: 60px; height: 60px; flex-shrink: 0;">
+                                                            <img src="@Url.Content("~/Images/" + imgCombo)" class="img-fluid h-100" style="object-fit: contain;" alt="@tenCombo" onerror="this.src='/Images/no-image.jpg'">
+                                                        </div>
+                                                        <div class="flex-grow-1 text-left">
+                                                            <span class="badge bg-warning text-dark mb-1" style="font-size: 0.7rem;">GÓI COMBO TIẾT KIỆM</span>
+                                                            <h6 class="text-dark font-weight-bold text-truncate mb-1" style="max-width: 280px;" title="@tenCombo">[COMBO] @tenCombo</h6>
+                                                            <small class="text-danger font-weight-bold">@ct.Gia_Mua.ToString("#,##0") đ <span class="text-muted small font-weight-normal">x @ct.So_Luong_Mua gói</span></small>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- HIỂN THỊ DANH SÁCH BIẾN THỂ TRONG CHI_TIET_COMBO_DONHANG -->
+                                                    @if (listThanhPhanSnapshots.Any())
+                                                    {
+                                                        <div class="combo-history-container">
+                                                            <div class="fw-bold text-secondary mb-1" style="font-size: 0.75rem;">
+                                                                <i class="fas fa-cubes text-warning me-1"></i>Danh sách biến thể thành phần trong gói:
+                                                            </div>
+                                                            @foreach (var snap in listThanhPhanSnapshots)
+                                                            {
+                                                                <div class="combo-history-item">
+                                                                    <span>
+                                                                        <i class="fas fa-check text-success me-1"></i>
+                                                                        <strong class="text-dark">@snap.Ten_San_Pham_Goc</strong>
+                                                                        @if (!string.IsNullOrEmpty(snap.Ten_Bien_The_Goc))
+                                                                        {
+                                                                            <small class="text-muted me-1">(@snap.Ten_Bien_The_Goc)</small>
+                                                                        }
+                                                                    </span>
+                                                                    <span class="badge ">x @snap.So_Luong_Trong_Combo </span>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    }
+                                                </div>
+                                            }
+                                        }
+                                    }
+
+                                    <div class="border-0 py-2 px-2 d-flex justify-content-end align-items-center">
+                                        <span class="text-muted small font-weight-bold mx-2">Tổng tiền thanh toán: </span>
+                                        <span class="h5 text-danger font-weight-bold mb-0 ms-2">@tongTienDonHang.ToString("#,##0") đ</span>
+                                    </div>
+
+                                    <hr style="border-top: 2px dashed #e2e8f0;" />
+
+                                    <!-- THÔNG TIN NHẬN HÀNG -->
+                                    <h6 class="font-weight-bold text-secondary mb-2"><i class="fas fa-map-marker-alt me-2"></i> Thông tin nhận hàng</h6>
+                                    <div class="small text-muted pl-2">
+                                        <p class="mb-1 text-dark font-weight-bold">Người nhận: @donHang.Ten_Nguoi_Nhan</p>
+                                        <p class="mb-1">Số điện thoại: @donHang.SDT_Nhan</p>
+                                        <p class="mb-1">Địa chỉ giao: @donHang.Dia_Chi_Giao</p>
+                                        <p class="mb-1">Phương thức thanh toán: <span class="text-dark font-weight-medium">@(donHang.PHUONG_THUC_TT != null ? donHang.PHUONG_THUC_TT.Ten_PTTT : "Tiền mặt")</span></p>
+                                        @if (!string.IsNullOrEmpty(donHang.Ghi_Chu))
+                                        {
+                                            <p class="mb-0 font-italic text-danger font-weight-bold mt-1"><i class="far fa-comment-dots mr-1"></i>Ghi chú: "@donHang.Ghi_Chu"</p>
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- CỘT PHẢI: TIẾN ĐỘ ĐƠN HÀNG -->
+                                <div class="col-md-5 pl-md-4">
+                                    <h6 class="font-weight-bold text-secondary mb-3"><i class="fas fa-history me-2"></i> Tiến độ đơn hàng</h6>
+
+                                    @{
+                                        var lichSuDon = donHang.LICH_SU_DON_HANG != null ? donHang.LICH_SU_DON_HANG.OrderBy(l => l.Thoi_Gian).ToList() : new List<TMDT.Models.LICH_SU_DON_HANG>();
+                                    }
+
+                                    @if (!lichSuDon.Any())
+                                    {
+                                        <span class="text-muted small font-italic d-block py-3 text-center">Đang cập nhật lộ trình...</span>
+                                    }
+                                    else
+                                    {
+                                        <div class="timeline-container pl-2">
+                                            @for (int idx = 0; idx < lichSuDon.Count; idx++)
+                                            {
+                                                var ls = lichSuDon[idx];
+                                                bool isLast = (idx == lichSuDon.Count - 1);
+
+                                                <div class="timeline-item position-relative text-left @(isLast ? "active-node" : "")" style="padding-left: 24px; padding-bottom: 20px;">
+                                                    <div class="position-absolute rounded-circle timeline-dot"
+                                                         style="width: 12px; height: 12px; left: 0; top: 5px; background: @(isLast ? "#28a745" : "#cbd5e1"); z-index: 2; box-shadow: @(isLast ? "0 0 0 4px rgba(40,167,69,0.2)" : "none");"></div>
+
+                                                    @if (!isLast)
+                                                    {
+                                                        <div class="position-absolute timeline-line" style="width: 2px; background: #e2e8f0; left: 5px; top: 15px; bottom: 0; z-index: 1;"></div>
+                                                    }
+
+                                                    <div class="small text-muted mb-0" style="font-size: 0.72rem; font-weight: bold;">
+                                                        @ls.Thoi_Gian.ToString("dd/MM/yyyy HH:mm")
+                                                    </div>
+                                                    <div class="font-weight-bold text-dark mb-1" style="font-size: 0.85rem;">
+                                                        @(ls.TRANG_THAI_DH != null ? ls.TRANG_THAI_DH.Ten_TTDH : "Đã cập nhật")
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(ls.Ghi_Chu))
+                                                    {
+                                                        <p class="text-muted small mb-0" style="line-height: 1.4; font-size: 0.8rem;">@ls.Ghi_Chu</p>
+                                                    }
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    @* KHU VỰC THAO TÁC THANH TOÁN LẠI / HỦY ĐƠN *@
+                                    @if (isCanThanhToanLai)
+                                    {
+                                        <div class="p-3 mt-3 rounded border border-warning" style="background-color: #fffbeb;">
+                                            <div class="small text-warning font-weight-bold mb-2">
+                                                <i class="fas fa-exclamation-circle mr-1"></i> Đơn hàng chưa thanh toán!
+                                            </div>
+                                            <div class="d-flex flex-column gap-2">
+                                                <a href="@Url.Action("RePaymentVNPay", "DatHang", new { maDonHang = donHang.Ma_Don_Hang })"
+                                                   class="btn btn-primary btn-sm font-weight-bold shadow-sm mb-2" style="border-radius: 8px;">
+                                                    <i class="fas fa-credit-card mr-1"></i> Thanh toán ngay qua VNPay
+                                                </a>
+
+                                                @using (Html.BeginForm("CancelOrder", "DatHang", FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');" }))
+                                                {
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="maDonHang" value="@donHang.Ma_Don_Hang" />
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm w-100 font-weight-bold" style="border-radius: 8px;">
+                                                        <i class="fas fa-trash-alt mr-1"></i> Hủy đơn hàng này
+                                                    </button>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+</div>

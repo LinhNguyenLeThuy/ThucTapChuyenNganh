@@ -1,0 +1,236 @@
+﻿@model PagedList.IPagedList<TMDT.Models.SAN_PHAM>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .pagination-container {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 8px;
+        gap: 4px;
+    }
+
+        .pagination li a, .pagination li span {
+            position: relative;
+            display: block;
+            padding: 8px 14px;
+            color: #4f5d75;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pagination li.active span {
+            color: #fff !important;
+            background-color: #007bff !important;
+            border-color: #007bff !important;
+        }
+
+        .pagination li a:hover {
+            background-color: #f1f3f5;
+            color: #007bff;
+        }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="font-weight-bold text-dark m-0">Quản lý sản phẩm</h3>
+        <small class="text-muted">Quản lý các sản phẩm trên sàn TMĐT.</small>
+    </div>
+    <a href="@Url.Action("Create", "SAN_PHAM")" class="btn btn-outline-primary px-3 py-2 shadow-sm d-flex align-items-center" style="border-radius: 8px; font-weight: 600;">
+        <i class="fas fa-plus me-2"></i> Thêm sản phẩm mới
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="border-radius: 8px; padding-right: 3.5rem;">
+        <i class="fas fa-check-circle mr-3 fa-lg"></i>
+        <div>@TempData["SuccessMessage"]</div>
+        <button type="button" class="close d-flex align-items-center justify-content-center" data-dismiss="alert" aria-label="Close" style="height: 100%; width: 3.5rem; top: 0; right: 0; padding: 0; opacity: 0.5;">
+            <span aria-hidden="true" style="font-size: 1.5rem; line-height: 1;">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="border-radius: 8px; padding-right: 3.5rem;">
+        <i class="fas fa-exclamation-triangle mr-3 fa-lg"></i>
+        <div><strong>Không thể xóa:</strong> @TempData["ErrorMessage"]</div>
+        <button type="button" class="close d-flex align-items-center justify-content-center" data-dismiss="alert" aria-label="Close" style="height: 100%; width: 3.5rem; top: 0; right: 0; padding: 0; opacity: 0.5;">
+            <span aria-hidden="true" style="font-size: 1.5rem; line-height: 1;">&times;</span>
+        </button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-3 border-0 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" style="border-radius: 12px 12px 0 0; gap: 15px;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-folder text-muted me-2"></i> Danh sách sản phẩm hiện tại
+        </h5>
+
+        @using (Html.BeginForm("Index", "SAN_PHAM", FormMethod.Get, new { @class = "m-0" }))
+        {
+            <div class="input-group" style="max-width: 300px; width: 100%;">
+                <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                       class="form-control bg-light border-0 small" placeholder="Tìm tên sản phẩm..."
+                       style="border-radius: 8px 0 0 8px; font-size: 0.9rem; height: 38px;" />
+                <div class="input-group-append">
+                    <button class="btn btn-primary" type="submit" style="border-radius: 0 8px 8px 0; height: 38px;">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle m-0 text-center">
+                <thead class="bg-light text-muted font-weight-bold" style="font-size: 0.85rem;">
+                    <tr>
+                        <th class="py-3" style="width: 70px;">STT</th>
+                        <th class="py-3">Mã sản phẩm</th>
+                        <th class="py-3 text-left">Tên sản phẩm</th>
+                        <th class="py-3">Mô tả</th>
+                        <th class="py-3">Hãng sản xuất</th>
+                        <th class="py-3">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.9rem; color: #444;">
+                    @if (Model != null && Model.Any())
+                    {
+                        // Đặt biến đếm số thứ tự liên tục dựa theo trang hiện tại
+                        int count = (Model.PageNumber - 1) * Model.PageSize + 1;
+
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="py-3 font-weight-bold text-secondary">
+                                    @count
+                                </td>
+
+                                <td class="py-3 font-weight-bold text-muted" style="font-size: 0.85rem;">
+                                    @item.Ma_San_Pham
+                                </td>
+
+                                <td class="py-3 text-left font-weight-bold text-dark">
+                                    <i class="fas fa-mobile-alt text-warning mr-1"></i> @item.Ten_San_Pham
+                                </td>
+
+                                <td class="py-3">
+                                    <code class="text-dark bg-light px-2 py-1 rounded" style="font-size: 0.8rem;">
+                                        @item.Mo_Ta
+                                    </code>
+                                </td>
+
+                                <td class="py-3">
+                                    <span class="badge badge-info px-2.5 py-1.5 text-opacity-50 text-dark" style="border-radius: 6px; font-weight: 500;">
+                                        <i class=" mr-1"></i> @(item.HANG_SAN_XUAT?.Ten_Hang_SX ?? "---")
+                                    </span>
+                                </td>
+
+                                <td class="py-3">
+                                    <div class="btn-group" role="group">
+                                        <a href="@Url.Action("Edit", "SAN_PHAM", new { id = item.Ma_San_Pham })"
+                                           class="btn btn-sm btn-outline-primary border-0 px-2.5" title="Sửa" style="border-radius: 6px;">
+                                            <i class="fas fa-edit"></i> Sửa
+                                        </a>
+                                        <a href="@Url.Action("Details", "SAN_PHAM", new { id = item.Ma_San_Pham })"
+                                           class="btn btn-sm btn-outline-info border-0 px-2.5" title="Chi tiết" style="border-radius: 6px;">
+                                            <i class="fas fa-info-circle"></i> Xem
+                                        </a>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger border-0 px-2.5 btn-delete-trigger"
+                                                title="Xóa"
+                                                style="border-radius: 6px;"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                data-id="@item.Ma_San_Pham"
+                                                data-name="@item.Ten_San_Pham">
+                                            <i class="fas fa-trash-alt"></i> Xóa
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            count++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="py-5 text-muted">
+                                <i class="fas fa-folder-open fa-2x d-block mb-2 text-muted"></i>
+                                Không tìm thấy sản phẩm nào khớp với điều kiện lọc.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }))
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header bg-light border-0 py-3" style="border-radius: 12px 12px 0 0;">
+                <h5 class="modal-title font-weight-bold text-danger" id="deleteModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Xác nhận xóa sản phẩm
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-4 text-center">
+                <p class="m-0" style="font-size: 1rem; color: #444;">
+                    Bạn có chắc chắn muốn xóa sản phẩm <strong id="deleteProductName" class="text-dark"></strong> không?
+                </p>
+                <small class="text-muted d-block mt-2">Hành động này không thể hoàn tác.</small>
+            </div>
+            <div class="modal-footer border-0 bg-light py-2" style="border-radius: 0 0 12px 12px;">
+                <button type="button" class="btn btn-secondary px-3" data-dismiss="modal" style="border-radius: 8px; font-weight: 600;"> Hủy bỏ</button>
+                @using (Html.BeginForm("DeleteConfirmed", "SAN_PHAM", FormMethod.Post, new { id = "deleteForm", @class = "m-0" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="deleteProductId" value="" />
+                    <button type="submit" class="btn btn-danger px-3" style="border-radius: 8px; font-weight: 600;">
+                        <i class="fas fa-trash-alt mr-1"></i> Đồng ý xóa
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.btn-delete-trigger').click(function () {
+                var productId = $(this).data('id');
+                var productName = $(this).data('name');
+
+                $('#deleteProductId').val(productId);
+                $('#deleteProductName').text(productName);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,224 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\TT_SweetSoft\\TMDT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|d:\\tt_sweetsoft\\tmdt\\tmdt\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|d:\\tt_sweetsoft\\tmdt\\tmdt\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|d:\\tt_sweetsoft\\tmdt\\tmdt\\views\\home\\sosanh.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\home\\sosanh.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\views\\dathang\\dathang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\dathang\\dathang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\controllers\\dathangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\controllers\\dathangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\views\\home\\trackorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\home\\trackorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\views\\admin\\banhangdb.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\admin\\banhangdb.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\views\\home\\chitietkm.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\views\\home\\chitietkm.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|D:\\TT_SweetSoft\\TMDT\\tmdt\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4D2E91A-92B0-4BD5-9006-F1AA479AF73A}|TMDT\\TMDT.csproj|solutionrelative:tmdt\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAgBAAAAAAAAAAAAABUAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T00:40:41.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAALgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-24T00:39:28.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SoSanh.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\SoSanh.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Home\\SoSanh.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\SoSanh.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Home\\SoSanh.cshtml",
+              "ViewState": "AgIAAPMAAAAAAAAAAAAAAAsBAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-22T14:07:46.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BanHangDB.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Admin\\BanHangDB.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Admin\\BanHangDB.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Admin\\BanHangDB.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Admin\\BanHangDB.cshtml",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAkwIwAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-22T09:47:45.97Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Global.asax.cs",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Global.asax.cs",
+              "RelativeDocumentMoniker": "TMDT\\Global.asax.cs",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Global.asax.cs",
+              "RelativeToolTip": "TMDT\\Global.asax.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T02:37:21.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TrackOrder.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\TrackOrder.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Home\\TrackOrder.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\TrackOrder.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Home\\TrackOrder.cshtml",
+              "ViewState": "AgIAAOYAAAAAAAAAAAAAAOYAAACAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-19T01:57:23.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "TMDT\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "TMDT\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T01:57:16.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DatHang.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\DatHang\\DatHang.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\DatHang\\DatHang.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\DatHang\\DatHang.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\DatHang\\DatHang.cshtml",
+              "ViewState": "AgIAADkBAAAAAAAAAAAAAEYBAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-19T01:32:04.086Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DatHangController.cs",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Controllers\\DatHangController.cs",
+              "RelativeDocumentMoniker": "TMDT\\Controllers\\DatHangController.cs",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Controllers\\DatHangController.cs",
+              "RelativeToolTip": "TMDT\\Controllers\\DatHangController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvxcAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T00:58:09.067Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ChiTietKM.cshtml",
+              "DocumentMoniker": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\ChiTietKM.cshtml",
+              "RelativeDocumentMoniker": "TMDT\\Views\\Home\\ChiTietKM.cshtml",
+              "ToolTip": "D:\\TT_SweetSoft\\TMDT\\TMDT\\Views\\Home\\ChiTietKM.cshtml",
+              "RelativeToolTip": "TMDT\\Views\\Home\\ChiTietKM.cshtml",
+              "ViewState": "AgIAABUBAAAAAAAAAAAAwCIBAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-19T04:17:28.654Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

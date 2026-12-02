@@ -1,0 +1,301 @@
+﻿@model PagedList.IPagedList<TMDT.Models.DON_HANG>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Quản Lý Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    string userRole = ViewBag.UserRole as string ?? "ADMIN";
+}
+
+<style>
+    .pagination-container {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 8px;
+        gap: 4px;
+    }
+
+        .pagination li a, .pagination li span {
+            position: relative;
+            display: block;
+            padding: 8px 14px;
+            color: #4f5d75;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pagination li.active span {
+            color: #fff !important;
+            background-color: #007bff !important;
+            border-color: #007bff !important;
+        }
+
+        .pagination li a:hover {
+            background-color: #f1f3f5;
+            color: #007bff;
+        }
+</style>
+
+<div class="container-fluid" style="padding: 20px 0;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="text-dark font-weight-bold mb-1" style="letter-spacing: 0.5px;">DANH SÁCH ĐƠN HÀNG</h4>
+            <p class="text-muted small mb-0">Hệ thống theo dõi, kiểm duyệt hóa đơn và điều phối trạng thái đơn hàng.</p>
+        </div>
+    </div>
+
+    <!-- BỘ LỌC TÌM KIẾM -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-body p-3">
+            @using (Html.BeginForm("Index", "DON_HANG", FormMethod.Get, new { id = "filter-form" }))
+            {
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-right-0 text-muted" style="border-radius: 8px 0 0 8px; border: 1px solid #ced4da; padding: 0 12px; display: flex; align-items: center;">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" name="searchString" class="form-control bg-light"
+                                   placeholder="Tìm theo tên người nhận hoặc số điện thoại..."
+                                   value="@ViewBag.CurrentSearch"
+                                   style="border-radius: 0 8px 8px 0; font-size: 0.9rem; height: 40px; border: 1px solid #ced4da; border-left: none;" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        @Html.DropDownList("maTrangThai", (SelectList)ViewBag.Ma_TTDH, "-- Tất cả trạng thái đơn --", new { @class = "form-control bg-light", style = "border-radius: 8px; font-size: 0.9rem; height: 40px; border: 1px solid #ced4da; cursor: pointer;", onchange = "this.form.submit();" })
+                    </div>
+
+                    <div class="col-md-3 text-md-right d-flex gap-2 justify-content-end">
+                        <button type="submit" class="btn btn-primary font-weight-bold" style="border-radius: 8px; height: 30px; font-size: 0.9rem">
+                            <i class="fas fa-filter mr-1"></i> Lọc
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary font-weight-bold d-inline-flex align-items-center justify-content-center" style="border-radius: 8px; height: 30px; font-size: 0.9rem">
+                            <i class="fas fa-sync-alt mr-1"></i> Làm mới
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- BẢNG DANH SÁCH -->
+    <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" >
+                    <thead class="bg-light text-uppercase font-weight-bold text-muted small" style="border-bottom: 2px solid #eef2f6;">
+                        <tr>
+                            <th class="py-2 text-center" style="width: 70px;">STT</th>
+                            <th class="py-2 px-1" style="min-width: 260px;">Thông tin giao hàng</th>
+                            <th class="py-2 px-1" style="min-width: 250px;">Thông tin đơn hàng</th>
+                            <th class="py-2 text-center" style="width: 170px;">
+                                @(userRole == "SHIPPER" ? "Xử lý vận chuyển" : "Duyệt đơn")
+                            </th>
+                            <th class="py-2 text-center" style="width: 140px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-search-minus fa-3x mb-3 text-light"></i>
+                                    <p class="mb-0 font-weight-bold">Không tìm thấy đơn hàng nào khớp với điều kiện lọc.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int count = (Model.PageNumber - 1) * Model.PageSize + 1;
+
+                            foreach (var item in Model)
+                            {
+                                <tr class="order-row" style="border-bottom: 1px solid #f1f4f8;">
+                                    <td class="py-2 font-weight-bold text-secondary text-center">@count</td>
+
+                                    <td class="py-2">
+                                        <div class="font-weight-bold text-dark mb-1" style="font-size: 1.2rem; line-height: 1.2;">@item.Ten_Nguoi_Nhan</div>
+                                        <div class="small text-muted mb-1" style="display: flex; align-items: center; gap: 6px;">
+                                            <i class="fas fa-phone-alt text-secondary" style="width: 14px; font-size: 1.1rem;"></i> @item.SDT_Nhan
+                                        </div>
+                                        <div class="small text-muted " style="display: flex; align-items: center; gap: 6px;" title="@item.Dia_Chi_Giao">
+                                            <i class="fas fa-map-marker-alt text-danger" style="width: 14px; font-size: 1.05rem;"></i> @item.Dia_Chi_Giao
+                                        </div>
+                                    </td>
+
+                                    <td class="py-2">
+                                        <div class="small text-muted mb-2 w-100" style="display: flex; align-items: center; gap: 6px;">
+                                            <i class="fas fa-calendar-alt text-secondary" style="width: 14px;"></i>
+                                            <span><strong>Ngày đặt:</strong> @(item.Ngay_Dat != null ? item.Ngay_Dat.ToString("dd/MM/yyyy HH:mm") : "---")</span>
+                                        </div>
+
+                                        <div class="w-100">
+                                            @{
+                                                string badgeStyle = "color: #d97706; background-color: #fef3c7; border: 1px solid #fde68a;";
+                                                string iconClass = "fa-clock";
+
+                                                if (item.Ma_TTDH == "TTDH04")
+                                                {
+                                                    badgeStyle = "color: #15803d; background-color: #dcfce7; border: 1px solid #bbf7d0;";
+                                                    iconClass = "fa-check-circle";
+                                                }
+                                                else if (item.Ma_TTDH == "TTDH05")
+                                                {
+                                                    badgeStyle = "color: #b91c1c; background-color: #fee2e2; border: 1px solid #fecaca;";
+                                                    iconClass = "fa-times-circle";
+                                                }
+                                                else if (item.Ma_TTDH == "TTDH03")
+                                                {
+                                                    badgeStyle = "color: #0369a1; background-color: #e0f2fe; border: 1px solid #bae6fd;";
+                                                    iconClass = "fa-truck";
+                                                }
+                                            }
+                                            <span class="px-2 py-1 d-inline-flex align-items-center font-weight-bold w-75" style="border-radius: 8px; font-size: 1.05rem; @badgeStyle">
+                                                <i class="fas @iconClass mx-2"></i>@(item.TRANG_THAI_DH?.Ten_TTDH ?? "Không xác định")
+                                            </span>
+                                        </div>
+                                    </td>
+
+                                    <!-- CỘT THAO TÁC THEO QUYỀN -->
+                                    <td class="py-2 text-center">
+                                        <div class="d-flex flex-column align-items-center justify-content-center" style="gap: 6px;">
+
+                                            @if (userRole == "SHIPPER")
+                                            {
+                                                if (item.Ma_TTDH != "TTDH04" && item.Ma_TTDH != "TTDH05")
+                                                {
+                                                    <!-- Nút này trigger mở Modal trong Partial View -->
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-warning text-white font-weight-bold shadow-sm d-inline-flex align-items-center justify-content-center btn-open-update-modal"
+                                                            data-id="@item.Ma_Don_Hang"
+                                                            data-status="@item.Ma_TTDH"
+                                                            style="border-radius: 8px; font-size: 0.8rem; width: 150px; height: 34px; background-color: #f59e0b; border: none;">
+                                                        <i class="fas fa-edit mr-1.5"></i> Cập nhật tiến độ
+                                                    </button>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                if (!string.IsNullOrEmpty(item.Anh_Bill_CK))
+                                                {
+                                                    <button type="button" class="btn btn-sm btn-outline-primary px-3 btn-view-bill font-weight-bold"
+                                                            data-img-url="@Url.Content("~/Images/Bills/" + item.Anh_Bill_CK)"
+                                                            data-id="@item.Ma_Don_Hang"
+                                                            style="border-radius: 8px; font-size: 0.8rem; width: 135px; height: 32px;">
+                                                        <i class="fas fa-eye mr-1"></i>Xem Bill
+                                                    </button>
+                                                }
+                                                else 
+                                                {
+                                        <div class="text-muted small font-weight-bold mb-1 d-inline-flex align-items-center justify-content-center"
+                                             style="background-color: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1; width: 135px; height: 32px;">
+                                            @(item.Ma_PTTT == "PTTT01" ? "Ship COD" : "VNPAY")
+                                        </div>
+                                                }
+
+                                                if (item.Ma_TTDH == "TTDH01" && item.Ma_PTTT!= "PTTT03")
+                                                {
+                                                    using (Html.BeginForm("DuyetDon", "DON_HANG", new { id = item.Ma_Don_Hang }, FormMethod.Post, new { @class = "m-0 p-0 mb-1" }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-sm btn-success px-3 font-weight-bold shadow-sm d-inline-flex align-items-center justify-content-center"
+                                                                onclick="return confirm('Bạn có chắc chắn muốn DUYỆT đơn hàng #@item.Ma_Don_Hang và chuyển sang trạng thái Chờ Giao Hàng?');"
+                                                                style="border-radius: 8px; font-size: 0.8rem; width: 135px; height: 32px; background-color: #10b981; border: none;">
+                                                            <i class="fas fa-check mx-1"></i>Duyệt đơn
+                                                        </button>
+                                                    }
+
+                                                    using (Html.BeginForm("TuChoiDon", "DON_HANG", new { id = item.Ma_Don_Hang }, FormMethod.Post, new { @class = "m-0 p-0" }))
+                                                    {
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-sm btn-danger px-3 font-weight-bold shadow-sm d-inline-flex align-items-center justify-content-center"
+                                                                onclick="return confirm('Bạn có chắc chắn muốn TỪ CHỐI duyệt và HỦY đơn hàng #@item.Ma_Don_Hang này không?');"
+                                                                style="border-radius: 8px; font-size: 0.8rem; width: 135px; height: 32px; background-color: #ef4444; border: none;">
+                                                            <i class="fas fa-ban mx-1"></i>Từ chối
+                                                        </button>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    </td>
+
+                                    <td class="py-2 text-center">
+                                        <a href="@Url.Action("Details", new { id = item.Ma_Don_Hang })" class="btn btn-sm btn-white text-dark font-weight-bold px-1 border shadow-sm"
+                                           style="border-radius: 8px; font-size: 0.8rem; background-color: #ffffff; height: 34px; line-height: 22px;">
+                                            Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                                count++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHÂN TRANG -->
+    <div class="pagination-container">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch, maTrangThai = ViewBag.CurrentStatus }))
+    </div>
+</div>
+
+<!-- MODAL XEM BILL CỦA ADMIN -->
+<div class="modal fade" id="billModal" tabindex="-1" role="dialog" aria-labelledby="billModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 16px; border: none; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+            <div class="modal-header bg-dark text-white p-3 border-0">
+                <h5 class="modal-title font-weight-bold" id="billModalLabel" style="font-size: 1rem; letter-spacing: 0.5px;">
+                    <i class="fas fa-receipt me-2 text-success"></i>Hóa Đơn Đơn Hàng <span id="modal-order-id"></span>
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="outline: none; background: transparent; border: none; font-size: 1.5rem;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center bg-light p-3">
+                <img id="bill-image-target" src="" class="img-fluid rounded shadow-sm border" alt="Ảnh hóa đơn" style="max-height: 550px; object-fit: contain; width: 100%;" />
+            </div>
+            <div class="modal-footer p-3 bg-light d-flex justify-content-between align-items-center border-top-0">
+                <span class="text-muted" style="font-size: 0.8rem;"><i class="fas fa-shield-alt mr-1 text-success"></i>Hãy đối chiếu số dư tài khoản ngân hàng thực tế.</span>
+                <button type="button" class="btn btn-sm btn-secondary font-weight-bold px-3 py-1.5" data-dismiss="modal" style="border-radius: 8px;">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_Update")
+
+@section scripts {
+    <script src="~/Scripts/ship.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            // Xem Bill
+            $('.btn-view-bill').on('click', function () {
+                var imageUrl = $(this).data('img-url');
+                var orderId = $(this).data('id');
+                $('#modal-order-id').text('#' + orderId);
+                $('#bill-image-target').attr('src', imageUrl);
+                $('#billModal').modal('show');
+            });
+
+            // Hover Row
+            $('tbody tr.order-row').hover(
+                function () { $(this).css('background-color', '#f8fafc'); },
+                function () { $(this).css('background-color', 'transparent'); }
+            );
+        });
+    </script>
+}

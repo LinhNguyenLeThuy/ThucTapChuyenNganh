@@ -1,0 +1,948 @@
+﻿@model TMDT.Models.SAN_PHAM
+
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+</style>
+
+@using (Html.BeginForm("Edit", "SAN_PHAM", FormMethod.Post, new { enctype = "multipart/form-data", id = "editProductForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger p-2 small mb-3", style = "border-radius:8px;" })
+    @Html.HiddenFor(model => model.Ma_San_Pham)
+
+    <div class="sticky-header d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+        <div class="flex-grow-1 min-w-0">
+            <h4 class="font-weight-bold text-dark m-0 text-truncate">Chỉnh sửa sản phẩm</h4>
+            <small class="text-muted">Cập nhật thông tin và chỉnh sửa cấu hình các biến thể.</small>
+        </div>
+        <div class="flex-shrink-0 ml-3 d-flex align-items-center">
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3 me-2" style="border-radius: 8px;">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại
+            </a>
+            <button type="submit" class="btn btn-warning text-dark px-4 shadow-sm" style="border-radius: 8px; font-weight: 600;">
+                <i class="fas fa-save mr-1"></i> Cập nhật
+            </button>
+        </div>
+    </div>
+
+    <div id="hiddenNewImagesContainer" class="d-none"></div>
+
+    <!-- KHỐI THÔNG TIN SẢN PHẨM -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-edit text-warning me-2"></i>Thông tin sản phẩm
+            </h5>
+        </div>
+
+        <div class="card-body p-4 pt-2">
+            <div class="row">
+                <div class="col-md-4 mb-3 border-right">
+                    <label class="font-weight-bold text-secondary small mb-2 d-block text-center">Hình ảnh sản phẩm</label>
+
+                    <div id="productImageCarousel" class="carousel slide border bg-light mb-3 position-relative" data-ride="carousel" data-interval="false" style="border-radius: 12px; overflow: hidden; min-height: 220px;">
+                        <div class="carousel-inner" id="carouselInnerContainer" style="height: 220px;">
+                            @if (Model.HINH_ANH != null && Model.HINH_ANH.Any())
+                            {
+                                int imgIdx = 0;
+                                foreach (var img in Model.HINH_ANH.OrderBy(x => x.Ma_Hinh_Anh))
+                                {
+                                    string activeClass = imgIdx == 0 ? "active" : "";
+                                    <div class="carousel-item @activeClass h-100 text-center position-relative original-image-item" data-id="@img.Ma_Hinh_Anh">
+                                        <span class="position-absolute badge badge-dark bg-dark-50 text-dark shadow-sm font-weight-bold index-badge" style="top: 10px; left: 10px; z-index: 10; padding: 4px 8px; border-radius: 6px; font-size: 11px;">
+                                            Ảnh @(imgIdx + 1) @(imgIdx == 0 ? "(Chính)" : "")
+                                        </span>
+
+                                        <img src="~/Images/@img.Duong_Dan_HA" class="w-100 h-100 img-display" style="object-fit: contain;" />
+
+                                        <div class="position-absolute w-100 d-flex justify-content-center" style="bottom: 12px; z-index: 10; gap: 8px;">
+                                            <label class="btn btn-xs btn-warning text-dark m-0 shadow-sm d-flex align-items-center" style="border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 11px; font-weight:600;">
+                                                <i class="fas fa-exchange-alt mr-1"></i> Thay thế
+                                                <input type="file" name="fileReplace_@img.Ma_Hinh_Anh" class="d-none single-image-replace" accept="image/*" onchange="replaceSingleImage(this, '@img.Ma_Hinh_Anh')" />
+                                            </label>
+                                            <button type="button" class="btn btn-xs btn-danger shadow-sm d-flex align-items-center" style="border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight:600;" onclick="deleteSingleImage('@img.Ma_Hinh_Anh')">
+                                                <i class="fas fa-trash-alt mr-1"></i> Xóa ảnh
+                                            </button>
+                                        </div>
+                                    </div>
+                                    imgIdx++;
+                                }
+                            }
+                            else
+                            {
+                                <div class="carousel-item active h-100 d-flex flex-column align-items-center justify-content-center text-muted text-center py-5">
+                                    <i class="fas fa-images fa-3x mb-2 text-black-50"></i>
+                                    <p class="small m-0 font-weight-bold">Sản phẩm chưa có ảnh</p>
+                                </div>
+                            }
+                        </div>
+
+                        <a class="carousel-control-prev" href="#productImageCarousel" role="button" data-slide="prev" style="width: 10%;">
+                            <span class="carousel-control-prev-icon p-2 bg-dark rounded-circle" aria-hidden="true" style="width:24px; height:24px; background-size:60%;"></span>
+                        </a>
+                        <a class="carousel-control-next" href="#productImageCarousel" role="button" data-slide="next" style="width: 10%;">
+                            <span class="carousel-control-next-icon p-2 bg-dark rounded-circle" aria-hidden="true" style="width:24px; height:24px; background-size:60%;"></span>
+                        </a>
+                    </div>
+
+                    <div class="text-center">
+                        <label class="btn btn-sm btn-outline-success px-3" style="border-radius: 8px; cursor: pointer; font-weight: 600;">
+                            <i class="fas fa-plus mr-1"></i> Thêm ảnh vào bộ sưu tập
+                            <input type="file" accept="image/*" multiple class="d-none" onchange="triggerUploadImages(this);" />
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-8 mb-3">
+                    <div class="row">
+
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Tên sản phẩm <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Ten_San_Pham, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ten_San_Pham, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Hãng sản xuất <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-copyright"></i>
+                                </span>
+                                @Html.DropDownList("Ma_Hang_SX", null, "-- Chọn Hãng sản xuất --", htmlAttributes: new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;" })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ma_Hang_SX, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Danh mục <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-folder"></i>
+                                </span>
+                                @Html.DropDownList("Ma_Danh_Muc", null, "-- Chọn Danh mục --", htmlAttributes: new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;" })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ma_Danh_Muc, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Mô tả sản phẩm</label>
+                            @Html.TextAreaFor(model => model.Mo_Ta, new { @class = "form-control p-2", style = "border-radius: 8px; resize: vertical;", rows = "3" })
+                            @Html.ValidationMessageFor(model => model.Mo_Ta, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHỐI BIẾN THỂ SẢN PHẨM -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-layer-group text-primary me-2"></i>Biến thể sản phẩm
+            </h5>
+        </div>
+        <div class="card-body p-4 pt-0">
+            <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3" id="variantGrid">
+                <div class="col mb-3">
+                    <div class="card h-100 border border-dashed text-center p-3 d-flex flex-column align-items-center justify-content-center variant-card item-add"
+                         style="border-radius: 12px; min-height: 110px; cursor: pointer; border-style: dashed !important; border-width: 2px !important; transition: 0.2s;"
+                         onclick="openAddVariantModal()">
+                        <i class="fas fa-plus text-muted fa-lg mb-2"></i>
+                        <span class="text-muted small font-weight-bold">Thêm biến thể</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHỐI THÔNG SỐ KỸ THUẬT -->
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" style="border-radius: 12px 12px 0 0; gap: 10px;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-sliders-h text-warning me-2"></i>Thông số kỹ thuật sản phẩm
+            </h5>
+            <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+                <span class="badge badge-light border text-muted px-2 py-1.5 font-weight-medium me-2" style="border-radius:6px; font-size:11px; cursor:pointer;" onclick="$('#modalGuideSpec').modal('show')">
+                    <i class="fas fa-info-circle mr-1"></i> Cấu trúc file mẫu
+                </span>
+                <label class="btn btn-sm btn-outline-primary m-0" style="border-radius: 8px; font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-file-import mr-1"></i> Import file đè thông số
+                    <input type="file" name="fileImportSpecs" id="fileImportSpecs" accept=".txt, .xlsx, .xls" class="d-none" onchange="displaySelectedSpecFile(this)" />
+                </label>
+                <button type="button" class="btn btn-sm btn-success px-3" style="border-radius: 8px; font-weight: 600;" onclick="openAddSpecRowModal()">
+                    <i class="fas fa-plus mr-1"></i> Thêm dòng
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-4 pt-0">
+            <div id="specFileDetails" class="alert alert-info border-0 p-2 px-3 mb-3 align-items-center justify-content-between" style="border-radius: 8px; display: none;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-file-excel me-2 text-info fa-lg"></i>
+                    <small class="text-dark font-weight-bold">File import chuẩn bị ghi đè: <span id="lblSpecFileName" class="text-primary">filename.txt</span> (<span id="lblSpecFileSize">0KB</span>)</small>
+                </div>
+                <button type="button" class="close text-danger" style="opacity: 1; font-size: 1.2rem;" onclick="clearSelectedSpecFile()">&times;</button>
+            </div>
+
+            <div class="table-responsive style-scroll" style="border-radius: 8px; border: 1px solid #e9ecef;">
+                <table class="table table-bordered m-0" id="tableSpecEdit" style="font-size: 0.875rem; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f8f9fa; color: #495057;">
+                            <th class="py-2 px-3 font-weight-bold text-uppercase" style="width: 30%; border: 1px solid #e9ecef; font-size: 11px;">Thuộc tính cấu hình</th>
+                            <th class="py-2 px-3 font-weight-bold text-uppercase" style="width: 60%; border: 1px solid #e9ecef; font-size: 11px;">Giá trị chi tiết</th>
+                            <th class="py-2 px-3 text-center font-weight-bold text-uppercase" style="width: 10%; border: 1px solid #e9ecef; font-size: 11px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodySpecList">
+                        @if (Model.CHI_TIET_THONG_SO != null && Model.CHI_TIET_THONG_SO.Any())
+                        {
+                            foreach (var ts in Model.CHI_TIET_THONG_SO)
+                            {
+                                <tr class="spec-row">
+                                    <td class="py-2 px-3 font-weight-bold text-secondary" style="background-color: #fafafa; border: 1px solid #e9ecef; vertical-align: middle;">
+                                        <input type="hidden" name="maTSKT" value="@ts.Ma_TSKT" />
+                                        @(ts.THONG_SO_KY_THUAT != null ? ts.THONG_SO_KY_THUAT.Ten_TSKT : "Chưa xác định")
+                                    </td>
+                                    <td class="p-1" style="border: 1px solid #e9ecef; vertical-align: middle;">
+                                        <textarea name="noiDungTSKT" class="form-control border-0 bg-transparent px-2 py-1 shadow-none" style="resize: none; font-size: 0.875rem; line-height: 1.4; height: 34px;" rows="1">@ts.Noi_Dung</textarea>
+                                    </td>
+                                    <td class="py-2 px-3 text-center" style="border: 1px solid #e9ecef; vertical-align: middle;">
+                                        <button type="button" class="btn btn-sm btn-link text-danger p-0 m-0 text-decoration-none" onclick="removeSpecRow(this)">
+                                            <i class="fas fa-minus-circle fa-lg"></i> Xóa dòng
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr id="trSpecEmptyPlaceholder">
+                                <td colspan="3" class="py-4 text-center text-muted bg-light">
+                                    Chưa có dữ liệu thông số kỹ thuật. Vui lòng bấm thêm dòng hoặc chọn file import.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="hiddenVariantsContainer"></div>
+}
+
+<!-- MODAL HƯỚNG DẪN IMPORT -->
+<div class="modal fade" id="modalGuideSpec" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 480px;">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark"><i class="fas fa-book-open text-primary me-2"></i>Quy chuẩn tài liệu Import</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-3">
+                <p class="small text-muted mb-3">Vui lòng thiết lập cấu trúc file của bạn chính xác theo thứ tự dưới đây:</p>
+                <div class="bg-dark text-light p-3 font-mono rounded small mb-0" style="font-family: monospace, Courier; border-radius: 8px; line-height: 1.5;">
+                    <span class="text-secondary">#Dòng 1:</span> Tên sản phẩm<br />
+                    <span class="text-secondary">#Dòng 2:</span> Hãng sản xuất<br />
+                    <span class="text-secondary">#Dòng 3:</span> Danh mục<br />
+                    Màn hình: OLED, 6.7 inch, Super Retina XDR<br />
+                    Hệ điều hành: iOS 17<br />
+                    Chipset: Apple A17 Pro 6 nhân<br />
+                    Pin, Sạc: 4422 mAh, 20 W
+                </div>
+                <small class="text-danger d-block mt-2"><i class="fas fa-star mr-1"></i>Lưu ý: Đối với file Excel, ô cột A chứa tên thông số, ô cột B chứa nội dung tương ứng.</small>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-sm btn-primary px-4" data-dismiss="modal" style="border-radius: 8px;">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM THÔNG SỐ -->
+<div class="modal fade" id="specRowModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark"><i class="fas fa-plus text-success me-2"></i>Thêm thuộc tính thông số</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-3">
+                <div class="form-group mb-3">
+                    <label class="small font-weight-bold text-secondary mb-1">Chọn loại thuộc tính <span class="text-danger">*</span></label>
+                    <select class="form-control" id="ddlModalSystemSpecs" style="border-radius: 8px;" onchange="onSpecDropdownChange(this)"></select>
+                </div>
+                <div class="form-group mb-3" id="divCustomSpecInput" style="display: none;">
+                    <label class="small font-weight-bold text-danger mb-1">Tên thuộc tính mới <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="txtCustomSpecName" placeholder="Ví dụ: Chuẩn kháng nước, Công nghệ AI..." style="border-radius: 8px; border-color: #dc3545;">
+                </div>
+                <div class="form-group mb-0">
+                    <label class="small font-weight-bold text-secondary mb-1">Giá trị cấu hình chi tiết <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="txtModalSpecValue" placeholder="Ví dụ: OLED, 6.7 inch" style="border-radius: 8px;">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light border px-3" data-dismiss="modal" style="border-radius: 8px;">Đóng</button>
+                <button type="button" class="btn btn-success px-4" style="border-radius: 8px;" onclick="addSpecRowFromModal()">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM/SỬA BIẾN THỂ  -->
+<div class="modal fade" id="variantModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark" id="modalTitle">Thêm biến thể mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            <div class="modal-body py-3">
+                <input type="hidden" id="txtVariantId" />
+                <div class="form-group mb-3">
+                    <label class="small font-weight-bold text-secondary mb-1">Mã SKU <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control text-uppercase" id="txtVariantSku" placeholder="Ví dụ: APL-IP17PM-256-TI" style="border-radius: 8px;">
+                    <small class="text-muted" style="font-size: 11px;">Mã định danh tồn kho duy nhất cho biến thể này.</small>
+                </div>
+                <div class="row">
+
+                    <div class="col-6 form-group mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="small font-weight-bold text-secondary m-0">Màu sắc <span class="text-danger">*</span></label>
+                            <button type="button" class="btn btn-xs btn-link text-primary p-0 font-weight-bold text-decoration-none" onclick="$('#modalQuickAddColor').modal('show')">
+                                <i class="fas fa-plus-circle mr-1"></i>Tạo mới
+                            </button>
+                        </div>
+                        <select class="form-control" id="ddlVariantColor" style="border-radius: 8px;">
+                            <option value="">-- Chọn Màu sắc --</option>
+                            @if (ViewBag.ListMauSac != null)
+                            {
+                                foreach (var item in (List<TMDT.Models.MAU_SAC>)ViewBag.ListMauSac)
+                                {
+                                    <option value="@item.Ma_Mau">@item.Ten_Mau (@item.Ma_HEX) </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-6 form-group mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="small font-weight-bold text-secondary m-0">Dung lượng <span class="text-danger">*</span></label>
+                            <button type="button" class="btn btn-xs btn-link text-primary p-0 font-weight-bold text-decoration-none" onclick="$('#modalQuickAddCapacity').modal('show')">
+                                <i class="fas fa-plus-circle mr-1"></i>Tạo mới
+                            </button>
+                        </div>
+                        <select class="form-control" id="ddlVariantCapacity" style="border-radius: 8px;">
+                            <option value="">-- Chọn Dung lượng --</option>
+                            @if (ViewBag.ListDungLuong != null)
+                            {
+                                foreach (var item in (List<TMDT.Models.DUNGLUONG>)ViewBag.ListDungLuong)
+                                {
+                                    <option value="@item.Ma_Dung_Luong">@item.Dung_Luong</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6 form-group mb-3">
+                        <label class="small font-weight-bold text-secondary mb-1">Giá gốc (đ) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="txtVariantPrice" placeholder="0" style="border-radius: 8px;">
+                    </div>
+                    <div class="col-6 form-group mb-3">
+                        <label class="small font-weight-bold text-secondary mb-1">Số lượng kho <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="txtVariantStock" placeholder="0" style="border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0 d-flex justify-content-end">
+                <button type="button" class="btn btn-danger px-3 mr-auto" id="btnDeleteVariant" style="border-radius: 8px; display: none;" onclick="confirmDeleteVariant()">
+                    <i class="fas fa-trash-alt mr-1"></i> Xóa
+                </button>
+                <button type="button" class="btn btn-light border px-3" data-dismiss="modal" style="border-radius: 8px;">Đóng</button>
+                <button type="button" class="btn btn-primary px-4" id="btnSaveVariant" style="border-radius: 8px;" onclick="saveVariant()">Lưu chỉnh sửa</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- MODAL THÊM NHANH MÀU SẮC -->
+<div class="modal fade" id="modalQuickAddColor" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 1060;">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h6 class="modal-title font-weight-bold text-dark"><i class="fas fa-palette text-primary mr-1"></i>Thêm Màu Sắc Mới</h6>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body py-3">
+                <div class="form-group mb-2">
+                    <label class="small text-secondary font-weight-bold">Tên màu <span class="text-danger">*</span></label>
+                    <input type="text" id="txtQuickTenMau" class="form-control form-control-sm" placeholder="Ví dụ: Sa Mạc Titanium" style="border-radius:6px;" />
+                </div>
+                <div class="form-group mb-0">
+                    <label class="small text-secondary font-weight-bold">Mã HEX (Tùy chọn)</label>
+                    <input type="color" id="txtQuickMaHEX" class="form-control form-control-sm p-1" value="#000000" style="border-radius:6px; height: 35px;" />
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-sm btn-light border px-3" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-sm btn-primary px-3" onclick="ajaxQuickSaveColor()">Lưu màu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM NHANH DUNG LƯỢNG -->
+<div class="modal fade" id="modalQuickAddCapacity" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 1060;">
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h6 class="modal-title font-weight-bold text-dark"><i class="fas fa-hdd text-info mr-1"></i>Thêm Dung Lượng Mới</h6>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body py-3">
+                <div class="form-group mb-0">
+                    <label class="small text-secondary font-weight-bold">Dung lượng <span class="text-danger">*</span></label>
+                    <input type="text" id="txtQuickDungLuong" class="form-control form-control-sm" placeholder="Ví dụ: 2TB hoặc 128GB" style="border-radius:6px;" />
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-sm btn-light border px-3" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-sm btn-info px-3" onclick="ajaxQuickSaveCapacity()">Lưu dung lượng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        var imageStates = [];
+        var newImgIdx = 0;
+        var newImgContainerIdx = 0;
+
+        @if (Model.HINH_ANH != null && Model.HINH_ANH.Any())
+        {
+            foreach (var img in Model.HINH_ANH.OrderBy(x => x.Ma_Hinh_Anh))
+            {
+                <text>
+                imageStates.push({ maHA: '@img.Ma_Hinh_Anh', action: 'KEEP' });
+                </text>
+            }
+        }
+
+        function deleteSingleImage(maHA) {
+            var activeItem = $(`.carousel-item[data-id="${maHA}"]`);
+            if (imageStates.filter(x => x.action !== 'DELETE').length <= 1) {
+                alert("Hệ thống yêu cầu sản phẩm phải giữ lại ít nhất 1 hình ảnh!");
+                return;
+            }
+            if (!confirm("Bạn có chắc muốn xóa ảnh?")) return;
+            var imgState = imageStates.find(x => x.maHA === maHA);
+            if (imgState) imgState.action = "DELETE";
+
+            var nextItem = activeItem.next('.carousel-item');
+            if (nextItem.length == 0) nextItem = activeItem.prev('.carousel-item');
+
+            activeItem.remove();
+            $('.carousel-item').removeClass('active');
+            if (nextItem.length > 0) nextItem.addClass('active');
+            rebuildHiddenInputsAndBadges();
+        }
+
+        function replaceSingleImage(input, maHA) {
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var activeItem = $(`.carousel-item[data-id="${maHA}"]`);
+                    activeItem.find('.img-display').attr('src', e.target.result);
+                    var imgState = imageStates.find(x => x.maHA === maHA);
+                    if (imgState) { imgState.action = 'REPLACE'; }
+                    rebuildHiddenInputsAndBadges();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function triggerUploadImages(input) {
+            if (input.files && input.files.length > 0) {
+                newImgContainerIdx++;
+                var clonedInput = $(input).clone();
+                clonedInput.attr('name', 'fileBoSungMoi');
+                clonedInput.attr('id', 'input_clone_' + newImgContainerIdx);
+                $('#hiddenNewImagesContainer').append(clonedInput);
+
+                for (var i = 0; i < input.files.length; i++) {
+                    (function(file) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            newImgIdx++;
+                            var tempId = 'NEW_IMG_' + newImgIdx;
+                            var itemHtml = `
+                                <div class="carousel-item h-100 text-center position-relative dynamic-new-image" data-id="${tempId}" data-clone-id="input_clone_${newImgContainerIdx}">
+                                    <span class="position-absolute badge badge-success shadow-sm font-weight-bold index-badge" style="top: 10px; left: 10px; z-index: 10; padding: 4px 8px; border-radius: 6px; font-size: 11px;">
+                                        Ảnh mới thêm
+                                    </span>
+                                    <img src="${e.target.result}" class="w-100 h-100" style="object-fit: contain;" />
+                                    <div class="position-absolute w-100 d-flex justify-content-center" style="bottom: 12px; z-index: 10;">
+                                        <button type="button" class="btn btn-xs btn-danger shadow-sm d-flex align-items-center" style="border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight:600;" onclick="deleteNewAddedImage('${tempId}')">
+                                            <i class="fas fa-trash-alt mr-1"></i> Gỡ bỏ ảnh này
+                                        </button>
+                                    </div>
+                                </div>`;
+
+                            var $item = $(itemHtml);
+                            $('#carouselInnerContainer').append($item);
+                            $('.carousel-item').removeClass('active');
+                            $item.addClass('active');
+                            rebuildHiddenInputsAndBadges();
+                        };
+                        reader.readAsDataURL(file);
+                    })(input.files[i]);
+                }
+                $(input).val('');
+            }
+        }
+
+        function deleteNewAddedImage(tempId) {
+            var activeItem = $(`.carousel-item[data-id="${tempId}"]`);
+            var cloneId = activeItem.data('clone-id');
+
+            $('#productImageCarousel').carousel('prev');
+            setTimeout(function() {
+                activeItem.remove();
+                $(`#${cloneId}`).remove();
+
+                if ($('.carousel-item.active').length === 0) {
+                    $('.carousel-item').first().addClass('active');
+                }
+                rebuildHiddenInputsAndBadges();
+            }, 300);
+        }
+
+        function rebuildHiddenInputsAndBadges() {
+            $('#imageActionsHiddenContainer').remove();
+            var hiddenHtml = '<div id="imageActionsHiddenContainer">';
+            $('.carousel-item').each(function(index) {
+                var mainText = index === 0 ? " (Chính)" : "";
+                $(this).find('.index-badge').text(`Ảnh ${index + 1}${mainText}`);
+            });
+            imageStates.forEach(function(state) {
+                hiddenHtml += `<input type="hidden" name="oldImageIds" value="${state.maHA}" />`;
+                hiddenHtml += `<input type="hidden" name="oldImageActions" value="${state.action}" />`;
+            });
+            hiddenHtml += '</div>';
+            $('#editProductForm').append(hiddenHtml);
+        }
+
+        var localVariants = [];
+
+        // Đổ danh sách biến thể hiện có từ CSDL sang Javascript Model (đã map FK)
+        @if (Model.BIEN_THE_SP != null && Model.BIEN_THE_SP.Any())
+        {
+            foreach (var vt in Model.BIEN_THE_SP)
+            {
+                int giaGocInt = vt.Gia_Goc != null ? Convert.ToInt32(vt.Gia_Goc) : 0;
+                string tenMau = vt.MAU_SAC != null ? vt.MAU_SAC.Ten_Mau : "Không xác định";
+                string tenDungLuong = vt.DUNGLUONG != null ? vt.DUNGLUONG.Dung_Luong : "Không xác định";
+
+                <text>
+                localVariants.push({
+                    id: '@vt.Ma_Bien_The',
+                    maMau: '@vt.Ma_Mau',
+                    sku: '@(vt.SKU ?? "")',
+                    tenMau: '@Html.Raw(HttpUtility.JavaScriptStringEncode(tenMau))',
+                    maDungLuong: '@vt.Ma_Dung_Luong',
+                    tenDungLuong: '@Html.Raw(HttpUtility.JavaScriptStringEncode(tenDungLuong))',
+                    price: '@giaGocInt',
+                    stock: '@vt.So_Luong_Kho'
+                });
+                </text>
+            }
+        }
+
+        $(document).ready(function () {
+            renderVariantGrid();
+            rebuildHiddenInputsAndBadges();
+        });
+
+        $(document).on({
+            mouseenter: function () {
+                $(this).css({ 'transform': 'translateY(-3px)', 'box-shadow': '0 4px 12px rgba(0,0,0,0.08)', 'border-color': '#e0a800' });
+            },
+            mouseleave: function () {
+                $(this).css({ 'transform': 'none', 'box-shadow': 'none', 'border-color': '#dee2e6' });
+            }
+        }, '.variant-card');
+
+        function openAddVariantModal() {
+            $('#txtVariantId').val('');
+            $('#txtVariantSku').val('');
+            $('#ddlVariantColor').val('');
+            $('#ddlVariantCapacity').val('');
+            $('#txtVariantPrice').val('');
+            $('#txtVariantStock').val('');
+            $('#modalTitle').text('Thêm biến thể mới');
+            $('#btnSaveVariant').text('Thêm vào lưới').removeClass('btn-primary').addClass('btn-success');
+            $('#btnDeleteVariant').hide();
+            $('#variantModal').modal('show');
+        }
+
+        $(document).on('click', '.dynamic-variant', function () {
+            var id = $(this).data('id');
+            var variant = localVariants.find(v => v.id == id);
+            if (!variant) return;
+
+            $('#txtVariantId').val(variant.id);
+            $('#txtVariantSku').val(variant.sku || '');
+            $('#ddlVariantColor').val(variant.maMau);
+            $('#ddlVariantCapacity').val(variant.maDungLuong);
+            $('#txtVariantPrice').val(variant.price);
+            $('#txtVariantStock').val(variant.stock);
+
+            $('#modalTitle').text('Chỉnh sửa biến thể');
+            $('#btnSaveVariant').text('Lưu chỉnh sửa').removeClass('btn-success').addClass('btn-primary');
+            $('#btnDeleteVariant').show();
+            $('#variantModal').modal('show');
+        });
+
+        function saveVariant() {
+            var id = $('#txtVariantId').val();
+            var sku = $('#txtVariantSku').val().trim().toUpperCase();
+            var maMau = $('#ddlVariantColor').val();
+            var tenMau = $('#ddlVariantColor option:selected').text();
+            var maDungLuong = $('#ddlVariantCapacity').val();
+            var tenDungLuong = $('#ddlVariantCapacity option:selected').text();
+            var price = $('#txtVariantPrice').val();
+            var stock = $('#txtVariantStock').val();
+
+            if (!sku || !maMau || !maDungLuong || !price || !stock) {
+                alert('Vui lòng chọn đầy đủ thông tin bắt buộc (*)!');
+                return;
+            }
+
+            if (id) {
+                var variant = localVariants.find(v => v.id == id);
+                if (variant) {
+                    variant.sku = sku;
+                    variant.maMau = maMau;
+                    variant.tenMau = tenMau;
+                    variant.maDungLuong = maDungLuong;
+                    variant.tenDungLuong = tenDungLuong;
+                    variant.price = price;
+                    variant.stock = stock;
+                }
+            } else {
+                localVariants.push({
+                    id: 'VT_' + new Date().getTime(),
+                    sku: sku,
+                    maMau: maMau,
+                    tenMau: tenMau,
+                    maDungLuong: maDungLuong,
+                    tenDungLuong: tenDungLuong,
+                    price: price,
+                    stock: stock
+                });
+            }
+            renderVariantGrid();
+            $('#variantModal').modal('hide');
+        }
+
+        function confirmDeleteVariant() {
+            var id = $('#txtVariantId').val();
+            var tenMau = $('#ddlVariantColor option:selected').text();
+            var tenDungLuong = $('#ddlVariantCapacity option:selected').text();
+
+            if (confirm(`Bạn có chắc muốn xóa biến thể "${tenMau} - ${tenDungLuong}" không?`)) {
+                localVariants = localVariants.filter(v => v.id != id);
+                renderVariantGrid();
+                $('#variantModal').modal('hide');
+            }
+        }
+
+        function renderVariantGrid() {
+            $('.dynamic-variant').parent().remove();
+            $('#hiddenInputsContainer').remove();
+            var gridHtml = '';
+            var hiddenInputsHtml = '<div id="hiddenInputsContainer">';
+
+            localVariants.forEach(function (v) {
+                gridHtml += `
+                    <div class="col mb-3">
+                        <div class="card h-100 border text-center variant-card item-active p-3 dynamic-variant"
+                             style="border-radius: 12px; cursor: pointer; transition: 0.2s;" data-id="${v.id}">
+                             <div class="badge badge-light border text-muted small mb-1" style="font-size: 10px;">
+                                <i class="fas fa-barcode mr-1"></i>${v.sku}
+                            </div>
+                            <div class="font-weight-bold text-dark text-truncate mb-1" title="${v.tenMau} - ${v.tenDungLuong}">
+                                ${v.tenMau} - ${v.tenDungLuong}
+                            </div>
+                            <div class="text-danger small font-weight-bold mb-1">${paramToPriceStr(v.price)} đ</div>
+                            <div class="text-muted small">Kho: <span class="text-dark font-weight-bold">${v.stock}</span></div>
+                        </div>
+                    </div>`;
+
+                hiddenInputsHtml += `
+                    <input type="hidden" name="sku" value="${v.sku}" />
+                    <input type="hidden" name="maMau" value="${v.maMau}" />
+                    <input type="hidden" name="maDungLuong" value="${v.maDungLuong}" />
+                    <input type="hidden" name="giaGoc" value="${v.price}" />
+                    <input type="hidden" name="slKho" value="${v.stock}" />`;
+            });
+
+            hiddenInputsHtml += '</div>';
+            $('.item-add').parent().before(gridHtml);
+            $('#editProductForm').append(hiddenInputsHtml);
+        }
+
+        function paramToPriceStr(price) {
+            var val = parseInt(price);
+            return isNaN(val) ? "0" : val.toLocaleString('vi-VN');
+        }
+
+        function onSpecDropdownChange(selectElement) {
+            var selectedValue = $(selectElement).val();
+            if (selectedValue === "CUSTOM_SPEC") {
+                $('#divCustomSpecInput').slideDown(200);
+                $('#txtCustomSpecName').val('').focus();
+            } else {
+                $('#divCustomSpecInput').slideUp(150);
+            }
+        }
+
+        function openAddSpecRowModal() {
+            $('#divCustomSpecInput').hide();
+            $('#txtCustomSpecName').val('');
+            $('#txtModalSpecValue').val('');
+
+            var existingNames = [];
+            $('.spec-row').each(function() {
+                var nameText = $(this).find('td:first').text().trim().replace(' Mới', '');
+                existingNames.push(nameText.toLowerCase());
+            });
+
+            $.ajax({
+                url: '@Url.Action("GetSystemTechnicalSpecs", "SAN_PHAM")',
+                type: 'GET',
+                success: function(data) {
+                    var $ddl = $('#ddlModalSystemSpecs');
+                    $ddl.empty();
+                    $ddl.append('<option value="">-- Chọn thuộc tính kỹ thuật --</option>');
+
+                    if(data && data.length > 0) {
+                        data.forEach(function(item) {
+                            if(!existingNames.includes(item.Text.toLowerCase().trim())) {
+                                $ddl.append(`<option value="${item.Value}">${item.Text}</option>`);
+                            }
+                        });
+                    }
+                    $ddl.append('<option value="CUSTOM_SPEC" style="color: #ffc107; font-weight: bold;">+ Khác (Tự định nghĩa thuộc tính)...</option>');
+                    $('#specRowModal').modal('show');
+                },
+                error: function() {
+                    var fallbackSpecs = [
+                        { Value: 'TS0001', Text: 'Màn hình' },
+                        { Value: 'TS0002', Text: 'Hệ điều hành' },
+                        { Value: 'TS0003', Text: 'Chipset' },
+                        { Value: 'TS0004', Text: 'Pin' },
+                        { Value: 'TS0005', Text: 'Sạc' }
+                    ];
+                    var $ddl = $('#ddlModalSystemSpecs').empty();
+                    $ddl.append('<option value="">-- Chọn thuộc tính kỹ thuật --</option>');
+                    fallbackSpecs.forEach(function(item) {
+                        if(!existingNames.includes(item.Text.toLowerCase().trim())) {
+                            $ddl.append(`<option value="${item.Value}">${item.Text}</option>`);
+                        }
+                    });
+                    $ddl.append('<option value="CUSTOM_SPEC" style="color: #ffc107; font-weight: bold;">+ Khác (Tự định nghĩa thuộc tính)...</option>');
+                    $('#specRowModal').modal('show');
+                }
+            });
+        }
+
+        function addSpecRowFromModal() {
+            var selectedType = $('#ddlModalSystemSpecs').val();
+            var specValue = $('#txtModalSpecValue').val().trim();
+            var specName = "";
+            var maTSKT = "";
+            var isNewBadge = "";
+
+            if (!selectedType) {
+                alert('Vui lòng chọn một thuộc tính kỹ thuật hoặc chọn mục "Khác"!');
+                return;
+            }
+            if (!specValue) {
+                alert('Vui lòng nhập giá trị cấu hình chi tiết!');
+                return;
+            }
+
+            if (selectedType === "CUSTOM_SPEC") {
+                specName = $('#txtCustomSpecName').val().trim();
+                if (!specName) {
+                    alert('Bạn đã chọn tự định nghĩa. Vui lòng nhập tên thuộc tính mới!');
+                    $('#txtCustomSpecName').focus();
+                    return;
+                }
+
+                var duplicateCheck = false;
+                $('.spec-row').each(function() {
+                    if ($(this).find('td:first').text().trim().replace(' Mới', '').toLowerCase() === specName.toLowerCase()) {
+                        duplicateCheck = true;
+                    }
+                });
+                if (duplicateCheck) {
+                    alert('Thuộc tính tự nhập này đã tồn tại trên lưới!');
+                    return;
+                }
+
+                maTSKT = "NEW_CUSTOM_SPEC_" + specName;
+                isNewBadge = ' <span class="badge badge-warning" style="font-size:10px;">Mới</span>';
+            } else {
+                maTSKT = selectedType;
+                specName = $('#ddlModalSystemSpecs option:selected').text();
+            }
+
+            $('#trSpecEmptyPlaceholder').remove();
+
+            var newRowHtml = `
+                <tr class="spec-row">
+                    <td class="py-2 px-3 font-weight-bold text-secondary" style="background-color: #fafafa; border: 1px solid #e9ecef; vertical-align: middle;">
+                        <input type="hidden" name="maTSKT" value="${maTSKT}" />
+                        ${specName}${isNewBadge}
+                    </td>
+                    <td class="p-1" style="border: 1px solid #e9ecef; vertical-align: middle;">
+                        <textarea name="noiDungTSKT" class="form-control border-0 bg-transparent px-2 py-1 shadow-none" style="resize: none; font-size: 0.875rem; line-height: 1.4; height: 34px;" rows="1">${specValue}</textarea>
+                    </td>
+                    <td class="py-2 px-3 text-center" style="border: 1px solid #e9ecef; vertical-align: middle;">
+                        <button type="button" class="btn btn-sm btn-link text-danger p-0 m-0 text-decoration-none" onclick="removeSpecRow(this)">
+                            <i class="fas fa-minus-circle fa-lg"></i> Xóa dòng
+                        </button>
+                    </td>
+                </tr>`;
+
+            $('#tbodySpecList').append(newRowHtml);
+            $('#specRowModal').modal('hide');
+        }
+
+        function removeSpecRow(btn) {
+            $(btn).closest('tr').remove();
+            if ($('#tbodySpecList tr.spec-row').length === 0) {
+                $('#tbodySpecList').append(`
+                    <tr id="trSpecEmptyPlaceholder">
+                        <td colspan="3" class="py-4 text-center text-muted bg-light">Chưa có dữ liệu thông số kỹ thuật. Vui lòng bấm thêm dòng hoặc chọn file import.</td>
+                    </tr>`);
+            }
+        }
+
+        function displaySelectedSpecFile(input) {
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var sizeKB = (file.size / 1024).toFixed(2);
+                $('#lblSpecFileName').text(file.name);
+                $('#lblSpecFileSize').text(sizeKB + ' KB');
+
+                $('#tableSpecEdit').css('opacity', '0.4');
+                $('#specFileDetails').css('display', 'flex');
+            }
+        }
+                // AJAX Thêm Nhanh Màu Sắc
+function ajaxQuickSaveColor() {
+    var tenMau = $('#txtQuickTenMau').val().trim();
+    var maHEX = $('#txtQuickMaHEX').val();
+
+    if (!tenMau) {
+        alert("Vui lòng nhập tên màu sắc!");
+        return;
+    }
+
+    var token = $('input[name="__RequestVerificationToken"]').val();
+
+    $.ajax({
+        url: '@Url.Action("SaveMauSac", "QuanLyMS_DL")',
+        type: 'POST',
+        data: {
+            __RequestVerificationToken: token,
+            maMau: '',
+            tenMau: tenMau,
+            maHEX: maHEX
+        },
+        success: function (res) {
+            if (res.success) {
+                // Tự động append màu mới vừa tạo vào Dropdown màu sắc
+                $('#ddlVariantColor').append(`<option value="${res.data.Ma_Mau}" selected>${res.data.Ten_Mau}</option>`);
+                $('#txtQuickTenMau').val('');
+                $('#modalQuickAddColor').modal('hide');
+            } else {
+                alert(res.message);
+            }
+        },
+        error: function () {
+            alert("Đã xảy ra lỗi khi gửi yêu cầu!");
+        }
+    });
+}
+
+// AJAX Thêm Nhanh Dung Lượng
+        function ajaxQuickSaveCapacity() {
+            var dungLuong = $('#txtQuickDungLuong').val().trim();
+
+            if (!dungLuong) {
+                alert("Vui lòng nhập giá trị dung lượng!");
+                return;
+            }
+
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            $.ajax({
+                url: '@Url.Action("SaveDungLuong", "QuanLyMS_DL")',
+                type: 'POST',
+                data: {
+                    __RequestVerificationToken: token,
+                    maDungLuong: '',
+                    dungLuong: dungLuong
+                },
+                success: function (res) {
+                    if (res.success) {
+                        // Tự động append dung lượng mới vừa tạo vào Dropdown
+                        $('#ddlVariantCapacity').append(`<option value="${res.data.Ma_Dung_Luong}" selected>${res.data.Dung_Luong}</option>`);
+                        $('#txtQuickDungLuong').val('');
+                        $('#modalQuickAddCapacity').modal('hide');
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function () {
+                    alert("Đã xảy ra lỗi khi gửi yêu cầu!");
+                }
+            });
+        }
+        function clearSelectedSpecFile() {
+            $('#fileImportSpecs').val('');
+            $('#specFileDetails').hide();
+            $('#tableSpecEdit').css('opacity', '1');
+        }
+    </script>
+}

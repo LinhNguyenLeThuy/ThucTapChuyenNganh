@@ -1,0 +1,469 @@
+﻿@model TMDT.Models.CT_KHUYEN_MAI
+
+@{
+    ViewBag.Title = "Cập Nhật Chương Trình Khuyến Mãi";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container--open {
+        z-index: 1060 !important;
+    }
+
+    .select2-results__options {
+        max-height: 220px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+</style>
+
+@using (Html.BeginForm("Edit", "CT_KHUYEN_MAI", FormMethod.Post, new { enctype = "multipart/form-data", id = "editPromoForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger p-2 small mb-3", style = "border-radius:8px;" })
+
+    @Html.HiddenFor(model => model.Anh_Banner)
+
+    <!-- HEADER DÍNH (STICKY HEADER) -->
+    <div class="sticky-header d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+        <div class="flex-grow-1 min-w-0">
+            <h4 class="font-weight-bold text-dark m-0 text-truncate">Chỉnh sửa chương trình khuyến mãi</h4>
+            <small class="text-muted">Thay đổi thông tin chiến dịch ưu đãi và danh sách sản phẩm áp dụng.</small>
+        </div>
+        <div class="flex-shrink-0 ml-3">
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3" style="border-radius: 8px;">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại
+            </a>
+            <button type="submit" class="btn btn-primary mx-1 px-4 shadow-sm" style="border-radius: 8px; font-weight: 600;">
+                <i class="fas fa-save mr-1"></i> Lưu lại thay đổi
+            </button>
+        </div>
+    </div>
+
+    <!-- KHỐI 1: CẤU HÌNH THÔNG TIN CHƯƠNG TRÌNH -->
+    <div class="card border-0 shadow-sm mb-5" style="border-radius: 12px; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-edit text-primary me-2"></i>Cấu hình thông tin chương trình
+            </h5>
+        </div>
+
+        <div class="card-body p-4 pt-2">
+            <div class="row">
+                <!-- Cột Upload Banner -->
+                <div class="col-md-4 mb-3 border-right">
+                    <label class="font-weight-bold text-secondary small mb-2 d-block text-center">Hình ảnh Banner chiến dịch</label>
+                    <div id="bannerPreviewContainer" class="d-flex border bg-light mb-3 justify-content-center align-items-center position-relative"
+                         style="height: 180px; border-radius: 12px; border-style: dashed !important; border-width: 2px !important; overflow: hidden;">
+
+                        @if (!string.IsNullOrEmpty(Model.Anh_Banner))
+                        {
+                            <div id="previewPlaceholder" class="text-muted text-center py-4" style="display:none;">
+                                <i class="fas fa-image fa-3x mb-2 text-black-50" style="opacity:0.4"></i>
+                                <p class="small m-0 font-weight-bold">Chưa chọn ảnh banner</p>
+                            </div>
+                            <img id="imgBannerPreview" src="~/Images/@Model.Anh_Banner" class="w-100 h-100" style="object-fit: cover;" alt="Preview Banner" />
+                        }
+                        else
+                        {
+                            <div id="previewPlaceholder" class="text-muted text-center py-4">
+                                <i class="fas fa-image fa-3x mb-2 text-black-50" style="opacity:0.4"></i>
+                                <p class="small m-0 font-weight-bold">Chưa chọn ảnh banner</p>
+                            </div>
+                            <img id="imgBannerPreview" src="#" class="w-100 h-100" style="object-fit: cover; display: none;" alt="Preview Banner" />
+                        }
+                    </div>
+                    <div class="text-center">
+                        <label class="btn btn-sm btn-outline-primary px-3 mb-0" style="border-radius: 8px; cursor: pointer;">
+                            <i class="fas fa-upload mr-1"></i> Thay đổi ảnh banner
+                            <input type="file" name="fileBanner" id="fileBanner" accept="image/*" class="d-none" onchange="previewPromoBanner(this);" />
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cột Thông tin chi tiết -->
+                <div class="col-md-8 mb-3">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Mã chương trình <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-key"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Ma_CTKM, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto; background-color:#e9ecef;", @readonly = "readonly" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ma_CTKM, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-8 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Tên chương trình khuyến mãi <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-gift"></i>
+                                </span>
+                                @Html.EditorFor(model => model.Ten_CTKM, new { htmlAttributes = new { @class = "form-control pl-2", style = "border-radius: 0 8px 8px 0; height: auto;", placeholder = "Ví dụ: Đại tiệc sinh nhật giảm 50%" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ten_CTKM, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Ngày bắt đầu hiệu lực <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input type="datetime-local" name="Ngay_Bat_Dau_CT" class="form-control pl-2" style="border-radius: 0 8px 8px 0; height: auto;" value="@Model.Ngay_Bat_Dau_CT.ToString("yyyy-MM-ddTHH:mm")" required />
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ngay_Bat_Dau_CT, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Ngày kết thúc chiến dịch <span class="text-danger">*</span></label>
+                            <div class="input-group align-items-stretch">
+                                <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                    <i class="fas fa-calendar-check"></i>
+                                </span>
+                                <input type="datetime-local" name="Ngay_Ket_Thuc_CT" class="form-control pl-2" style="border-radius: 0 8px 8px 0; height: auto;" value="@Model.Ngay_Ket_Thuc_CT.ToString("yyyy-MM-ddTHH:mm")" required />
+                            </div>
+                            @Html.ValidationMessageFor(model => model.Ngay_Ket_Thuc_CT, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold text-secondary small mb-1">Nội dung chi tiết chương trình</label>
+                            @Html.TextAreaFor(model => model.Noi_Dung_CT, new { @class = "form-control p-2", style = "border-radius: 8px; resize: vertical;", rows = "2" })
+                            @Html.ValidationMessageFor(model => model.Noi_Dung_CT, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+
+                        <div class="col-md-12 mb-2">
+                            <label class="font-weight-bold text-secondary small mb-1">Điều khoản & Áp dụng</label>
+                            @Html.TextAreaFor(model => model.Dieu_Khoan, new { @class = "form-control p-2", style = "border-radius: 8px; resize: vertical;", rows = "2" })
+                            @Html.ValidationMessageFor(model => model.Dieu_Khoan, "", new { @class = "text-danger small d-block mt-1" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3" style="border-color: #f1f4f8;" />
+
+            <!-- LƯỚI CÁC ĐỐI TƯỢNG ƯU ĐÃI (BIẾN THỂ / COMBO) -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+                <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+                    <h5 class="m-0 font-weight-bold text-dark">
+                        <i class="fas fa-cubes text-primary me-2"></i>Danh sách đối tượng áp dụng ưu đãi
+                    </h5>
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3" id="promoProductGrid">
+
+                        <!-- Ô nút Dấu cộng để mở Modal -->
+                        <div class="col mb-3">
+                            <div class="card h-100 border border-dashed text-center p-3 d-flex flex-column align-items-center justify-content-center promo-product-card item-add-promo"
+                                 style="border-radius: 12px; min-height: 120px; cursor: pointer; border-style: dashed !important; border-width: 2px !important; transition: 0.2s;"
+                                 onclick="openAddPromoProductModal()">
+                                <i class="fas fa-plus-circle text-muted fa-lg mb-2"></i>
+                                <span class="text-muted small font-weight-bold">Thêm đối tượng ưu đãi</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL THÊM / SỬA ĐỐI TƯỢNG ƯU ĐÃI -->
+            <div class="modal fade" id="promoProductModal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content" style="border-radius: 12px; border: none;">
+                        <div class="modal-header border-0 pb-0">
+                            <h5 class="modal-title font-weight-bold text-dark" id="promoModalTitle">Áp dụng đối tượng ưu đãi</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body py-3">
+                            <input type="hidden" id="txtPromoProductIndex" />
+
+                            <div class="form-group mb-3">
+                                <label class="small font-weight-bold text-secondary mb-1">Loại đối tượng <span class="text-danger">*</span></label>
+                                <select class="form-control" id="ddlLoaiDoiTuong" style="border-radius: 8px;" onchange="onLoaiDoiTuongChange()">
+                                    <option value="BIEN_THE">Biến thể sản phẩm</option>
+                                    <option value="COMBO">Gói Combo</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="small font-weight-bold text-secondary mb-1">Chọn đối tượng ưu đãi <span class="text-danger">*</span></label>
+                                <select class="form-control" id="ddlPromoProduct" style="border-radius: 8px;">
+                                    <option value="">-- Chọn đối tượng --</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6 form-group mb-3">
+                                    <label class="small font-weight-bold text-secondary mb-1">Mức giảm giá <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="txtPromoDiscount" placeholder="Ví dụ: 10, 50000" style="border-radius: 8px;" min="0.01" step="0.01">
+                                </div>
+                                <div class="col-6 form-group mb-3">
+                                    <label class="small font-weight-bold text-secondary mb-1">Đơn vị tính <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="ddlPromoUnit" style="border-radius: 8px;">
+                                        <option value="%">Phần trăm (%)</option>
+                                        <option value="Đồng">Đồng (đ)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-0 pt-0 d-flex justify-content-end">
+                            <button type="button" class="btn btn-danger px-3 mr-auto" id="btnDeletePromoProduct" style="border-radius: 8px; display: none;" onclick="confirmDeletePromoProduct()">
+                                <i class="fas fa-trash-alt mr-1"></i> Xóa khỏi chương trình
+                            </button>
+                            <button type="button" class="btn btn-light border px-3" data-dismiss="modal" style="border-radius: 8px;">Đóng</button>
+                            <button type="button" class="btn btn-primary px-4" id="btnSavePromoProduct" style="border-radius: 8px;" onclick="savePromoProduct()">Xác nhận</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+
+<!-- CONTAINER CHỨA DROPDOWN GỐC NẠP TỪ VIEWBAG CHO JQUERY TRUY XUẤT -->
+<div style="display:none;">
+    @Html.DropDownList("Raw_DsBienThe", (SelectList)ViewBag.DsBienThe, new { id = "rawDsBienThe" })
+    @Html.DropDownList("Raw_DsCombo", (SelectList)ViewBag.DsCombo, new { id = "rawDsCombo" })
+</div>
+
+@section scripts {
+    <script>
+        var localPromoProducts = []; // Mảng chứa danh sách tạm thời ở Client
+
+        $(document).ready(function () {
+            // Sửa lỗi cuộn chuột & focus Modal khi dùng Select2
+            if ($.fn.modal && $.fn.modal.Constructor) {
+                $.fn.modal.Constructor.prototype._enforceFocus = function () { };
+            }
+
+            // NẠP DỮ LIỆU ĐÃ CÓ TỪ CSDL VÀO MẢNG JAVASCRIPT
+            @if (Model.CTKM_SAN_PHAM != null && Model.CTKM_SAN_PHAM.Count > 0)
+            {
+                foreach (var item in Model.CTKM_SAN_PHAM)
+                {
+                    string textDisplay = item.Ma_Doi_Tuong;
+                    string loai = string.IsNullOrEmpty(item.Loai_Doi_Tuong) ? "BIEN_THE" : item.Loai_Doi_Tuong;
+
+                    if (loai == "BIEN_THE" && ViewBag.DsBienThe != null)
+                    {
+                        foreach (var opt in (SelectList)ViewBag.DsBienThe)
+                        {
+                            if (opt.Value == item.Ma_Doi_Tuong)
+                            {
+                                textDisplay = opt.Text;
+                                break;
+                            }
+                        }
+                    }
+                    else if (loai == "COMBO" && ViewBag.DsCombo != null)
+                    {
+                        foreach (var opt in (SelectList)ViewBag.DsCombo)
+                        {
+                            if (opt.Value == item.Ma_Doi_Tuong)
+                            {
+                                textDisplay = opt.Text;
+                                break;
+                            }
+                        }
+                    }
+
+                    <text>
+                    localPromoProducts.push({
+                        maDoiTuong: '@item.Ma_Doi_Tuong',
+                        loaiDoiTuong: '@loai',
+                        tenHienThi: '@Html.Raw(HttpUtility.JavaScriptStringEncode(textDisplay))',
+                        mucGiam: parseFloat('@item.Muc_Giam_Gia.ToString(System.Globalization.CultureInfo.InvariantCulture)'),
+                        donVi: '@item.Don_Vi'
+                    });
+                    </text>
+                }
+            }
+
+            // Khởi tạo Select2 cho Dropdown đối tượng trong Modal
+            $('#ddlPromoProduct').select2({
+                theme: 'bootstrap4',
+                placeholder: '-- Chọn đối tượng ưu đãi --',
+                allowClear: true,
+                dropdownParent: $('#promoProductModal')
+            });
+
+            // Render lại lưới dữ liệu
+            renderPromoProductGrid();
+        });
+
+        // Đổi danh sách Dropdown theo Loại đối tượng (Biến thể hoặc Combo)
+        function onLoaiDoiTuongChange() {
+            var loai = $('#ddlLoaiDoiTuong').val();
+            var $ddlTarget = $('#ddlPromoProduct');
+            $ddlTarget.empty().append('<option value="">-- Chọn đối tượng --</option>');
+
+            var $source = (loai === 'BIEN_THE') ? $('#rawDsBienThe option') : $('#rawDsCombo option');
+            $source.each(function () {
+                if ($(this).val()) {
+                    $ddlTarget.append($('<option>', {
+                        value: $(this).val(),
+                        text: $(this).text()
+                    }));
+                }
+            });
+            $ddlTarget.trigger('change');
+        }
+
+        function openAddPromoProductModal() {
+            $('#txtPromoProductIndex').val('');
+            $('#ddlLoaiDoiTuong').val('BIEN_THE').prop('disabled', false);
+            onLoaiDoiTuongChange();
+
+            $('#ddlPromoProduct').val('').trigger('change').prop('disabled', false);
+            $('#txtPromoDiscount').val('');
+            $('#ddlPromoUnit').val('%');
+
+            $('#promoModalTitle').text('Áp dụng đối tượng ưu đãi');
+            $('#btnSavePromoProduct').text('Thêm vào danh sách').removeClass('btn-primary').addClass('btn-success');
+            $('#btnDeletePromoProduct').hide();
+            $('#promoProductModal').modal('show');
+        }
+
+        $(document).on('click', '.dynamic-promo-product', function () {
+            var index = $(this).data('index');
+            var item = localPromoProducts[index];
+            if (!item) return;
+
+            $('#txtPromoProductIndex').val(index);
+            $('#ddlLoaiDoiTuong').val(item.loaiDoiTuong).prop('disabled', true);
+            onLoaiDoiTuongChange();
+
+            $('#ddlPromoProduct').val(item.maDoiTuong).trigger('change').prop('disabled', true);
+            $('#txtPromoDiscount').val(item.mucGiam);
+            $('#ddlPromoUnit').val(item.donVi);
+
+            $('#promoModalTitle').text('Chỉnh sửa mức giảm giá');
+            $('#btnSavePromoProduct').text('Lưu chỉnh sửa').removeClass('btn-success').addClass('btn-primary');
+            $('#btnDeletePromoProduct').show();
+            $('#promoProductModal').modal('show');
+        });
+
+        function savePromoProduct() {
+            var index = $('#txtPromoProductIndex').val();
+            var loaiDoiTuong = $('#ddlLoaiDoiTuong').val();
+            var maDoiTuong = $('#ddlPromoProduct').val();
+            var tenHienThi = $("#ddlPromoProduct option:selected").text();
+            var mucGiam = parseFloat($('#txtPromoDiscount').val());
+            var donVi = $('#ddlPromoUnit').val();
+
+            if (!maDoiTuong || isNaN(mucGiam) || mucGiam <= 0) {
+                alert('Vui lòng chọn đối tượng và nhập mức giảm giá hợp lệ (> 0)!');
+                return;
+            }
+
+            if (donVi === '%' && mucGiam > 100) {
+                alert('Mức giảm giá theo đơn vị phần trăm (%) không được vượt quá 100%!');
+                $('#txtPromoDiscount').focus();
+                return;
+            }
+
+            if (index !== '') {
+                // Trạng thái SỬA: Đặt trực tiếp mức giảm giá mới
+                localPromoProducts[index].mucGiam = mucGiam;
+                localPromoProducts[index].donVi = donVi;
+            } else {
+                // Trạng thái THÊM MỚI: Kiểm tra trùng
+                var isExist = localPromoProducts.some(p => p.maDoiTuong === maDoiTuong && p.loaiDoiTuong === loaiDoiTuong);
+                if (isExist) {
+                    alert('Đối tượng này đã được thêm vào chương trình khuyến mãi trước đó!');
+                    return;
+                }
+
+                localPromoProducts.push({
+                    maDoiTuong: maDoiTuong,
+                    loaiDoiTuong: loaiDoiTuong,
+                    tenHienThi: tenHienThi,
+                    mucGiam: mucGiam,
+                    donVi: donVi
+                });
+            }
+
+            renderPromoProductGrid();
+            $('#promoProductModal').modal('hide');
+        }
+
+        function confirmDeletePromoProduct() {
+            var index = $('#txtPromoProductIndex').val();
+            if (index === '' || index === undefined) return;
+
+            var item = localPromoProducts[index];
+            if (confirm(`Bạn có chắc chắn muốn loại bỏ đối tượng "${item.tenHienThi}" khỏi chiến dịch không?`)) {
+                localPromoProducts.splice(index, 1);
+                renderPromoProductGrid();
+                $('#promoProductModal').modal('hide');
+            }
+        }
+
+        function renderPromoProductGrid() {
+            // Xóa sạch card hiển thị động cũ & container input hidden cũ
+            $('#promoProductGrid .col').has('.dynamic-promo-product').remove();
+            $('#hiddenPromoInputsContainer').remove();
+
+            var gridHtml = '';
+            var hiddenHtml = '<div id="hiddenPromoInputsContainer">';
+
+            localPromoProducts.forEach(function (item, idx) {
+                var displayDiscount = (item.donVi === '%') ? (item.mucGiam + ' %') : (parseFloat(item.mucGiam).toLocaleString('vi-VN') + ' đ');
+                var badgeColor = (item.loaiDoiTuong === 'COMBO') ? 'badge-warning' : 'badge-info';
+                var typeName = (item.loaiDoiTuong === 'COMBO') ? 'COMBO' : 'BIẾN THỂ';
+
+                gridHtml += `
+                    <div class="col mb-3">
+                        <div class="card h-100 border text-center promo-product-card p-3 dynamic-promo-product"
+                             style="border-radius: 12px; cursor: pointer; transition: 0.2s;" data-index="${idx}">
+                           
+                            <div class="font-weight-bold text-dark text-truncate mb-1" title="${item.tenHienThi}">${item.tenHienThi}</div>
+                            <div class="text-success small font-weight-bold mb-1">Giảm: ${displayDiscount}</div>
+                            <div class="text-muted small" style="font-size:11px;">Mã: ${item.maDoiTuong}</div>
+                        </div>
+                    </div>`;
+
+                hiddenHtml += `
+                    <input type="hidden" name="list_CTKM_SP[${idx}].Ma_Doi_Tuong" value="${item.maDoiTuong}" />
+                    <input type="hidden" name="list_CTKM_SP[${idx}].Loai_Doi_Tuong" value="${item.loaiDoiTuong}" />
+                    <input type="hidden" name="list_CTKM_SP[${idx}].Muc_Giam_Gia" value="${item.mucGiam}" />
+                    <input type="hidden" name="list_CTKM_SP[${idx}].Don_Vi" value="${item.donVi}" />`;
+            });
+
+            hiddenHtml += '</div>';
+
+            $('.item-add-promo').parent().before(gridHtml);
+            $('#editPromoForm').append(hiddenHtml);
+        }
+
+        function previewPromoBanner(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imgBannerPreview').attr('src', e.target.result).show();
+                    $('#previewPlaceholder').hide();
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

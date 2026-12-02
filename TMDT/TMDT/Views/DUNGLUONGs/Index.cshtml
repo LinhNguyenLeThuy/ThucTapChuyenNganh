@@ -1,0 +1,186 @@
+﻿@model PagedList.IPagedList < TMDT.Models.DUNGLUONG>
+@using PagedList.Mvc;
+
+@{
+    Layout = Request.IsAjaxRequest() || ViewContext.IsChildAction ? null : "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div id="dlMainArea">
+    <!-- VÙNG CHỨA FORM CREATE/EDIT KHI BẤM -->
+    <div id="dlFormContainer"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h5 class="font-weight-bold text-dark m-0">
+            <i class="fas fa-folder text-primary me-2"></i>Danh sách các dung lượng hiện tại
+        </h5>
+
+        <div class="d-flex align-items-center gap-2">
+            <!-- NÚT MỞ FORM CREATE QUA AJAX -->
+            <button type="button" class="btn btn-outline-primary btn-sm px-3 font-weight-bold" onclick="loadCreateDLForm()" style="border-radius: 8px;">
+                <i class="fas fa-plus mr-1"></i>Thêm dung lượng mới
+            </button>
+
+            <!-- KHỐI TÌM KIẾM AJAX-->
+            <div class="form-inline ml-2">
+                <div class="input-group input-group-sm">
+                    <input type="text" id="txtSearchDL" value="@ViewBag.CurrentSearch" class="form-control" placeholder="Tìm dung lượng..." style="border-radius: 6px 0 0 6px;" onkeypress="if(event.keyCode==13){ submitSearchDL(); return false; }" />
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-primary" onclick="submitSearchDL()" style="border-radius: 0 6px 6px 0;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BẢNG DANH SÁCH HÃNG -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle border mb-2">
+            <thead class="bg-light">
+                <tr>
+                    <th style="width: 80px;">STT</th>
+                    <th>Mã </th>
+                    <th>Dung Lượng</th>
+                    <th class="text-center" style="width: 260px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int stt = (Model.PageNumber - 1) * Model.PageSize + 1; }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td class="font-weight-bold text-secondary">@item.Ma_Dung_Luong</td>
+                        <td class="font-weight-bold text-dark">
+                            <i class="fas fa-copyright text-info mr-1"></i> @item.Dung_Luong
+                        </td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-link btn-xs text-warning font-weight-bold text-decoration-none me-2" onclick="loadEditDLForm('@item.Ma_Dung_Luong')">
+                                <i class="fas fa-edit"></i> Sửa
+                            </button>
+
+                            <!-- FORM XÓA AJAX -->
+                            <button type="button" class="btn btn-link btn-xs text-danger font-weight-bold text-decoration-none" onclick="submitDeleteDL('@item.Ma_Dung_Luong')">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </td>
+                    </tr>
+                    stt++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PHÂN TRANG QUA AJAX -->
+    <div class="d-flex justify-content-between align-items-center mt-2">
+        <div class="small text-muted">
+            Hiển thị trang <b>@(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)</b> / <b>@Model.PageCount</b>
+        </div>
+        <div>
+            @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }),
+                PagedListRenderOptions.EnableUnobtrusiveAjaxReplacing(new AjaxOptions { HttpMethod = "GET", UpdateTargetId = "tab-dungluong" }))
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT ĐIỀU KHIỂN AJAX -->
+<script>
+    // Hàm Tìm Kiếm Qua AJAX
+    function submitSearchDL() {
+        var query = $('#txtSearchDL').val();
+        $.ajax({
+            url: '@Url.Action("Index", "DUNGLUONGs")',
+            type: 'GET',
+            data: { searchString: query },
+            success: function (res) {
+                $('#tab-dungluong').html(res);
+            }
+        });
+    }
+
+    // Load Form Thêm mới vào Tab
+    function loadCreateDLForm() {
+        $.ajax({
+            url: '@Url.Action("Create", "DUNGLUONGs")',
+            type: 'GET',
+            success: function (res) {
+                $('#dlFormContainer').html(res).hide().slideDown(200);
+            }
+        });
+    }
+
+    // Load Form Chỉnh sửa vào Tab
+    function loadEditDLForm(id) {
+        $.ajax({
+            url: '@Url.Action("Edit", "DUNGLUONGs")/' + id,
+            type: 'GET',
+            success: function (res) {
+                $('#dlFormContainer').html(res).hide().slideDown(200);
+            }
+        });
+    }
+
+    // Tải lại bảng danh sách
+    function loadDungLuongList() {
+        $.ajax({
+            url: '@Url.Action("Index", "DUNGLUONGs")',
+            type: 'GET',
+            success: function (res) {
+                $('#tab-dungluong').html(res);
+            }
+        });
+    }
+
+    // Gửi AJAX Form Thêm mới
+    function submitCreateDL() {
+        var form = $('#formCreateDL');
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success) {
+                    loadDungLuongList();
+                } else {
+                    $('#dlFormContainer').html(res);
+                }
+            }
+        });
+    }
+
+    // Gửi AJAX Form Cập nhật
+    function submitEditDL() {
+        var form = $('#formEditDL');
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success) {
+                    loadDungLuongList();
+                } else {
+                    $('#dlFormContainer').html(res);
+                }
+            }
+        });
+    }
+
+    // Xóa qua AJAX để không làm mất Tab
+    function submitDeleteDL(id) {
+        if (!confirm('Bạn có chắc chắn muốn xóa hãng này?')) return;
+
+        var token = $('input[name="__RequestVerificationToken"]').val();
+        $.ajax({
+            url: '@Url.Action("DeleteConfirmed", "DUNGLUONGs")/' + id,
+            type: 'POST',
+            data: {
+                __RequestVerificationToken: token,
+                id: id
+            },
+            success: function (res) {
+                loadDungLuongList();
+            }
+        });
+    }
+</script>

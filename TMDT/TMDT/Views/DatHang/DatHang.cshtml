@@ -1,0 +1,354 @@
+﻿@model TMDT.Models.DatHangViewModel
+
+@{
+    ViewBag.Title = "Xác nhận & Đặt hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .checkout-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .checkout-title {
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .product-summary-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .product-summary-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        object-fit: contain;
+        flex-shrink: 0;
+        padding: 2px;
+        background: #fff;
+    }
+
+    .bank-box {
+        background-color: #f8fafc;
+        border: 1.5px dashed #007bff;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 12px;
+    }
+
+    .btn-place-order {
+        background-color: #cb1c22;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        transition: background-color 0.2s;
+    }
+
+        .btn-place-order:hover {
+            background-color: #a81419;
+            color: #fff;
+        }
+
+    /* ĐỊNH DẠNG KHỐI HIỂN THỊ CÁC BIẾN THỂ TRONG COMBO */
+    .combo-components-summary {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-top: 6px;
+        max-height: 160px;
+        overflow-y: auto;
+    }
+
+        .combo-components-summary::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .combo-components-summary::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .combo-components-summary::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+    .combo-component-line {
+        font-size: 0.8rem;
+        color: #4b5563;
+        padding: 4px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .combo-component-line:not(:last-child) {
+            border-bottom: 1px dashed #e2e8f0;
+        }
+</style>
+
+<div class="container my-4">
+    <h4 class="fw-bold mb-4"><i class="fas fa-shopping-bag text-primary me-2"></i> Xác nhận & Đặt hàng</h4>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 mb-4">
+            @Html.ValidationSummary(false, "", new { @class = "mb-0 mt-1" })
+        </div>
+    }
+
+    @using (Html.BeginForm("PlaceOrder", "DatHang", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="selectedItemsParam" value="@(ViewBag.SelectedItemsParam ?? ViewBag.SelectedIds)" />
+
+        <div class="row">
+            <!-- CỘT TRÁI (col-lg-7): CHI TIẾT SẢN PHẨM & TỔNG TIỀN -->
+            <div class="col-lg-7 mb-4">
+                <div class="checkout-card mb-4">
+                    <div class="checkout-title">
+                        <i class="fas fa-receipt text-primary me-2"></i> Danh sách sản phẩm thanh toán (@Model.SelectedItems.Count)
+                    </div>
+
+                    <!-- DANH SÁCH MÓN HÀNG -->
+                    <div class="cart-summary-items mb-3" style="max-height: 420px; overflow-y: auto;">
+                        @foreach (var item in Model.SelectedItems)
+                        {
+                            <div class="product-summary-item">
+                                <img src="@Url.Content("~/Images/" + item.HinhAnh)" alt="@item.TenSanPham" class="product-summary-img" onerror="this.src='/Images/no-image.jpg'" />
+                                <div class="flex-grow-1">
+                                    <div class="font-weight-bold text-dark small">@item.TenSanPham</div>
+
+                                    @if (item.LoaiDoiTuong == "COMBO")
+                                    {
+                                        <div>
+                                            <span class="badge bg-warning text-dark my-1" style="font-size: 0.72rem;">Gói Combo Tiết Kiệm</span>
+                                        </div>
+
+                                        <!-- HIỂN THỊ CHI TIẾT DANH SÁCH CÁC BIẾN THỂ THÀNH PHẦN TRONG COMBO -->
+                                        if (item.DanhSachThanhPhanCombo != null && item.DanhSachThanhPhanCombo.Any())
+                                        {
+                                            <div class="combo-components-summary">
+
+                                                @foreach (var tp in item.DanhSachThanhPhanCombo)
+                                                {
+                                                    <div class="combo-component-line">
+                                                        <div>
+                                                            <i class="fas fa-check-circle text-success me-1"></i> 
+                                                            <strong class="text-dark">@tp.TenSanPham | @tp.TenBienThe</strong>
+
+                                                        </div>
+                                                        <div class="text-end ms-2">
+                                                            <span class="badge ">x @tp.SoLuong</span>
+                                                            @if (tp.GiaGoc > 0)
+                                                            {
+                                                                <div class="text-muted extra-small" style="font-size: 0.72rem;">Giá gốc: @tp.GiaGoc.ToString("N0")đ</div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (item.MauSac != "None" || item.DungLuong != "None")
+                                        {
+                                            <div class="text-muted extra-small mt-1" style="font-size: 0.8rem;">
+                                                Phân loại: @(item.MauSac == "None" ?"": item.MauSac)  @(item.DungLuong == "None" ?"":  " - " + item.DungLuong)
+                                            </div>
+                                        }
+                                    }
+
+                                    <div class="text-dark font-weight-bold small mt-1">Số lượng: <strong>x @item.SoLuongChon</strong></div>
+                                </div>
+
+                                <div class="text-end">
+                                    <div class="font-weight-bold text-danger">@item.ThanhTien.ToString("N0")đ</div>
+                                    @if (item.GiaGoc > item.GiaBanThucTe)
+                                    {
+                                        <div class="text-muted small" style="font-size: 0.75rem; text-decoration: line-through;">
+                                            @((item.GiaGoc * item.SoLuongChon).ToString("N0"))đ
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- BẢNG TỔNG TIỀN -->
+                    <div class="d-flex justify-content-between mb-2 small text-secondary">
+                        <span>Tổng tiền gốc</span>
+                        <span>@Model.TongTienGoc.ToString("N0")đ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 small text-danger">
+                        <span>Tổng giảm giá khuyến mãi</span>
+                        <span>-@Model.TongKhuyenMai.ToString("N0")đ</span>
+                    </div>
+                    <hr class="my-3" />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-dark">Thành tiền thanh toán</span>
+                        <span class="fs-4 fw-bold text-danger">@Model.TongThanhToan.ToString("N0")đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI (col-lg-5): THÔNG TIN GIAO HÀNG, PTTT & NÚT ĐẶT HÀNG -->
+            <div class="col-lg-5 mb-4">
+
+                <!-- THÔNG TIN NGƯỜI NHẬN -->
+                <div class="checkout-card mb-4">
+                    <div class="checkout-title"><i class="fas fa-user-check text-primary me-2"></i> 1. Thông tin giao hàng</div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label font-weight-bold small text-secondary">Họ và tên người nhận <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.HoTenNhan, new { @class = "form-control rounded-3", placeholder = "Ví dụ: Nguyễn Văn A" })
+                        @Html.ValidationMessageFor(m => m.HoTenNhan, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label font-weight-bold small text-secondary">Số điện thoại <span class="text-danger">*</span></label>
+                        @Html.TextBoxFor(m => m.SDTNhan, new { @class = "form-control rounded-3", placeholder = "Ví dụ: 0912345678" })
+                        @Html.ValidationMessageFor(m => m.SDTNhan, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label font-weight-bold small text-secondary">Địa chỉ nhận hàng <span class="text-danger">*</span></label>
+                        @Html.TextAreaFor(m => m.DiaChiNhan, new { @class = "form-control rounded-3", rows = "2", placeholder = "Số nhà, tên đường, phường/xã, quận/huyện..." })
+                        @Html.ValidationMessageFor(m => m.DiaChiNhan, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="form-label font-weight-bold small text-secondary">Ghi chú đơn hàng (Tùy chọn)</label>
+                        @Html.TextAreaFor(m => m.GhiChu, new { @class = "form-control rounded-3", rows = "2", placeholder = "Ví dụ: Giao giờ hành chính..." })
+                    </div>
+                </div>
+
+                <!-- PHƯƠNG THỨC THANH TOÁN -->
+                <div class="checkout-card mb-4">
+                    <div class="checkout-title"><i class="fas fa-wallet text-primary me-2"></i> 2. Phương thức thanh toán</div>
+
+                    <div class="form-check mb-3">
+                        @Html.RadioButtonFor(m => m.MaPTTT, "PTTT01", new { @class = "form-check-input", id = "payCOD", onchange = "togglePaymentSections()" })
+                        <label class="form-check-label font-weight-bold text-dark cursor-pointer ms-1" for="payCOD">
+                            Thanh toán tiền mặt (COD) <i class="fas fa-money-bill-wave text-success mx-2"></i>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        @Html.RadioButtonFor(m => m.MaPTTT, "PTTT02", new { @class = "form-check-input", id = "payBANK", onchange = "togglePaymentSections()" })
+                        <label class="form-check-label font-weight-bold text-dark cursor-pointer ms-1" for="payBANK">
+                            Chuyển khoản Ngân hàng (QR)<i class="fas fa-university text-primary mx-2"></i>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        @Html.RadioButtonFor(m => m.MaPTTT, "PTTT03", new { @class = "form-check-input", id = "payVNPAY", onchange = "togglePaymentSections()" })
+                        <label class="form-check-label font-weight-bold text-dark cursor-pointer ms-1 d-flex align-items-center" for="payVNPAY">
+                            <span>Thanh toán online qua VNPAY (ATM / VNPAY-QR / Visa) <i class="fas fa-credit-card text-danger mx-2"></i></span>
+                        </label>
+                    </div>
+
+                    <!-- KHỐI CHUYỂN KHOẢN & TẢI BILL -->
+                    <div id="bankInfoSection" class="bank-box" style="display: none;">
+                        <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle text-info me-1"></i> Thông tin chuyển khoản:</h6>
+                        <ul class="list-unstyled mb-3 small text-secondary">
+                            <li>• <strong>Ngân hàng:</strong> MB BANK</li>
+                            <li>• <strong>STK:</strong> <span class="text-primary font-weight-bold">0999999999</span></li>
+                            <li>• <strong>Chủ TK:</strong> PHONE STORE ONLINE</li>
+                            <li>• <strong>Nội dung:</strong> <span class="text-danger font-weight-bold">[SĐT CỦA BẠN] Dat hang</span></li>
+                        </ul>
+
+                        <div class="form-group mb-0">
+                            <label class="form-label font-weight-bold text-danger small">Tải ảnh hóa đơn / Bill chuyển khoản *</label>
+                            <input type="file" name="billImage" id="billImage" class="form-control border p-1 bg-white rounded-3" accept="image/*" onchange="previewBill(this)" />
+                            <div class="mt-2 text-center">
+                                <img id="imgPreview" src="#" alt="Xem trước Bill" style="max-height: 160px; display: none;" class="img-thumbnail rounded-3" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KHỐI THÔNG TIN VNPAY -->
+                    <div id="vnpayInfoSection" class="bank-box" style="display: none; border-color: #cb1c22;">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="fas fa-shield-alt text-danger fa-lg"></i> 
+                            <span class="fw-bold text-dark small"> Cổng thanh toán bảo mật VNPAY</span>
+                        </div>
+                        <p class="text-muted small mb-0" style="font-size: 0.825rem; line-height: 1.4;">
+                            Sau khi bấm <strong>Thanh toán qua VNPAY</strong>, bạn sẽ được chuyển hướng sang cổng thanh toán <strong>VNPAY</strong> để quét mã QR hoặc nhập thông tin thẻ ngân hàng xác thực.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- GÁN THÊM id="btnSubmitOrder" CHO NÚT ĐẶT HÀNG -->
+                <button type="submit" id="btnSubmitOrder" class="btn-place-order shadow">
+                    <i class="fas fa-check-circle me-2"></i> XÁC NHẬN ĐẶT HÀNG
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function togglePaymentSections() {
+            if ($('#payBANK').is(':checked')) {
+                $('#bankInfoSection').slideDown();
+                $('#vnpayInfoSection').slideUp();
+                $('#btnSubmitOrder').html('<i class="fas fa-check-circle me-2"></i> XÁC NHẬN ĐẶT HÀNG');
+            } else if ($('#payVNPAY').is(':checked')) {
+                $('#bankInfoSection').slideUp();
+                $('#vnpayInfoSection').slideDown();
+                $('#btnSubmitOrder').html('<i class="fas fa-credit-card me-2"></i> THANH TOÁN QUA VNPAY');
+            } else {
+                $('#bankInfoSection').slideUp();
+                $('#vnpayInfoSection').slideUp();
+                $('#btnSubmitOrder').html('<i class="fas fa-check-circle me-2"></i> XÁC NHẬN ĐẶT HÀNG');
+            }
+        }
+
+        function previewBill(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imgPreview').attr('src', e.target.result).fadeIn();
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $(document).ready(function () {
+            // Mặc định chọn COD nếu chưa có phương thức nào được checked
+            if (!$('input[name="MaPTTT"]:checked').val()) {
+                $('#payCOD').prop('checked', true);
+            }
+            togglePaymentSections();
+        });
+        $('form').on('submit', function () {
+            var submitBtn = $(this).find('button[type="submit"]');
+            submitBtn.prop('disabled', true);
+            submitBtn.text('Đang chuyển hướng sang cổng thanh toán...');
+        });
+    </script>
+}

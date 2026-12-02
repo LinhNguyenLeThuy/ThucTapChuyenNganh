@@ -1,0 +1,31 @@
+﻿@model TMDT.Models.HANG_SAN_XUAT
+
+<div class="card border-0 shadow-sm p-3 mb-3" style="border-radius: 10px; background-color: #f8fafc;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="font-weight-bold text-primary m-0"><i class="fas fa-plus-circle mr-1"></i> Thêm Hãng Sản Xuất Mới</h6>
+        <button type="button" class="btn btn-sm btn-light border" onclick="loadHangSanXuatList()"><i class="fas fa-times mr-1"></i> Hủy bỏ</button>
+    </div>
+
+    @using (Html.BeginForm("Create", "HANG_SAN_XUAT", FormMethod.Post, new { id = "formCreateHSX" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger small mb-2" })
+
+        <div class="row">
+            <div class="col-md-4 mb-2">
+                <label class="small font-weight-bold text-secondary">Mã Hãng</label>
+                @Html.EditorFor(model => model.Ma_Hang_SX, new { htmlAttributes = new { @class = "form-control form-control-sm", @readonly = "readonly" } })
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="small font-weight-bold text-secondary">Tên Hãng Sản Xuất <span class="text-danger">*</span></label>
+                @Html.EditorFor(model => model.Ten_Hang_SX, new { htmlAttributes = new { @class = "form-control form-control-sm", placeholder = "Nhập tên hãng...", id = "txtTenHangCreate" } })
+                @Html.ValidationMessageFor(model => model.Ten_Hang_SX, "", new { @class = "text-danger small" })
+            </div>
+            <div class="col-md-2 mb-2 d-flex align-items-end">
+                <button type="button" class="btn btn-sm btn-success w-100 font-weight-bold" onclick="submitCreateHSX()">
+                    <i class="fas fa-save mr-1"></i> Lưu lại
+                </button>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,35 @@
+﻿@model TMDT.Models.NHOM_QUYEN
+<div class="modal fade" id="modalNhomQuyen" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title font-weight-bold text-dark" id="titleNhomQuyenModal"><i class="fas fa-user-shield text-info me-2"></i>Thêm Nhóm Quyền Mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="popSharedModeNQ" value="create" />
+                <div class="form-group mb-2">
+                    <div class="form-group mb-2">
+                        <label class="small font-weight-bold mb-1">Mã Nhóm Quyền (Tự động tạo)</label>
+                        <input type="text" id="popSharedMaNQ" name="Ma_Nhom_Quyen" value="@Model.Ma_Nhom_Quyen" class="form-control bg-light font-weight-bold text-dark text-uppercase" readonly="readonly" style="border-radius: 6px;" />
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="small font-weight-bold mb-1">Tên Nhóm Quyền <span class="text-danger">*</span></label>
+                    <input type="text" id="popSharedTenNQ" class="form-control" placeholder="Ví dụ: Ban Kiểm Soát" style="border-radius: 6px;" />
+                </div>
+
+                <div class="form-group mb-0">
+                    <label class="small font-weight-bold mb-1">Mô tả ngắn</label>
+                    <textarea id="popSharedMoTaNQ" class="form-control" rows="2" placeholder="Ghi chú chức năng bộ phận..." style="border-radius: 6px;"></textarea>
+                </div>
+
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light font-weight-bold btn-sm px-3" data-dismiss="modal" style="border-radius: 6px;">Đóng</button>
+                <button type="button" id="btnSharedSaveNhomQuyen" class="btn btn-primary font-weight-bold btn-sm px-3" style="border-radius: 6px; background-color: #007bff;">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+</div>

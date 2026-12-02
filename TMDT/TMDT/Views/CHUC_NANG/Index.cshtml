@@ -1,0 +1,200 @@
+﻿@model PagedList.IPagedList<TMDT.Models.ChucNangViewModal>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Quản Lý Phân Quyền Chức Năng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .pagination-container {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 8px;
+        gap: 4px;
+    }
+
+        .pagination li a, .pagination li span {
+            position: relative;
+            display: block;
+            padding: 8px 14px;
+            color: #4f5d75;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pagination li.active span {
+            color: #fff !important;
+            background-color: #007bff !important;
+            border-color: #007bff !important;
+        }
+
+        .pagination li a:hover {
+            background-color: #f1f3f5;
+            color: #007bff;
+        }
+</style>
+
+<div class="container-fluid" style="padding: 24px 0;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="text-dark font-weight-bold mb-1" style="letter-spacing: 0.5px;">QUẢN LÝ PHÂN QUYỀN CHỨC NĂNG</h4>
+            <p class="text-muted small mb-0">Xem chi tiết các chức năng đang được gán cho những vai trò và menu nào.</p>
+        </div>
+        <div>
+            <a href="@Url.Action("Create", "CHUC_NANG")" class="btn btn-outline-primary shadow-sm font-weight-bold px-3 me-2" style="border-radius: 8px; height: 38px; line-height: 24px;">
+                <i class="fas fa-users-cog mr-1"></i> Thêm mới chức năng
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 16px; overflow: hidden; background: #ffffff;">
+        <div class="card-header bg-white py-3 border-0 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center" style="border-radius: 12px 12px 0 0; gap: 15px;">
+            <h5 class="m-0 font-weight-bold text-dark">
+                <i class="fas fa-folder text-muted me-2"></i> Danh sách chức năng hiện tại
+            </h5>
+
+            @using (Html.BeginForm("Index", "CHUC_NANG", FormMethod.Get, new { @class = "m-0" }))
+            {
+                <div class="input-group" style="max-width: 300px; width: 100%;">
+                    <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                           class="form-control bg-light border-0 small" placeholder="Tìm tên chức năng..."
+                           style="border-radius: 8px 0 0 8px; font-size: 0.9rem; height: 38px;" />
+                    <div class="input-group-append">
+                        <button class="btn btn-primary" type="submit" style="border-radius: 0 8px 8px 0; height: 38px;">
+                            <i class="fas fa-search fa-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" style="font-size: 0.9rem;">
+                    <thead class="bg-light text-uppercase font-weight-bold text-muted small" style="border-bottom: 2px solid #eef2f6;">
+                        <tr>
+                            <th class="py-3 text-center" style="width: 50px;">STT</th>
+                            <th class="py-3" style="width: 25%;">Mã & Tên Chức Năng</th>
+                            <th class="py-3" style="width: 35%;">Nhóm Quyền Sở Hữu</th>
+                            <th class="py-3" style="width: 25%;">Vị Trí Menu Hiển Thị</th>
+                            <th class="py-3 text-center" style="width: 15%;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-shield-alt fa-3x mb-3 text-light"></i>
+                                    <p class="mb-0 font-weight-bold">Chưa có cấu hình chức năng nào trong hệ thống.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            // Đặt biến đếm số thứ tự liên tục dựa theo trang hiện tại của PagedList
+                            int stt = (Model.PageNumber - 1) * Model.PageSize + 1;
+
+                            foreach (var item in Model)
+                            {
+                                <tr class="cn-row" style="border-bottom: 1px solid #f1f4f8; transition: background 0.2s;">
+                                    <td class="py-3 font-weight-bold text-secondary text-center">@stt</td>
+
+                                    <td class="py-3">
+                                        <div class="font-weight-bold text-dark" style="font-size: 0.95rem;">@item.Ten_Chuc_Nang</div>
+                                    </td>
+
+                                    <td class="py-3">
+                                        @if (!item.DanhSachNhomQuyen.Any())
+                                        {
+                                            <span class="badge badge-light text-muted" style="border-radius: 6px; border: 1px dashed #cbd5e1; font-weight: 500;">
+                                                <i class="fas fa-exclamation-circle mr-1"></i> Chưa gán cho nhóm nào
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                    <div class="d-flex flex-wrap" style="gap: 6px;">
+                                        @foreach (var nq in item.DanhSachNhomQuyen)
+                                        {
+                                            <a href="@Url.Action("Edit", "NHOM_QUYEN", new { id = nq.Ma_Nhom_Quyen })"
+                                               class="badge badge-light text-dark font-weight-bold d-inline-flex align-items-center p-2 badge-link"
+                                               style="font-size: 0.78rem; border: 1px solid #dee2e6; text-decoration: none;"
+                                               title="@nq.Mo_Ta (Click để chỉnh sửa nhóm quyền)">
+                                                <i class="fas text-info mr-1"></i> @nq.Ten_Nhom_Quyen
+                                            </a>
+                                        }
+                                    </div>
+                                        }
+                                    </td>
+
+                                    <td class="py-3">
+                                        @if (!item.DanhSachMenu.Any())
+                                        {
+                                            <span class="badge badge-light text-muted p-2" style="border-radius: 6px; border: 1px dashed #cbd5e1; font-weight: 500;">
+                                                <i class="fas fa-eye-slash mr-1"></i> Không thuộc menu nào
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <div class="d-flex flex-wrap" style="gap: 6px;">
+                                                @foreach (var menu in item.DanhSachMenu)
+                                                {
+                                                    <span class="badge p-2 text-dark font-weight-bold d-inline-flex align-items-center"
+                                                          style="font-size: 0.78rem; "
+                                                          title="URL: @menu.Duong_Dan_URL">
+                                                        <i class="fas text-success mr-1.5"></i> @menu.Ten_Menu
+                                                    </span>
+
+                                                }
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td class="py-3 text-center">
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Edit", new { id = item.Ma_Chuc_Nang })" class="btn btn-sm btn-white border text-info" title="Chỉnh sửa cấu hình" style="border-radius: 6px 0 0 6px; width: 38px;">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="@Url.Action("Delete", new { id = item.Ma_Chuc_Nang })" class="btn btn-sm btn-white border text-danger" title="Xóa chức năng" style="border-radius: 0 6px 6px 0; width: 38px;" onclick="return confirm('Xóa chức năng này có thể ảnh hưởng đến quyền truy cập của nhân viên. Xác nhận xóa?');">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                stt++;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination-container">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }))
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Hiệu ứng hover dòng mượt mà
+            $('.cn-row').hover(
+                function () { $(this).css('background-color', '#f8fafc'); },
+                function () { $(this).css('background-color', 'transparent'); }
+            );
+        });
+    </script>
+}

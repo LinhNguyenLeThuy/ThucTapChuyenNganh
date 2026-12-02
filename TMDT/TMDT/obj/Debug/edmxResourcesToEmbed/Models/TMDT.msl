@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="WebTMDTModelStoreContainer" CdmEntityContainer="WebTMDTEntities1">
+    <EntitySetMapping Name="BIEN_THE_SP">
+      <EntityTypeMapping TypeName="WebTMDTModel.BIEN_THE_SP">
+        <MappingFragment StoreEntitySet="BIEN_THE_SP">
+          <ScalarProperty Name="SKU" ColumnName="SKU" />
+          <ScalarProperty Name="Ma_Dung_Luong" ColumnName="Ma_Dung_Luong" />
+          <ScalarProperty Name="Ma_Mau" ColumnName="Ma_Mau" />
+          <ScalarProperty Name="Ma_Bien_The" ColumnName="Ma_Bien_The" />
+          <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+          <ScalarProperty Name="Gia_Goc" ColumnName="Gia_Goc" />
+          <ScalarProperty Name="So_Luong_Kho" ColumnName="So_Luong_Kho" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CT_KHUYEN_MAI">
+      <EntityTypeMapping TypeName="WebTMDTModel.CT_KHUYEN_MAI">
+        <MappingFragment StoreEntitySet="CT_KHUYEN_MAI">
+          <ScalarProperty Name="Ma_CTKM" ColumnName="Ma_CTKM" />
+          <ScalarProperty Name="Ten_CTKM" ColumnName="Ten_CTKM" />
+          <ScalarProperty Name="Noi_Dung_CT" ColumnName="Noi_Dung_CT" />
+          <ScalarProperty Name="Dieu_Khoan" ColumnName="Dieu_Khoan" />
+          <ScalarProperty Name="Anh_Banner" ColumnName="Anh_Banner" />
+          <ScalarProperty Name="Ngay_Bat_Dau_CT" ColumnName="Ngay_Bat_Dau_CT" />
+          <ScalarProperty Name="Ngay_Ket_Thuc_CT" ColumnName="Ngay_Ket_Thuc_CT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHI_TIET_THONG_SO">
+      <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_THONG_SO">
+        <MappingFragment StoreEntitySet="CHI_TIET_THONG_SO">
+          <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+          <ScalarProperty Name="Ma_TSKT" ColumnName="Ma_TSKT" />
+          <ScalarProperty Name="Noi_Dung" ColumnName="Noi_Dung" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHUC_NANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.CHUC_NANG">
+        <MappingFragment StoreEntitySet="CHUC_NANG">
+          <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+          <ScalarProperty Name="Ten_Chuc_Nang" ColumnName="Ten_Chuc_Nang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DANH_MUC">
+      <EntityTypeMapping TypeName="WebTMDTModel.DANH_MUC">
+        <MappingFragment StoreEntitySet="DANH_MUC">
+          <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+          <ScalarProperty Name="Ten_Danh_Muc" ColumnName="Ten_Danh_Muc" />
+          <ScalarProperty Name="Duong_Dan" ColumnName="Duong_Dan" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DON_HANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.DON_HANG">
+        <MappingFragment StoreEntitySet="DON_HANG">
+          <ScalarProperty Name="Trang_Thai_Thanh_Toan" ColumnName="Trang_Thai_Thanh_Toan" />
+          <ScalarProperty Name="Ngay_Thanh_Toan" ColumnName="Ngay_Thanh_Toan" />
+          <ScalarProperty Name="Ma_Ngan_Hang" ColumnName="Ma_Ngan_Hang" />
+          <ScalarProperty Name="Ma_Giao_Dich_VNP" ColumnName="Ma_Giao_Dich_VNP" />
+          <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+          <ScalarProperty Name="Ten_Nguoi_Nhan" ColumnName="Ten_Nguoi_Nhan" />
+          <ScalarProperty Name="SDT_Nhan" ColumnName="SDT_Nhan" />
+          <ScalarProperty Name="Dia_Chi_Giao" ColumnName="Dia_Chi_Giao" />
+          <ScalarProperty Name="Anh_Bill_CK" ColumnName="Anh_Bill_CK" />
+          <ScalarProperty Name="Ngay_Dat" ColumnName="Ngay_Dat" />
+          <ScalarProperty Name="Ghi_Chu" ColumnName="Ghi_Chu" />
+          <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+          <ScalarProperty Name="Ma_PTTT" ColumnName="Ma_PTTT" />
+          <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HANG_SAN_XUAT">
+      <EntityTypeMapping TypeName="WebTMDTModel.HANG_SAN_XUAT">
+        <MappingFragment StoreEntitySet="HANG_SAN_XUAT">
+          <ScalarProperty Name="Ma_Hang_SX" ColumnName="Ma_Hang_SX" />
+          <ScalarProperty Name="Ten_Hang_SX" ColumnName="Ten_Hang_SX" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HINH_ANH">
+      <EntityTypeMapping TypeName="WebTMDTModel.HINH_ANH">
+        <MappingFragment StoreEntitySet="HINH_ANH">
+          <ScalarProperty Name="Ma_Hinh_Anh" ColumnName="Ma_Hinh_Anh" />
+          <ScalarProperty Name="Duong_Dan_HA" ColumnName="Duong_Dan_HA" />
+          <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KHACH_HANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.KHACH_HANG">
+        <MappingFragment StoreEntitySet="KHACH_HANG">
+          <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+          <ScalarProperty Name="Ho_Va_Ten" ColumnName="Ho_Va_Ten" />
+          <ScalarProperty Name="So_Dien_Thoai" ColumnName="So_Dien_Thoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Dia_Chi" ColumnName="Dia_Chi" />
+          <ScalarProperty Name="Mat_Khau" ColumnName="Mat_Khau" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LICH_SU_DON_HANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.LICH_SU_DON_HANG">
+        <MappingFragment StoreEntitySet="LICH_SU_DON_HANG">
+          <ScalarProperty Name="Ma_LSDH" ColumnName="Ma_LSDH" />
+          <ScalarProperty Name="Ghi_Chu" ColumnName="Ghi_Chu" />
+          <ScalarProperty Name="Thoi_Gian" ColumnName="Thoi_Gian" />
+          <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+          <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+          <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MENU">
+      <EntityTypeMapping TypeName="WebTMDTModel.MENU">
+        <MappingFragment StoreEntitySet="MENU">
+          <ScalarProperty Name="Ma_Menu" ColumnName="Ma_Menu" />
+          <ScalarProperty Name="Ten_Menu" ColumnName="Ten_Menu" />
+          <ScalarProperty Name="Duong_Dan_URL" ColumnName="Duong_Dan_URL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NHOM_QUYEN">
+      <EntityTypeMapping TypeName="WebTMDTModel.NHOM_QUYEN">
+        <MappingFragment StoreEntitySet="NHOM_QUYEN">
+          <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+          <ScalarProperty Name="Ten_Nhom_Quyen" ColumnName="Ten_Nhom_Quyen" />
+          <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PHUONG_THUC_TT">
+      <EntityTypeMapping TypeName="WebTMDTModel.PHUONG_THUC_TT">
+        <MappingFragment StoreEntitySet="PHUONG_THUC_TT">
+          <ScalarProperty Name="Ma_PTTT" ColumnName="Ma_PTTT" />
+          <ScalarProperty Name="Ten_PTTT" ColumnName="Ten_PTTT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="QUAN_TRI">
+      <EntityTypeMapping TypeName="WebTMDTModel.QUAN_TRI">
+        <MappingFragment StoreEntitySet="QUAN_TRI">
+          <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+          <ScalarProperty Name="Ho_Va_Ten" ColumnName="Ho_Va_Ten" />
+          <ScalarProperty Name="So_Dien_Thoai" ColumnName="So_Dien_Thoai" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Dia_Chi" ColumnName="Dia_Chi" />
+          <ScalarProperty Name="Mat_Khau" ColumnName="Mat_Khau" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SAN_PHAM">
+      <EntityTypeMapping TypeName="WebTMDTModel.SAN_PHAM">
+        <MappingFragment StoreEntitySet="SAN_PHAM">
+          <ScalarProperty Name="Ma_San_Pham" ColumnName="Ma_San_Pham" />
+          <ScalarProperty Name="Ten_San_Pham" ColumnName="Ten_San_Pham" />
+          <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+          <ScalarProperty Name="Ma_Hang_SX" ColumnName="Ma_Hang_SX" />
+          <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="WebTMDTModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="THONG_SO_KY_THUAT">
+      <EntityTypeMapping TypeName="WebTMDTModel.THONG_SO_KY_THUAT">
+        <MappingFragment StoreEntitySet="THONG_SO_KY_THUAT">
+          <ScalarProperty Name="Ma_TSKT" ColumnName="Ma_TSKT" />
+          <ScalarProperty Name="Ten_TSKT" ColumnName="Ten_TSKT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TRANG_THAI_DH">
+      <EntityTypeMapping TypeName="WebTMDTModel.TRANG_THAI_DH">
+        <MappingFragment StoreEntitySet="TRANG_THAI_DH">
+          <ScalarProperty Name="Ma_TTDH" ColumnName="Ma_TTDH" />
+          <ScalarProperty Name="Ten_TTDH" ColumnName="Ten_TTDH" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="MENU_CHUC_NANG" TypeName="WebTMDTModel.MENU_CHUC_NANG" StoreEntitySet="MENU_CHUC_NANG">
+      <EndProperty Name="CHUC_NANG">
+        <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+      </EndProperty>
+      <EndProperty Name="MENU">
+        <ScalarProperty Name="Ma_Menu" ColumnName="Ma_Menu" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="NHOM_QUYEN_CHUC_NANG" TypeName="WebTMDTModel.NHOM_QUYEN_CHUC_NANG" StoreEntitySet="NHOM_QUYEN_CHUC_NANG">
+      <EndProperty Name="CHUC_NANG">
+        <ScalarProperty Name="Ma_Chuc_Nang" ColumnName="Ma_Chuc_Nang" />
+      </EndProperty>
+      <EndProperty Name="NHOM_QUYEN">
+        <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="QUAN_TRI_NHOM_QUYEN" TypeName="WebTMDTModel.QUAN_TRI_NHOM_QUYEN" StoreEntitySet="QUAN_TRI_NHOM_QUYEN">
+      <EndProperty Name="NHOM_QUYEN">
+        <ScalarProperty Name="Ma_Nhom_Quyen" ColumnName="Ma_Nhom_Quyen" />
+      </EndProperty>
+      <EndProperty Name="QUAN_TRI">
+        <ScalarProperty Name="Ma_Quan_Tri" ColumnName="Ma_Quan_Tri" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="WebTMDTModel.Store.sp_alterdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="WebTMDTModel.Store.sp_creatediagram" />
+    <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="WebTMDTModel.Store.sp_dropdiagram" />
+    <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="WebTMDTModel.Store.sp_helpdiagramdefinition">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="WebTMDTModel.sp_helpdiagramdefinition_Result">
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="WebTMDTModel.Store.sp_helpdiagrams">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="WebTMDTModel.sp_helpdiagrams_Result">
+          <ScalarProperty Name="Database" ColumnName="Database" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="Owner" ColumnName="Owner" />
+          <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="WebTMDTModel.Store.sp_renamediagram" />
+    <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="WebTMDTModel.Store.sp_upgraddiagrams" />
+    <EntitySetMapping Name="C__MigrationHistory">
+      <EntityTypeMapping TypeName="WebTMDTModel.C__MigrationHistory">
+        <MappingFragment StoreEntitySet="__MigrationHistory">
+          <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="ContextKey" ColumnName="ContextKey" />
+          <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetRoles">
+      <EntityTypeMapping TypeName="WebTMDTModel.AspNetRoles">
+        <MappingFragment StoreEntitySet="AspNetRoles">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUserClaims">
+      <EntityTypeMapping TypeName="WebTMDTModel.AspNetUserClaims">
+        <MappingFragment StoreEntitySet="AspNetUserClaims">
+          <ScalarProperty Name="ClaimValue" ColumnName="ClaimValue" />
+          <ScalarProperty Name="ClaimType" ColumnName="ClaimType" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUserLogins">
+      <EntityTypeMapping TypeName="WebTMDTModel.AspNetUserLogins">
+        <MappingFragment StoreEntitySet="AspNetUserLogins">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ProviderKey" ColumnName="ProviderKey" />
+          <ScalarProperty Name="LoginProvider" ColumnName="LoginProvider" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUsers">
+      <EntityTypeMapping TypeName="WebTMDTModel.AspNetUsers">
+        <MappingFragment StoreEntitySet="AspNetUsers">
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="AccessFailedCount" ColumnName="AccessFailedCount" />
+          <ScalarProperty Name="LockoutEnabled" ColumnName="LockoutEnabled" />
+          <ScalarProperty Name="LockoutEndDateUtc" ColumnName="LockoutEndDateUtc" />
+          <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+          <ScalarProperty Name="PhoneNumberConfirmed" ColumnName="PhoneNumberConfirmed" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="EmailConfirmed" ColumnName="EmailConfirmed" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="AspNetUserRoles" TypeName="WebTMDTModel.AspNetUserRoles" StoreEntitySet="AspNetUserRoles">
+      <EndProperty Name="AspNetUsers">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+      <EndProperty Name="AspNetRoles">
+        <ScalarProperty Name="Id" ColumnName="RoleId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <EntitySetMapping Name="DUNGLUONG">
+      <EntityTypeMapping TypeName="WebTMDTModel.DUNGLUONG">
+        <MappingFragment StoreEntitySet="DUNGLUONG">
+          <ScalarProperty Name="Dung_Luong" ColumnName="Dung_Luong" />
+          <ScalarProperty Name="Ma_Dung_Luong" ColumnName="Ma_Dung_Luong" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MAU_SAC">
+      <EntityTypeMapping TypeName="WebTMDTModel.MAU_SAC">
+        <MappingFragment StoreEntitySet="MAU_SAC">
+          <ScalarProperty Name="Ma_HEX" ColumnName="Ma_HEX" />
+          <ScalarProperty Name="Ten_Mau" ColumnName="Ten_Mau" />
+          <ScalarProperty Name="Ma_Mau" ColumnName="Ma_Mau" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="COMBO">
+      <EntityTypeMapping TypeName="WebTMDTModel.COMBO">
+        <MappingFragment StoreEntitySet="COMBO">
+          <ScalarProperty Name="Ma_Danh_Muc" ColumnName="Ma_Danh_Muc" />
+          <ScalarProperty Name="Gia_Ban" ColumnName="Gia_Ban" />
+          <ScalarProperty Name="Hinh_Anh" ColumnName="Hinh_Anh" />
+          <ScalarProperty Name="Mo_Ta" ColumnName="Mo_Ta" />
+          <ScalarProperty Name="Ten_Com_Bo" ColumnName="Ten_Com_Bo" />
+          <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHI_TIET_COMBO">
+      <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_COMBO">
+        <MappingFragment StoreEntitySet="CHI_TIET_COMBO">
+          <ScalarProperty Name="So_Luong" ColumnName="So_Luong" />
+          <ScalarProperty Name="Ma_Bien_The" ColumnName="Ma_Bien_The" />
+          <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHI_TIET_COMBO_DONHANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_COMBO_DONHANG">
+        <MappingFragment StoreEntitySet="CHI_TIET_COMBO_DONHANG">
+          <ScalarProperty Name="So_Luong_Trong_Combo" ColumnName="So_Luong_Trong_Combo" />
+          <ScalarProperty Name="Ten_Bien_The_Goc" ColumnName="Ten_Bien_The_Goc" />
+          <ScalarProperty Name="Ten_San_Pham_Goc" ColumnName="Ten_San_Pham_Goc" />
+          <ScalarProperty Name="Ma_Bien_The_Goc" ColumnName="Ma_Bien_The_Goc" />
+          <ScalarProperty Name="Ma_Com_Bo" ColumnName="Ma_Com_Bo" />
+          <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CTKM_SAN_PHAM">
+      <EntityTypeMapping TypeName="WebTMDTModel.CTKM_SAN_PHAM">
+        <MappingFragment StoreEntitySet="CTKM_SAN_PHAM">
+          <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+          <ScalarProperty Name="Don_Vi" ColumnName="Don_Vi" />
+          <ScalarProperty Name="Muc_Giam_Gia" ColumnName="Muc_Giam_Gia" />
+          <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+          <ScalarProperty Name="Ma_CTKM" ColumnName="Ma_CTKM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHI_TIET_DON_HANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.CHI_TIET_DON_HANG">
+        <MappingFragment StoreEntitySet="CHI_TIET_DON_HANG">
+          <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+          <ScalarProperty Name="Gia_Mua" ColumnName="Gia_Mua" />
+          <ScalarProperty Name="So_Luong_Mua" ColumnName="So_Luong_Mua" />
+          <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+          <ScalarProperty Name="Ma_Don_Hang" ColumnName="Ma_Don_Hang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GIO_HANG">
+      <EntityTypeMapping TypeName="WebTMDTModel.GIO_HANG">
+        <MappingFragment StoreEntitySet="GIO_HANG">
+          <ScalarProperty Name="Loai_Doi_Tuong" ColumnName="Loai_Doi_Tuong" />
+          <ScalarProperty Name="So_Luong_Chon" ColumnName="So_Luong_Chon" />
+          <ScalarProperty Name="Ma_Doi_Tuong" ColumnName="Ma_Doi_Tuong" />
+          <ScalarProperty Name="Ma_Khach_Hang" ColumnName="Ma_Khach_Hang" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="sp_AutoCancelExpiredVNPayOrders" FunctionName="WebTMDTModel.Store.sp_AutoCancelExpiredVNPayOrders" />
+  </EntityContainerMapping>
+</Mapping>

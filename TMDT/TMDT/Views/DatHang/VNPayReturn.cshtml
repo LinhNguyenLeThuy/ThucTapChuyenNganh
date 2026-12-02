@@ -1,0 +1,48 @@
+﻿@model TMDT.Models.DON_HANG
+@{
+    ViewBag.Title = "Kết quả thanh toán VNPay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm border-0 mx-auto" style="max-width: 550px; border-radius: 16px;">
+        <div class="card-body p-4 text-center">
+            @if (ViewBag.Success == true)
+            {
+                <div class="text-success mb-3">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <h4 class="fw-bold text-success">Thanh Toán Thành Công!</h4>
+                <p class="text-muted small">Cảm ơn bạn đã mua hàng. Đơn hàng của bạn đã được thanh toán và chuyển sang trạng thái chờ giao hàng.</p>
+
+                if (Model != null)
+                {
+                    <div class="bg-light p-3 rounded-3 text-start small mb-3">
+                        <div><strong>Mã đơn hàng:</strong> @Model.Ma_Don_Hang</div>
+                        <div><strong>Người nhận:</strong> @Model.Ten_Nguoi_Nhan - @Model.SDT_Nhan</div>
+                        <div><strong>Địa chỉ:</strong> @Model.Dia_Chi_Giao</div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-danger mb-3">
+                    <i class="fas fa-times-circle fa-4x"></i>
+                </div>
+                <h4 class="fw-bold text-danger">Thanh Toán Thất Bại</h4>
+                <p class="text-muted small">@(ViewBag.Message ?? "Giao dịch không thành công.")</p>
+            }
+
+            <hr />
+
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary px-4 mx-2" style="border-radius: 8px;">
+                    Về trang chủ
+                </a>
+                <a href="@Url.Action("TrackOrder", "Home", new { sdt = Model?.SDT_Nhan })" class="btn btn-primary px-4" style="border-radius: 8px;">
+                    Tra cứu đơn hàng
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

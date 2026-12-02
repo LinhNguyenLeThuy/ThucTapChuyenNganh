@@ -1,0 +1,147 @@
+﻿@using System.Linq
+@model IEnumerable<TMDT.Models.DON_HANG>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="p-1"
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="font-weight-bold text-dark mb-0">
+            Bảng điều khiển
+        </h3>
+
+        <button class="btn btn-success btn-sm px-3 shadow-sm">
+            <i class="fas fa-download mr-1"></i>
+            Xuất báo cáo nhanh
+        </button>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; background: #ffffff; border-left: 4px solid #2ecc71 !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted text-uppercase font-weight-bold small mb-1">Doanh thu chốt</div>
+                            <h4 class="font-weight-bold text-dark m-0">@string.Format("{0:N0}", ViewBag.TongDoanhThu) đ</h4>
+                        </div>
+                        <div class="bg-light p-3 text-success" style="border-radius: 10px;">
+                            <i class="fas fa-wallet fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; background: #ffffff; border-left: 4px solid #3498db !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted text-uppercase font-weight-bold small mb-1">Tổng đơn hàng</div>
+                            <h4 class="font-weight-bold text-dark m-0">@ViewBag.TongDonHang đơn</h4>
+                        </div>
+                        <div class="bg-light p-3 text-primary" style="border-radius: 10px;">
+                            <i class="fas fa-shopping-bag fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; background: #ffffff; border-left: 4px solid #f1c40f !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted text-uppercase font-weight-bold small mb-1">Sản phẩm kho</div>
+                            <h4 class="font-weight-bold text-dark m-0">@ViewBag.TongSanPham mã</h4>
+                        </div>
+                        <div class="bg-light p-3 text-warning" style="border-radius: 10px;">
+                            <i class="fas fa-boxes fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; background: #ffffff; border-left: 4px solid #e74c3c !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted text-uppercase font-weight-bold small mb-1">Khách đăng ký</div>
+                            <h4 class="font-weight-bold text-dark m-0">@ViewBag.TongKhachHang user</h4>
+                        </div>
+                        <div class="bg-light p-3 text-danger" style="border-radius: 10px;">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+        <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center" style="border-radius: 12px 12px 0 0;">
+            <h5 class="m-0 font-weight-bold text-dark"><i class="fas fa-list-alt text-muted me-2"></i>Danh sách các đơn hàng</h5>
+            <a href="@Url.Action("Index", "DON_HANG")" class="btn btn-sm btn-link text-success p-0 font-weight-bold text-decoration-none">Xem tất cả đơn &rarr;</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle m-0 text-center">
+                    <thead class="bg-light text-muted font-weight-bold" style="font-size: 0.85rem;">
+                        <tr>
+                            <th class="py-3">Mã Đơn</th>
+                            <th class="py-3 text-left">Người Nhận</th>
+                            <th class="py-3">Số Điện Thoại</th>
+                            <th class="py-3">Ngày Đặt</th>
+                            <th class="py-3">Trạng Thái</th>
+                            <th class="py-3">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size: 0.9rem; color: #444;">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="py-3 font-weight-bold text-primary">@item.Ma_Don_Hang</td>
+                                    <td class="py-3 text-left">@item.Ten_Nguoi_Nhan</td>
+                                    <td class="py-3">@item.SDT_Nhan</td>
+                                    <td class="py-3">@item.Ngay_Dat.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="py-3">
+                                        @{
+                                            var dictTT = ViewBag.DanhMucTrangThai as Dictionary<string, string>;
+                                            string tenTrangThai = (dictTT != null && dictTT.ContainsKey(item.Ma_TTDH)) ? dictTT[item.Ma_TTDH] : "";
+
+                                            string badgeClass = "badge-secondary";
+                                            if (item.Ma_TTDH == "TTDH01") { badgeClass = "badge-warning"; }
+                                            else if (item.Ma_TTDH == "TTDH03") { badgeClass = "badge-info"; }
+                                            else if (item.Ma_TTDH == "TTDH04") { badgeClass = "badge-success"; }
+                                        }
+
+                                        <span class="badge @badgeClass px-3 py-2 text-danger" style="border-radius: 30px;">
+                                            @tenTrangThai
+                                        </span>
+                                    </td>
+                                    <td class="py-3">
+                                        <a href="@Url.Action("Details", "DON_HANG", new { id = item.Ma_Don_Hang })" class="btn btn-sm btn-light border" style="border-radius: 6px;">
+                                            <i class="fas fa-eye text-muted"></i> Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="py-4 text-muted">Hiện tại chưa có dữ liệu đơn hàng nào.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+

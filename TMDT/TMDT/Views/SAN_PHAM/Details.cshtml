@@ -1,0 +1,216 @@
+﻿@model TMDT.Models.SAN_PHAM
+
+@{
+    ViewBag.Title = "Chi Tiết Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+    <div class="flex-grow-1 min-w-0">
+        <h4 class="font-weight-bold text-dark m-0 text-truncate">Chi tiết sản phẩm</h4>
+        <small class="text-muted">Xem thông tin chi tiết, hình ảnh slide và các biến thể cấu hình.</small>
+    </div>
+    <div class="flex-shrink-0 ml-3">
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left mr-1"></i> Quay lại danh sách
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-info-circle text-success me-2"></i>Thông tin sản phẩm
+        </h5>
+    </div>
+
+    <div class="card-body p-4 pt-2">
+        <div class="row">
+            <div class="col-md-4 mb-3 border-right">
+                <label class="font-weight-bold text-secondary small mb-2 d-block text-center">Slide hình ảnh sản phẩm</label>
+
+                @if (Model.HINH_ANH != null && Model.HINH_ANH.Any())
+                {
+                    <div id="productImageSlider" class="carousel slide border bg-light position-relative" data-ride="carousel" style="border-radius: 12px; overflow: hidden; min-height: 220px; height: 220px;">
+                        <div class="carousel-inner h-100">
+                            @{ int index = 0; }
+                            @foreach (var img in Model.HINH_ANH.OrderBy(x => x.Ma_Hinh_Anh))
+                            {
+                                <div class="carousel-item h-100 @(index == 0 ? "active" : "")">
+                                    <img src="~/Images/@img.Duong_Dan_HA" class="d-block w-100 h-100" style="object-fit: contain;" alt="Product Image">
+                                    <span class="position-absolute badge badge-dark px-2 py-1 small" style="bottom: 10px; right: 10px; font-size: 11px; opacity: 0.8;">
+                                        @(index + 1) / @Model.HINH_ANH.Count
+                                    </span>
+                                </div>
+                                index++;
+                            }
+                        </div>
+                        <a class="carousel-control-prev" href="#productImageSlider" role="button" data-slide="prev">
+                            <span class="carousel-control-prev-icon bg-dark p-3" style="border-radius: 50%; background-size: 50% 50%;" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="carousel-control-next" href="#productImageSlider" role="button" data-slide="next">
+                            <span class="carousel-control-next-icon bg-dark p-3" style="border-radius: 50%; background-size: 50% 50%;" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="border d-flex flex-column align-items-center justify-content-center bg-light text-muted" style="height: 220px; border-radius: 12px; border-style: dashed !important; border-width: 2px !important;">
+                        <i class="fas fa-images fa-3x mb-2 text-black-50"></i>
+                        <p class="small m-0 font-weight-bold">Không có hình ảnh</p>
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8 mb-3">
+                <div class="row">
+                    
+
+                    <div class="col-md-12 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Tên sản phẩm</label>
+                        <div class="form-control-plaintext pl-2 border-bottom font-weight-bold text-dark bg-light" style="border-radius: 6px;">
+                            @Model.Ten_San_Pham
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Hãng sản xuất</label>
+                        <div class="form-control-plaintext pl-2 border-bottom text-dark bg-light" style="border-radius: 6px;">
+                            @(Model.HANG_SAN_XUAT != null ? Model.HANG_SAN_XUAT.Ten_Hang_SX : "Chưa cấu hình")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Danh mục sản phẩm</label>
+                        <div class="form-control-plaintext pl-2 border-bottom text-dark bg-light" style="border-radius: 6px;">
+                            @(Model.DANH_MUC != null ? Model.DANH_MUC.Ten_Danh_Muc : "Chưa cấu hình")
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Mô tả sản phẩm</label>
+                        <div class="p-2 border bg-light text-secondary small style-scroll" style="border-radius: 8px; min-height: 80px; max-height: 120px; overflow-y: auto; white-space: pre-line;">
+                            @(string.IsNullOrWhiteSpace(Model.Mo_Ta) ? "Không có mô tả cho sản phẩm này." : Model.Mo_Ta)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-layer-group text-primary me-2"></i>Biến thể sản phẩm (@(Model.BIEN_THE_SP != null ? Model.BIEN_THE_SP.Count : 0))
+        </h5>
+    </div>
+    <div class="card-body p-4 pt-0">
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+
+            @if (Model.BIEN_THE_SP != null && Model.BIEN_THE_SP.Any())
+            {
+                foreach (var vt in Model.BIEN_THE_SP.OrderBy(x => x.Ma_Bien_The))
+                {
+                    var mau = vt.MAU_SAC.Ten_Mau == "None" ? "" : vt.MAU_SAC.Ten_Mau;
+                    var dl = vt.DUNGLUONG.Dung_Luong == "None" ? "" : vt.DUNGLUONG.Dung_Luong;
+                    var bt = vt.MAU_SAC.Ten_Mau == "None" && vt.DUNGLUONG.Dung_Luong == "None" ? "Sản phẩm gốc" : mau + "-"+ dl;
+                    <div class="col mb-3">
+                        <div class="card h-100 border p-3 style-variant-view" style="border-radius: 12px; background: #fafbfc; transition: 0.2s;">
+                            <div class="font-weight-bold text-dark text-truncate mb-1" title="@bt">@bt</div>
+                            <div class="text-danger small font-weight-bold mb-1">@vt.Gia_Goc đ</div>
+                            <div class="text-muted small">Kho: <span class="text-dark font-weight-bold">@vt.So_Luong_Kho</span></div>
+                            <small class="text-muted text-mini d-block mt-1 border-top pt-1" style="font-size: 10px; border-color: #f1f4f8 !important;">SKU: @vt.SKU</small>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 w-100 text-center py-4 text-muted">
+                    <span class="small font-weight-bold">Sản phẩm này chưa cấu hình biến thể phân loại.</span>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<hr class="my-3" style="border-color: #f1f4f8;" />
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-1 border-0" style="border-radius: 12px 12px 0 0;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-sliders-h text-warning me-2"></i>Thông số kỹ thuật sản phẩm
+        </h5>
+    </div>
+    <div class="card-body p-4 pt-0">
+        @if (Model.CHI_TIET_THONG_SO != null && Model.CHI_TIET_THONG_SO.Any())
+        {
+            <div class="table-responsive style-scroll" style="border-radius: 8px; border: 1px solid #e9ecef;">
+                <table class="table table-bordered m-0" style="font-size: 0.875rem; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f8f9fa; color: #495057;">
+                            <th class="py-1 px-3 font-weight-bold text-uppercase" style="width: 30%; border: 1px solid #e9ecef; letter-spacing: 0.5px; font-size: 11px;">
+                                Thuộc tính cấu hình
+                            </th>
+                            <th class="py-1 px-3 font-weight-bold text-uppercase" style="width: 70%; border: 1px solid #e9ecef; letter-spacing: 0.5px; font-size: 11px;">
+                                Giá trị chi tiết
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ts in Model.CHI_TIET_THONG_SO)
+                        {
+                            <tr>
+                                <td class="py-1 px-3 font-weight-bold text-secondary" style="background-color: #fafafa; border: 1px solid #e9ecef; vertical-align: middle;">
+                                    @(ts.THONG_SO_KY_THUAT != null ? ts.THONG_SO_KY_THUAT.Ten_TSKT : "Chưa xác định")
+                                </td>
+                                <td class="py-1 px-3 text-dark font-weight-normal" style="border: 1px solid #e9ecef; vertical-align: middle;  line-height: 1;">
+                                    @ts.Noi_Dung
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="w-100 text-center py-5 text-muted border border-dashed" style="border-radius: 12px; border-style: dashed !important; border-width: 2px !important; background-color: #fafbfc;">
+                <i class="fas fa-microchip fa-3x mb-3 text-black-50" style="opacity: 0.3;"></i>
+                <p class="font-weight-bold m-0" style="font-size: 0.95rem;">Sản phẩm này chưa cấu hình thông số kỹ thuật.</p>
+                <small class="text-muted d-block mt-1">Vui lòng cập nhật thông số để người mua dễ dàng theo dõi.</small>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="d-flex justify-content-end gap-2 mb-5">
+    <a href="@Url.Action("Index")" class="btn btn-light border px-4 me-2" style="border-radius: 8px; font-weight: 600;">
+        <i class="fas fa-list mr-1"></i> Trở lại danh sách
+    </a>
+    <a href="@Url.Action("Edit", new { id = Model.Ma_San_Pham })" class="btn btn-primary px-4 shadow-sm" style="border-radius: 8px; font-weight: 600;">
+        <i class="fas fa-edit mr-1"></i> Chỉnh sửa sản phẩm
+    </a>
+</div>
+
+@section scripts {
+    <script>
+        // Hiệu ứng đổ bóng nhẹ khi rê chuột vào ô biến thể xem chi tiết
+        $(document).on({
+            mouseenter: function () {
+                $(this).css({ 'transform': 'translateY(-2px)', 'box-shadow': '0 4px 10px rgba(0,0,0,0.06)' });
+            },
+            mouseleave: function () {
+                $(this).css({ 'transform': 'none', 'box-shadow': 'none' });
+            }
+        }, '.style-variant-view');
+
+        // Kích hoạt tự động chạy Slide với khoảng cách 4 giây
+        $('.carousel').carousel({
+            interval: 4000
+        });
+    </script>
+}

@@ -1,0 +1,290 @@
+﻿@model TMDT.Models.ChiTietKhuyenMaiViewModel
+
+@{
+    ViewBag.Title = "Chi Tiết Chương Trình Khuyến Mãi";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .font-mono {
+        font-family: monospace;
+    }
+
+    .style-description {
+        line-height: 1.6;
+        color: #495057;
+    }
+
+    .table-scroll-container {
+        max-height: 380px;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .sticky-thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa;
+        z-index: 2;
+        box-shadow: inset 0 -1px 0 #e3e6f0;
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        vertical-align: middle !important;
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+        border-top: 1px solid #f1f4f8;
+    }
+
+    .table-scroll-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .table-scroll-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .table-scroll-container::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+    }
+
+        .table-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+    .badge-success-custom {
+        color: #1cc88a;
+        background-color: #eafeea;
+        border: 1px solid #d4f7d4;
+        border-radius: 6px;
+        font-size: 11px;
+        display: inline-block;
+    }
+
+    .shadow-inner {
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+    }
+</style>
+
+<!-- HEADER DÍNH (STICKY HEADER) -->
+<div class="sticky-header d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+    <div class="flex-grow-1 min-w-0">
+        <h4 class="font-weight-bold text-dark m-0 text-truncate">Chi tiết chiến dịch khuyến mãi</h4>
+        <small class="text-muted">Xem thông tin cấu hình thời gian chạy, nội dung quảng bá và danh sách đối tượng áp dụng.</small>
+    </div>
+    <div class="flex-shrink-0 ml-3">
+        <a href="@Url.Action("Edit", new { id = Model.KhuyenMai.Ma_CTKM })" class="btn btn-sm btn-primary px-3 me-2" style="border-radius: 8px;">
+            <i class="fas fa-edit mr-1"></i> Chỉnh sửa
+        </a>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left mr-1"></i> Quay lại
+        </a>
+    </div>
+</div>
+
+<!-- CỘT BÊN TRÁI: BANNER & THỜI GIAN -->
+
+<div class="card border-0 shadow-sm " style="border-radius: 12px; background: #ffffff;">
+    <div class="card-body p-4">
+        <div class="text-center mb-4">
+            <div class="bg-light border position-relative shadow-inner mb-3" style="height: 200px; border-radius: 10px; overflow: hidden;">
+                @if (!string.IsNullOrEmpty(Model.KhuyenMai.Anh_Banner))
+                {
+                    <img src="~/Images/@Model.KhuyenMai.Anh_Banner" class="w-100 h-100" style="object-fit: fill;" alt="Banner @Model.KhuyenMai.Ten_CTKM" />
+                }
+                else
+                {
+                    <div class="text-muted d-flex flex-column align-items-center justify-content-center h-100">
+                        <i class="fas fa-image fa-3x mb-2 text-black-50" style="opacity:0.3"></i>
+                        <p class="small m-0 font-weight-bold">Không có ảnh banner</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="pt-2">
+            <div class="row text-left g-2">
+                <div class="col-6 ">
+                    <small class="text-muted d-block font-weight-bold mb-1"><i class="fas fa-calendar-alt text-success me-2"></i>Ngày bắt đầu</small>
+                    <div class="text-dark font-weight-bold pl-4">@Model.KhuyenMai.Ngay_Bat_Dau_CT.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+                <div class="col-6">
+                    <small class="text-muted d-block font-weight-bold mb-1"><i class="fas fa-calendar-check text-danger me-2"></i>Ngày kết thúc</small>
+                    <div class="text-dark font-weight-bold pl-4">@Model.KhuyenMai.Ngay_Ket_Thuc_CT.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- CỘT BÊN PHẢI: NỘI DUNG & DANH SÁCH ĐỐI TƯỢNG -->
+
+<div class="card border-0 shadow-sm " style="border-radius: 12px; background: #ffffff;">
+    <div class="card-body p-4 border-bottom">
+        <h4 class="font-weight-bold text-dark mb-4 d-flex align-items-center">
+            <span class="me-2">🎫</span> @Model.KhuyenMai.Ten_CTKM
+        </h4>
+
+        <div class="row">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <h6 class="font-weight-bold text-secondary small text-uppercase mb-2" style="letter-spacing: 0.5px;">Nội dung chi tiết</h6>
+                <div class="text-dark small style-description " style="text-align: justify;">
+                    @(string.IsNullOrEmpty(Model.KhuyenMai.Noi_Dung_CT) ? "Không có nội dung mô tả chi tiết." : Model.KhuyenMai.Noi_Dung_CT)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="font-weight-bold text-secondary small text-uppercase mb-2 px-2" style="letter-spacing: 0.5px;">Điều khoản & Áp dụng</h6>
+                <div class="text-muted small px-2" style="border-left: 3px solid #ffc107; text-align: justify;">
+                    @(string.IsNullOrEmpty(Model.KhuyenMai.Dieu_Khoan) ? "Không có điều khoản ràng buộc đi kèm." : Model.KhuyenMai.Dieu_Khoan)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <!-- Header tiêu đề danh sách -->
+        <div class="p-3 px-4 d-flex justify-content-between align-items-center bg-light border-bottom">
+            <h6 class="m-0 font-weight-bold text-dark text-uppercase small" style="letter-spacing: 0.5px;">
+                <i class="fas fa-cubes text-primary me-2"></i>Đối tượng áp dụng ưu đãi
+            </h6>
+            <span class="badge badge-pill badge-primary px-3 py-1 font-weight-bold shadow-none">
+                Tổng cộng: @(Model.DanhSachBienThe.Count + Model.DanhSachCombo.Count) mục
+            </span>
+        </div>
+
+        @if (Model.DanhSachBienThe.Any() || Model.DanhSachCombo.Any())
+        {
+            <div class="table-responsive table-scroll-container">
+                <!-- 1. BẢNG BIẾN THỂ SẢN PHẨM -->
+                @if (Model.DanhSachBienThe.Any())
+                {
+                    <div class="px-4 py-2 bg-light font-weight-bold text-uppercase text-secondary small border-bottom d-flex align-items-center">
+                        <i class="fas fa-mobile-alt text-info me-2 mr-2"></i>
+                        <span>Biến thể Sản phẩm (@Model.DanhSachBienThe.Count)</span>
+                    </div>
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light text-secondary font-weight-bold small text-uppercase sticky-thead">
+                            <tr>
+                                <th class="border-0 pl-4" style="width: 16%;">Mã BT</th>
+                                <th class="border-0" style="width: 46%;">Tên sản phẩm / Biến thể</th>
+                                <th class="border-0 text-right" style="width: 18%;">Giá gốc</th>
+                                <th class="border-0 text-right pr-4" style="width: 20%;">Giá sau giảm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.DanhSachBienThe)
+                            {
+                                string displayDiscount = item.Don_Vi == "%" ? $"Giảm {item.Muc_Giam}%" : $"Giảm {string.Format("{0:N0}", item.Muc_Giam)} đ";
+
+                                <tr>
+                                    <td class="pl-4">
+                                        <span class="badge badge-light border text-secondary font-mono px-2 py-1">@item.Ma_Bien_The</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @if (!string.IsNullOrEmpty(item.Hinh_Anh))
+                                            {
+                                                <img src="~/Images/@item.Hinh_Anh" width="40" height="40" class="rounded border mr-2 me-2 flex-shrink-0" style="object-fit: cover;" />
+                                            }
+                                            <div class="min-w-0">
+                                                <div class="font-weight-bold text-dark text-truncate">@item.Ten_San_Pham</div>
+                                                <small class="text-muted d-block text-truncate">@item.Ten_Bien_The</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-right text-muted">
+                                        <del class="small">@string.Format("{0:N0}", item.Gia_Goc) đ</del>
+                                    </td>
+                                    <td class="text-right pr-4">
+                                        <span class="badge badge-success-custom px-2 py-0.5 font-weight-bold d-inline-block mb-1">
+                                            <i class="fas fa-arrow-down mr-1"></i> @displayDiscount
+                                        </span>
+                                        <div class="text-danger font-weight-bold small">
+                                            @string.Format("{0:N0}", item.Gia_Khuyen_Mai) đ
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                <!-- 2. BẢNG GÓI COMBO -->
+                @if (Model.DanhSachCombo.Any())
+                {
+                    <div class="px-4 py-2 bg-light font-weight-bold text-uppercase text-secondary small border-top border-bottom d-flex align-items-center">
+                        <i class="fas fa-layer-group text-warning me-2 mr-2"></i>
+                        <span>Gói Combo (@Model.DanhSachCombo.Count)</span>
+                    </div>
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light text-secondary font-weight-bold small text-uppercase sticky-thead">
+                            <tr>
+                                <th class="border-0 pl-4" style="width: 16%;">Mã Combo</th>
+                                <th class="border-0" style="width: 46%;">Tên Combo</th>
+                                <th class="border-0 text-right" style="width: 18%;">Giá gốc Combo</th>
+                                <th class="border-0 text-right pr-4" style="width: 20%;">Giá sau giảm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var cb in Model.DanhSachCombo)
+                            {
+                                string displayDiscount = cb.Don_Vi == "%" ? $"Giảm {cb.Muc_Giam}%" : $"Giảm {string.Format("{0:N0}", cb.Muc_Giam)} đ";
+
+                                <tr>
+                                    <td class="pl-4">
+                                        <span class="badge badge-light border text-secondary font-mono px-2 py-1">@cb.Ma_Com_Bo</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @if (!string.IsNullOrEmpty(cb.Hinh_Anh))
+                                            {
+                                                <img src="~/Images/@cb.Hinh_Anh" width="40" height="40" class="rounded border mr-2 me-2 flex-shrink-0" style="object-fit: cover;" />
+                                            }
+                                            <div class="font-weight-bold text-dark text-truncate">@cb.Ten_Com_Bo</div>
+                                        </div>
+                                    </td>
+                                    <td class="text-right text-muted">
+                                        <del class="small">@string.Format("{0:N0}", cb.Gia_Goc_Combo) đ</del>
+                                    </td>
+                                    <td class="text-right pr-4">
+                                        <span class="badge badge-success-custom px-2 py-0.5 font-weight-bold d-inline-block mb-1">
+                                            <i class="fas fa-arrow-down mr-1"></i> @displayDiscount
+                                        </span>
+                                        <div class="text-danger font-weight-bold small">
+                                            @string.Format("{0:N0}", cb.Gia_Khuyen_Mai) đ
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="fas fa-box-open fa-2x mb-2 text-black-50" style="opacity:0.3"></i>
+                <p class="small font-weight-bold m-0">Chưa cấu hình sản phẩm hay combo nào cho chiến dịch này.</p>
+            </div>
+        }
+    </div>
+</div>
+

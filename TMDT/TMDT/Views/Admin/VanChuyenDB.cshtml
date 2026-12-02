@@ -1,0 +1,181 @@
+﻿@model IEnumerable<TMDT.Models.DON_HANG>
+@{
+    ViewBag.Title = "Dashboard Vận Chuyển";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var trangThaiDict = ViewBag.TrangThai as Dictionary<string, string>;
+}
+
+<style>
+    /* Con trỏ chuột dạng bàn tay và hiệu ứng hover làm nổi bật dòng */
+    .clickable-row {
+        cursor: pointer;
+        transition: background-color 0.15s ease-in-out;
+    }
+
+        .clickable-row:hover {
+            background-color: #f1f5f9 !important;
+        }
+</style>
+
+<div class="container-fluid px-4 py-3">
+    <!-- TIÊU ĐỀ TRANG -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-primary mb-1">
+                <i class="fas fa-truck-loading me-2"></i>Tổng Quan Bộ Phận Vận Chuyển
+            </h3>
+            <p class="text-muted small mb-0">Theo dõi tiến độ lấy hàng, giao hàng và hoàn tất đơn</p>
+        </div>
+    </div>
+
+    <!-- KHỐI CHỈ SỐ KPI VẬN CHUYỂN -->
+    <div class="row g-3 mb-4">
+        <!-- Đơn chờ lấy -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm bg-warning text-dark h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase small text-dark fw-semibold mb-1">ĐƠN CHỜ LẤY HÀNG</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.DonHangChoLay</h2>
+                    </div>
+                    <i class="fas fa-box-open fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đơn đang giao -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm bg-info text-dark h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-dark text-uppercase small fw-semibold mb-1">ĐANG GIAO HÀNG</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.DonHangDangGiao</h2>
+                    </div>
+                    <i class="fas fa-shipping-fast fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đã giao thành công hôm nay -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm bg-success text-dark h-100 bg-opacity-50">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-dark text-uppercase small fw-semibold mb-1">ĐÃ GIAO HÔM NAY</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.GiaoThanhCongHomNay</h2>
+                    </div>
+                    <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BẢNG ĐƠN HÀNG CẦN ĐI GIAO -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold text-dark mb-0">
+                <i class="fas fa-shipping-fast text-primary me-2"></i>Đơn Hàng Cần Vận Chuyển Gấp
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Thông Tin Đơn Hàng</th>
+                            <th>Ngày Đặt</th>
+                            <th>Địa Chỉ Giao Hàng</th>
+                            <th>Trạng Thái</th>
+                            <th class="text-center">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                var detailsUrl = Url.Action("Details", "DON_HANG", new { id = item.Ma_Don_Hang });
+
+                                <tr class="clickable-row" data-href="@detailsUrl">
+                                    <td class="py-2">
+                                        <div class="font-weight-bold text-dark mb-1" style="font-size: 1rem; line-height: 1.2;">@item.Ten_Nguoi_Nhan</div>
+                                        <div class="small text-muted" style="display: flex; align-items: center; gap: 6px;">
+                                            <i class="fas fa-phone-alt text-secondary" style="width: 14px; font-size: 0.8rem;"></i> @item.SDT_Nhan
+                                        </div>
+                                    </td>
+
+                                    <td>@(item.Ngay_Dat != null ? item.Ngay_Dat.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+
+                                    <td>
+                                        <i class="fas fa-map-marker-alt text-danger me-1"></i>
+                                        @item.Dia_Chi_Giao
+                                    </td>
+
+                                    <td>
+                                        @if (item.Ma_TTDH == "TTDH02")
+                                        {
+                                            <span class="badge bg-warning text-dark">Chờ lấy hàng</span>
+                                        }
+                                        else if (item.Ma_TTDH == "TTDH03")
+                                        {
+                                            <span class="badge bg-info text-dark">Đang giao hàng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @(trangThaiDict != null && trangThaiDict.ContainsKey(item.Ma_TTDH) ? trangThaiDict[item.Ma_TTDH] : item.Ma_TTDH)
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="text-center action-column">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <!-- Nút Cập nhật tiến độ (Mở Modal Partial View) -->
+                                            <button type="button"
+                                                    class="btn btn-sm btn-warning text-white font-weight-bold shadow-sm btn-open-update-modal"
+                                                    data-id="@item.Ma_Don_Hang"
+                                                    data-status="@item.Ma_TTDH">
+                                                <i class="fas fa-edit me-1"></i> Cập nhật
+                                            </button>
+                                            <!-- Nút Xem chi tiết -->
+                                            <a href="@detailsUrl" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye me-1"></i> Chi tiết
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="fas fa-info-circle me-1"></i> Hiện tại không có đơn hàng nào cần đi giao.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("~/Views/DON_HANG/_Update.cshtml")
+@section scripts {
+    <script src="~/Scripts/ship.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(document).on('click', '.clickable-row', function (e) {
+                // Nếu điểm nhấp chuột rơi vào cột Thao Tác, Nút bấm hoặc Đường link thì không chuyển hướng trang dòng
+                if ($(e.target).closest('.action-column, button, a, input, select').length) {
+                    return;
+                }
+                var targetUrl = $(this).data('href');
+                if (targetUrl) {
+                    window.location.href = targetUrl;
+                }
+            });
+        });
+    </script>
+}

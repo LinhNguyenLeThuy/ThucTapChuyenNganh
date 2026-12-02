@@ -1,0 +1,35 @@
+﻿@model TMDT.Models.NHOM_QUYEN
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>NHOM_QUYEN</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Ten_Nhom_Quyen)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Ten_Nhom_Quyen)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Mo_Ta)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Mo_Ta)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Ma_Nhom_Quyen }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

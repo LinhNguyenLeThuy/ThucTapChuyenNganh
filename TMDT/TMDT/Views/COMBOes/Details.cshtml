@@ -1,0 +1,172 @@
+﻿@model TMDT.Models.COMBO
+
+@{
+    ViewBag.Title = "Chi tiết gói Combo";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Lấy danh sách thông tin biến thể nạp từ ViewBag
+    var listBienTheInfo = ViewBag.ChiTietBienThe as dynamic;
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+</style>
+
+<!-- HEADER DÍNH (STICKY HEADER) -->
+<div class="sticky-header d-flex justify-content-between align-items-center mb-4 flex-nowrap">
+    <div class="flex-grow-1 min-w-0">
+        <h4 class="font-weight-bold text-dark m-0 text-truncate">Chi tiết gói Combo: @Model.Ten_Com_Bo</h4>
+        <small class="text-muted">Xem thông tin chi tiết gói Combo và danh sách các sản phẩm thành phần đi kèm.</small>
+    </div>
+    <div class="flex-shrink-0 ml-3">
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-light border px-3 mr-1" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left mr-1"></i> Quay lại
+        </a>
+        <a href="@Url.Action("Edit", new { id = Model.Ma_Com_Bo })" class="btn btn-sm btn-primary px-3 shadow-sm" style="border-radius: 8px; font-weight: 600;">
+            <i class="fas fa-edit mr-1"></i> Chỉnh sửa
+        </a>
+    </div>
+</div>
+
+<!-- KHỐI 1: THÔNG TIN CƠ BẢN COMBO -->
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-3 border-0" style="border-radius: 12px 12px 0 0;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-layer-group text-primary me-2"></i>Thông tin gói Combo
+        </h5>
+    </div>
+
+    <div class="card-body p-4 pt-2">
+        <div class="row">
+            <!-- Cột Hiển Thị Ảnh Đại Diện Combo -->
+            <div class="col-md-4 mb-3 border-right">
+                <label class="font-weight-bold text-secondary small mb-2 d-block text-center">Hình ảnh đại diện Combo</label>
+
+                <div id="imagePreviewContainer" class="d-flex border bg-light mb-3 justify-content-center align-items-center position-relative"
+                     style="height: 220px; border-radius: 12px; overflow: hidden;">
+
+                    @if (!string.IsNullOrEmpty(Model.Hinh_Anh))
+                    {
+                        <img src="~/Images/@Model.Hinh_Anh" class="w-100 h-100" style="object-fit: cover;" alt="@Model.Ten_Com_Bo" />
+                    }
+                    else
+                    {
+                        <div class="text-muted text-center py-4">
+                            <i class="fas fa-image fa-3x mb-2 text-black-50" style="opacity:0.4"></i>
+                            <p class="small m-0 font-weight-bold">Chưa có ảnh đại diện</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Cột Chi Tiết Thông Tin Chính -->
+            <div class="col-md-8 mb-3">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Mã Combo</label>
+                        <div class="input-group align-items-stretch">
+                            <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                <i class="fas fa-key"></i>
+                            </span>
+                            <input type="text" class="form-control pl-2" value="@Model.Ma_Com_Bo" style="border-radius: 0 8px 8px 0; background-color:#e9ecef;" readonly />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Tên gói Combo</label>
+                        <div class="input-group align-items-stretch">
+                            <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                <i class="fas fa-box"></i>
+                            </span>
+                            <input type="text" class="form-control pl-2 font-weight-bold text-dark" value="@Model.Ten_Com_Bo" style="border-radius: 0 8px 8px 0; background-color:#e9ecef;" readonly />
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Mô tả gói Combo</label>
+                        <textarea class="form-control p-2" style="border-radius: 8px; resize: none; background-color:#e9ecef;" rows="3" readonly>@(string.IsNullOrEmpty(Model.Mo_Ta) ? "Không có mô tả" : Model.Mo_Ta)</textarea>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="font-weight-bold text-secondary small mb-1">Giá bán Combo</label>
+                        <div class="input-group align-items-stretch">
+                            <span class="input-group-text bg-light text-muted d-flex align-items-center justify-content-center" style="border-radius: 8px 0 0 8px; width: 42px;">
+                                <i class="fas fa-tag text-danger"></i>
+                            </span>
+                            <input type="text" class="form-control pl-2 font-weight-bold text-danger" value="@string.Format("{0:N0}", Model.Gia_Ban) đ" style="border-radius: 0 8px 8px 0; background-color:#e9ecef;" readonly />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- KHỐI 2: DANH SÁCH SẢN PHẨM / BIẾN THỂ THÀNH PHẦN TRONG COMBO -->
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px; background: #ffffff;">
+    <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center" style="border-radius: 12px 12px 0 0;">
+        <h5 class="m-0 font-weight-bold text-dark">
+            <i class="fas fa-cubes text-warning me-2"></i>Sản phẩm / Biến thể thành phần trong Combo
+        </h5>
+        <span class="badge badge-info px-3 py-1.5" style="border-radius: 8px; font-weight: 600;">
+            Tổng số loại sản phẩm: @(Model.CHI_TIET_COMBO != null ? Model.CHI_TIET_COMBO.Count : 0)
+        </span>
+    </div>
+
+    <div class="card-body p-4 pt-0">
+        @if (Model.CHI_TIET_COMBO != null && Model.CHI_TIET_COMBO.Any())
+        {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                @foreach (var item in Model.CHI_TIET_COMBO)
+                {
+                    var bienThe = item.BIEN_THE_SP;
+                    var sanPham = bienThe?.SAN_PHAM;
+
+                    string tenSanPham = sanPham != null ? sanPham.Ten_San_Pham : item.Ma_Bien_The;
+                    string tenBienThe = ((bienThe.MAU_SAC?.Ten_Mau == "None" ? "" : bienThe.MAU_SAC?.Ten_Mau) + " " + (bienThe.DUNGLUONG?.Dung_Luong == "None" ? "" : bienThe.DUNGLUONG?.Dung_Luong)).Trim();
+                    decimal giaGoc = bienThe?.Gia_Goc ?? 0;
+
+                    <div class="col mb-3">
+                        <div class="card h-100 border p-3 shadow-xs" style="border-radius: 12px; background: #fdfdfd;">
+                            <div class="d-flex align-items-start justify-content-between mb-2">
+                                <span class="badge badge-light border text-muted px-2 py-1" style="font-size: 11px; border-radius: 6px;">
+                                    Mã SKU: @item.BIEN_THE_SP.SKU
+                                </span>
+                                <span class=" px-2.5 py-1" style="border-radius: 6px; font-size: 12px;">
+                                    Số lượng: x @item.So_Luong
+                                </span>
+                            </div>
+
+                            <h6 class="font-weight-bold text-dark mb-1 text-truncate" title="@tenSanPham">
+                                @tenSanPham
+                            </h6>
+
+                            <div class="text-secondary small font-weight-bold mb-2">
+                                <i class="fas fa-palette mr-1 text-muted"></i> @tenBienThe
+                            </div>
+
+                            <div class="mt-auto border-top pt-2 d-flex justify-content-between align-items-center" style="font-size: 0.85rem;">
+                                <span class="text-muted">Giá gốc:</span>
+                                <span class="font-weight-bold text-dark">@string.Format("{0:N0}", giaGoc) đ</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 text-muted bg-light rounded" style="border-radius: 12px;">
+                <i class="fas fa-box-open fa-3x mb-2 text-muted"></i>
+                <p class="m-0 font-weight-bold">Gói Combo này chưa có sản phẩm thành phần nào.</p>
+            </div>
+        }
+    </div>
+</div>

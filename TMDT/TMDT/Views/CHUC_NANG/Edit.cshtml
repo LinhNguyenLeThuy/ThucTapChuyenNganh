@@ -1,0 +1,240 @@
+﻿@model TMDT.Models.ChucNangViewModal
+
+@{
+    ViewBag.Title = "Cập nhật Chức Năng Hệ Thống";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var allRoles = ViewBag.ListNhomQuyen as List<TMDT.Models.NHOM_QUYEN>;
+    var allMenus = ViewBag.ListMenu as List<TMDT.Models.MENU>;
+}
+
+<style>
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: #f8fafc;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .custom-box {
+        position: relative;
+        transition: all 0.2s;
+    }
+
+    .box-actions {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        display: none;
+        gap: 4px;
+    }
+
+    .custom-box:hover .box-actions {
+        display: flex;
+    }
+
+    .btn-box-action {
+        padding: 2px 6px;
+        font-size: 0.7rem;
+        border-radius: 4px;
+    }
+
+</style>
+
+<div class="container-fluid" style="padding: 24px 0;">
+
+    @using (Html.BeginForm("Edit", "CHUC_NANG", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.Ma_Chuc_Nang)
+
+        <div class="sticky-header mb-4" style="border-bottom: 1px solid #eef2f6;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="text-dark font-weight-bold mb-1" style="letter-spacing: 0.5px;">CẬP NHẬT CHỨC NĂNG HỆ THỐNG</h4>
+                    <p class="text-muted small mb-0">Chỉnh sửa và cấu hình lại ma trận phân quyền phòng ban & menu.</p>
+                </div>
+                <div class="d-flex" style="gap: 8px;">
+                    <a href="@Url.Action("Index")" class="btn btn-sm btn-light border text-dark font-weight-bold px-3 shadow-sm d-inline-flex align-items-center" style="border-radius: 8px; height: 40px; background: #ffffff;">
+                        <i class="fas fa-arrow-left me-2 text-secondary"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-primary font-weight-bold px-4 shadow-sm" style="border-radius: 8px; height: 40px; background-color: #007bff; border: none;">
+                        <i class="fas fa-save mr-1"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm" style="border-radius: 16px; background: #ffffff; min-height: 100%;">
+                    <div class="card-header bg-white py-3 border-bottom-0">
+                        <h6 class="font-weight-bold text-dark m-0"><i class="fas fa-edit text-primary me-2"></i> THÔNG TIN CHỈNH SỬA</h6>
+                    </div>
+                    <div class="card-body px-4 pt-0">
+
+                        <div class="form-group mb-3">
+                            <label class="text-dark small font-weight-bold mb-1">Tên chức năng <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.Ten_Chuc_Nang, new { htmlAttributes = new { @class = "form-control", id = "txtTenChucNang", placeholder = "Ví dụ: Thêm mới sản phẩm", style = "border-radius: 8px;" } })
+                            @Html.ValidationMessageFor(model => model.Ten_Chuc_Nang, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="p-3 mt-4 rounded-lg border-0 small" style="background-color: #eff6ff; border-left: 4px solid #1d4ed8 !important; color: #1e3a8a;">
+                            <i class="fas fa-info-circle mr-1 text-primary"></i> <strong>Lưu ý:</strong> Mã chức năng đóng vai trò là khóa định danh nghiệp vụ cố định nên hệ thống không hỗ trợ đổi mã trực tiếp khi đang cập nhật.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-sm d-flex flex-column" style="border-radius: 16px; background: #ffffff; min-height: 100%;">
+                    <div class="card-header bg-white py-3 border-bottom-0">
+                        <h6 class="font-weight-bold text-dark m-0"><i class="fas fa-network-wired text-success me-2"></i> ĐIỀU CHỈNH MA TRẬN PHÂN QUYỀN</h6>
+                    </div>
+                    <div class="card-body pt-0">
+                        <div class="row">
+
+                            <div class="col-md-6 border-right" style="border-right: 1px solid #eef2f6 !important;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="text-dark small font-weight-bold mb-0"><i class="fas fa-user-shield text-info mr-1"></i> Nhóm Quyền:</label>
+                                    <button type="button" class="btn btn-sm btn-link text-primary font-weight-bold p-0 text-decoration-none small" data-toggle="modal" data-target="#modalNhomQuyen">
+                                        <i class="fas fa-plus-circle"></i> Thêm nhanh
+                                    </button>
+                                </div>
+
+                                <div id="areaNhomQuyen" class="d-flex flex-column" style="gap: 10px; max-height: 400px; overflow-y: auto;">
+                                    @if (allRoles != null)
+                                    {
+                                        foreach (var role in allRoles)
+                                        {
+                                            bool isChecked = Model.SelectedNhomQuyen != null && Model.SelectedNhomQuyen.Contains(role.Ma_Nhom_Quyen);
+                                            <label class="d-flex align-items-start p-2.5 rounded custom-box" data-id="@role.Ma_Nhom_Quyen" style="border: 1px solid #e2e8f0; cursor: pointer; background-color: #f8fafc; border-radius: 8px;">
+                                                <div class="form-check m-0 pt-0.5" style="padding-left: 20px;">
+                                                    <input type="checkbox" name="SelectedNhomQuyen" value="@role.Ma_Nhom_Quyen" class="form-check-input" @(isChecked ? "checked" : "") style="width: 16px; height: 16px; cursor: pointer;" />
+                                                </div>
+                                                <div style="margin-left: 8px; padding-right: 45px;">
+                                                    <strong class="text-dark d-block small lbl-name">@role.Ten_Nhom_Quyen</strong>
+                                                    <span class="text-muted d-block lbl-desc" style="font-size: 0.75rem; line-height: 1.2;">@role.Mo_Ta</span>
+                                                </div>
+                                                <div class="box-actions">
+                                                    <button type="button" class="btn btn-light btn-box-action text-primary btn-edit-nq" title="Sửa"><i class="fas fa-pen"></i></button>
+                                                    <button type="button" class="btn btn-light btn-box-action text-danger btn-delete-nq" title="Xóa"><i class="fas fa-trash"></i></button>
+                                                </div>
+                                            </label>
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="text-dark small font-weight-bold mb-0"><i class="fas fa-folder text-success mr-1"></i> Menu hiển thị:</label>
+                                    <button type="button" class="btn btn-sm btn-link text-success font-weight-bold p-0 text-decoration-none small" data-toggle="modal" data-target="#modalMenu">
+                                        <i class="fas fa-plus-circle"></i> Thêm nhanh
+                                    </button>
+                                </div>
+
+                                <div id="areaMenu" class="d-flex flex-column" style="gap: 10px; max-height: 400px; overflow-y: auto;">
+                                    @if (allMenus != null)
+                                    {
+                                        foreach (var menu in allMenus)
+                                        {
+                                            bool isChecked = Model.SelectedMenu != null && Model.SelectedMenu.Contains(menu.Ma_Menu);
+                                            <label class="d-flex align-items-start p-2.5 rounded custom-box" data-id="@menu.Ma_Menu" style="border: 1px solid #e2e8f0; cursor: pointer; background-color: #f8fafc; border-radius: 8px;">
+                                                <div class="form-check m-0 pt-0.5" style="padding-left: 20px;">
+                                                    <input type="checkbox" name="SelectedMenu" value="@menu.Ma_Menu" class="form-check-input" @(isChecked ? "checked" : "") style="width: 16px; height: 16px; cursor: pointer;" />
+                                                </div>
+                                                <div style="margin-left: 8px; padding-right: 45px;">
+                                                    <strong class="text-dark d-block small lbl-name">@menu.Ten_Menu</strong>
+                                                    <span class="text-muted d-block font-mono lbl-url" style="font-size: 0.72rem; color: #16a34a !important;"><code>@menu.Duong_Dan_URL</code></span>
+                                                </div>
+                                                <div class="box-actions">
+                                                    <button type="button" class="btn btn-light btn-box-action text-primary btn-edit-menu" title="Sửa"><i class="fas fa-pen"></i></button>
+                                                    <button type="button" class="btn btn-light btn-box-action text-danger btn-delete-menu" title="Xóa"><i class="fas fa-trash"></i></button>
+                                                </div>
+                                            </label>
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@Html.Action("_NhomQuyenModal", "NQ_MENU")
+@Html.Action("_MenuModal", "NQ_MENU")
+
+@section scripts {
+    <script src="~/Scripts/creat.js"></script><script>
+        function refreshCheckboxStyles() {
+            $('.custom-box input[type="checkbox"]').each(function () {
+                if ($(this).is(':checked')) {
+                    $(this).closest('.custom-box').css({ 'border-color': '#007bff', 'background-color': '#f0fdf4' });
+                } else {
+                    $(this).closest('.custom-box').css({ 'border-color': '#e2e8f0', 'background-color': '#f8fafc' });
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Lắng nghe sự kiện click thay đổi màu sắc Checkbox sinh động
+            $(document).on('change', '.custom-box input[type="checkbox"]', function () {
+                refreshCheckboxStyles();
+            });
+
+            // Gọi quét giao diện một lần để tô màu các mục đã checked sẵn từ Database đổ ra
+            refreshCheckboxStyles();
+
+            // Đón sự kiện khi Modal thêm nhanh Nhóm Quyền thành công bằng AJAX
+            window.addEventListener('GlobalNhomQuyenCreated', function (e) {
+                var role = e.detail;
+                var html = `<label class="d-flex align-items-start p-2.5 rounded custom-box" data-id="${role.id}" style="border: 1px solid #e2e8f0; cursor: pointer; background-color: #f8fafc; border-radius: 8px;">
+                    <div class="form-check m-0 pt-0.5" style="padding-left: 20px;">
+                        <input type="checkbox" name="SelectedNhomQuyen" value="${role.id}" class="form-check-input" checked style="width: 16px; height: 16px; cursor: pointer;" />
+                    </div>
+                    <div style="margin-left: 8px; padding-right: 45px;">
+                        <strong class="text-dark d-block small lbl-name">${role.name}</strong>
+                        <span class="text-muted d-block lbl-desc" style="font-size: 0.75rem; line-height: 1.2;">${role.desc ?? ''}</span>
+                    </div>
+                    <div class="box-actions">
+                        <button type="button" class="btn btn-light btn-box-action text-primary btn-edit-nq" title="Sửa"><i class="fas fa-pen"></i></button>
+                        <button type="button" class="btn btn-light btn-box-action text-danger btn-delete-nq" title="Xóa"><i class="fas fa-trash"></i></button>
+                    </div>
+                </label>`;
+                $('#areaNhomQuyen').append(html);
+                refreshCheckboxStyles();
+            });
+
+            // Đón sự kiện khi Modal thêm nhanh Menu thành công bằng AJAX
+            window.addEventListener('GlobalMenuCreated', function (e) {
+                var menu = e.detail;
+                var html = `<label class="d-flex align-items-start p-2.5 rounded custom-box" data-id="${menu.id}" style="border: 1px solid #e2e8f0; cursor: pointer; background-color: #f8fafc; border-radius: 8px;">
+                    <div class="form-check m-0 pt-0.5" style="padding-left: 20px;">
+                        <input type="checkbox" name="SelectedMenu" value="${menu.id}" class="form-check-input" checked style="width: 16px; height: 16px; cursor: pointer;" />
+                    </div>
+                    <div style="margin-left: 8px; padding-right: 45px;">
+                        <strong class="text-dark d-block small lbl-name">${menu.name}</strong>
+                        <span class="text-muted d-block font-mono lbl-url" style="font-size: 0.72rem; color: #16a34a !important;"><code>${menu.url}</code></span>
+                    </div>
+                    <div class="box-actions">
+                        <button type="button" class="btn btn-light btn-box-action text-primary btn-edit-menu" title="Sửa"><i class="fas fa-pen"></i></button>
+                        <button type="button" class="btn btn-light btn-box-action text-danger btn-delete-menu" title="Xóa"><i class="fas fa-trash"></i></button>
+                    </div>
+                </label>`;
+                $('#areaMenu').append(html);
+                refreshCheckboxStyles();
+            });
+        });
+
+
+    </script>
+}
